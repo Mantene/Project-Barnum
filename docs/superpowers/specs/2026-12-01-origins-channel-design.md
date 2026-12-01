@@ -165,6 +165,11 @@ session. No scheduler or automation runs between sessions.
 - **Git (this repo):** code, the Remotion project, the mascot SVG puppet,
   prompts, topic briefs, scripts, source lists, and per-episode metadata.
   Small enough to version.
+- **Delivery update (owner, 2026-12-01):** the Drive connector accepts at
+  most about 3.1 MB per file, so finished videos are sent to the owner
+  directly in the Claude session. Drive holds the small files: thumbnails,
+  descriptions, sources and concept art. Larger cloud storage is under
+  discussion.
 - **Google Drive** (via the session's Drive connector): every generated or
   rendered binary: voice audio, generated images, `main.mp4`, `short.mp4`,
   thumbnails, plus a copy of the title/description. One folder per episode
@@ -266,6 +271,10 @@ explanation is likely false, which is good material.
   added after review.)* Voice audition in ElevenLabs, with British male
   voices shortlisted (owner picks). Palette and fonts locked. Claude proposes
   channel and professor names, and the owner picks.
+  **Status: done (2026-12-01).** Professor Ambrose Muddle, a painted
+  gpt-image-2.6 heron cut-out puppet; voice "Chris Brift" (ElevenLabs id
+  `UEKYgullGqaF0keqT8Bu`); channel name **The Muddled Lectures**
+  (@MuddledLectures, not yet claimed). Phase 0 image spend was $2.44.
 - **Phase 1 — Pipeline + pilot.** Build the Remotion project and pipeline
   scripts; produce the pilot ("Why do we say OK?") through every stage.
 - **Phase 2 — Batch.** Produce episodes 2–4 (including one adulting episode)

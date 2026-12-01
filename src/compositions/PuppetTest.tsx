@@ -146,7 +146,7 @@ export const PuppetTest: React.FC<PuppetTestProps> = ({audioSrc, alignment}) => 
           blink={blink}
           scale={SCALE}
           squash={s.sincePoseChange < 0.18 ? 0.94 + (0.06 * s.sincePoseChange) / 0.18 : 1}
-          spareSpectacles
+          spareSpectacles={t >= T.head}
         />
       </div>
       {dropped && (

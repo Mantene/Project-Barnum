@@ -39,7 +39,7 @@ Phase 1, the episode pipeline and the pilot, gets its own plan once this phase's
 2. **A request would break the budget.** Expected: the script stops *before* calling the API and prints the month's spend, the requested cost and the cap. Tests: `ledger.test.ts::assertWithinBudget throws BudgetExceededError`.
 3. **Alignment text contains punctuation, digits, apostrophes or non-ASCII** ("O.K.", "1839", "don't", "café", "—"). Expected: words are still grouped correctly, and visemes fall back to `rest` for characters they don't know without crashing. Tests: `alignment.test.ts::handles punctuation and digits`, `visemes.test.ts::unknown characters map to rest`.
 4. **The ledger file is missing, or the month rolls over** (December to January). Expected: a missing file counts as zero spend, and each month totals separately. Tests: `ledger.test.ts::missing file is zero`, `::months are separate`.
-5. **Headless render runs before Google Fonts have loaded.** Expected: the text renders in the brand fonts, not a fallback. Test: the Task 6 still-render check compares against a fallback-font render. Fonts are loaded via `@remotion/google-fonts` `loadFont()` at module top level, which blocks the render until they're ready.
+5. **Headless render runs before Google Fonts have loaded.** Expected: the text renders in the brand fonts, not a fallback. Test: the Task 6 still-render check compares against a fallback-font render. Fonts are self-hosted in `public/fonts` and loaded via `@remotion/fonts` `loadFont()` at module top level, which blocks the render until they're ready. (This replaced `@remotion/google-fonts`, because the render browser cannot reach Google Fonts here.)
 
 ---
 
