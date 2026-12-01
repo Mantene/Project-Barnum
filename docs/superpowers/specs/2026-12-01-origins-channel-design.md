@@ -105,7 +105,7 @@ in Phase 0 alongside the mascot.
 
 | Need | Tool | Status |
 |---|---|---|
-| Rendering | Remotion (React) | From owner's list. Free for individuals / small companies under its license *(Likely; confirm at setup)*. |
+| Rendering | Remotion 4.0.548 (React) | From owner's list. Checked LICENSE.md 2026-12-01: the Free License covers an individual (and for-profit organizations with up to 3 employees), including commercial use. Renders use the pre-installed headless Chromium (`/opt/pw-browsers/chromium_headless_shell`), because the container cannot download Remotion's own. |
 | Motion | Remotion's own `interpolate`/`spring` | *Claude's call:* Remotion-native animation renders frame-accurately with no extra setup. `greensock/gsap-skills` (owner's list) is used as a reference for easing and choreography ideas, not as the runtime. |
 | Voice + word timing | ElevenLabs TTS "with timestamps" endpoint | Key saved on the `project-barnum` environment, injected by proxy. Verified working. |
 | Images | OpenAI `gpt-image-2.6` | Key saved on `project-barnum`, injected by proxy. Verified working. |
