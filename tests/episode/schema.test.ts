@@ -92,6 +92,13 @@ describe('parseScript', () => {
     expect(() => parseScript(clone(), {fileExists: () => false})).toThrow(/music "thingamajig"/);
   });
 
+  it('warns when a host-less scene starts empty', () => {
+    expect(parseScript(clone()).warnings.join('\n')).toContain('scene "joke": kinetic-full has no host');
+    const j = clone();
+    j.scenes[1].text[0].atWord = 'In';
+    expect(parseScript(j).warnings.join('\n')).not.toContain('scene "joke": kinetic-full');
+  });
+
   it('collects every problem in one message', () => {
     const j = clone();
     j.scenes[0].beats[0].atWord = 'bananas';

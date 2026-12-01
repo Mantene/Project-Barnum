@@ -59,3 +59,7 @@
 {"ts":"2026-12-01T20:22:36.416Z","service":"elevenlabs","amount":24,"unit":"credits","purpose":"sfx-library"}
 {"ts":"2026-12-01T20:22:37.605Z","service":"elevenlabs","amount":56,"unit":"credits","purpose":"sfx-library"}
 {"ts":"2026-12-01T20:22:51.665Z","service":"elevenlabs","amount":-263,"unit":"credits","purpose":"sfx-library-correction"}
+{"ts":"2026-12-01T20:27:28.910Z","service":"elevenlabs","amount":71,"unit":"credits","purpose":"ep900-voice","episode":"900"}
+{"ts":"2026-12-01T20:27:30.393Z","service":"elevenlabs","amount":67,"unit":"credits","purpose":"ep900-voice","episode":"900"}
+{"ts":"2026-12-01T20:27:31.600Z","service":"elevenlabs","amount":36,"unit":"credits","purpose":"ep900-voice","episode":"900"}
+{"ts":"2026-12-01T20:27:53.980Z","service":"openai","amount":0.044062,"unit":"usd","purpose":"ep900-props","episode":"900"}

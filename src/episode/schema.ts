@@ -100,6 +100,11 @@ export function parseScript(
     });
     sc.sfx.forEach((s) => check(s, `sfx "${s.id}"`));
 
+    if (sc.layout === 'kinetic-full' || sc.layout === 'prop-full') {
+      const first = [...sc.text.map((t) => t as Cue), ...sc.props.map((p) => p.at)].filter(Boolean) as Cue[];
+      const starts = first.some((c) => (c.occurrence ?? 1) === 1 && words.indexOf(normWord(c.atWord)) <= 1);
+      if (!starts) warnings.push(`scene "${sc.id}": ${sc.layout} has no host, so cue its first text or prop on the first or second word to avoid an empty screen`);
+    }
     const digits = sc.narration.match(/\d[\d,.]*/g);
     if (digits) warnings.push(`scene "${sc.id}": digits ${digits.join(', ')} — spell numbers out so the voice and lip-sync match`);
   }
