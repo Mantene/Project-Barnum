@@ -1,46 +1,46 @@
 {
   "pop": {
-    "prompt": "A short cartoon pop, like a cork, bright and clean",
-    "durationSeconds": 0.6
+    "prompt": "A soft, gentle, muted pop, like a small bubble, warm and quiet, no harsh attack",
+    "durationSeconds": 0.5
   },
   "whoosh": {
-    "prompt": "A quick cartoon whoosh swipe",
-    "durationSeconds": 0.8
+    "prompt": "A light, airy, soft whoosh, gentle swish of a page turning quickly, subtle",
+    "durationSeconds": 0.7
   },
   "boing": {
-    "prompt": "A comedic springy cartoon boing",
-    "durationSeconds": 1.0
-  },
-  "thud": {
-    "prompt": "A soft comedic thud of a book dropping on a wooden floor",
+    "prompt": "A small, soft, playful wooden-sounding boing, gentle and short, not loud",
     "durationSeconds": 0.8
   },
+  "thud": {
+    "prompt": "A soft muffled thud of a hardback book set down on a carpeted floor",
+    "durationSeconds": 0.6
+  },
   "paper-rustle": {
-    "prompt": "Old newspaper pages rustling briefly",
+    "prompt": "Quiet, gentle rustle of old newspaper pages being opened, soft and close",
     "durationSeconds": 1.2
   },
   "chalk-squeak": {
-    "prompt": "A short chalk squeak on a blackboard",
-    "durationSeconds": 0.8
+    "prompt": "A short, soft tap and scratch of chalk on a blackboard, gentle, not squeaky",
+    "durationSeconds": 0.7
   },
   "ding": {
-    "prompt": "A bright single bell ding, like a correct answer",
+    "prompt": "A soft, warm, single small glass chime, gentle and pleasant, quick decay",
     "durationSeconds": 1.0
   },
   "record-scratch": {
-    "prompt": "A comedic vinyl record scratch",
-    "durationSeconds": 0.9
+    "prompt": "A short, soft, comedic vinyl record stop, gentle slowdown rather than harsh scratch",
+    "durationSeconds": 0.8
   },
   "stamp": {
-    "prompt": "A rubber stamp pressed firmly on paper, one hit",
-    "durationSeconds": 0.6
+    "prompt": "A soft rubber stamp pressed onto paper on a wooden desk, one gentle thump",
+    "durationSeconds": 0.5
   },
   "crowd-gasp": {
-    "prompt": "A small crowd gasping in surprise",
-    "durationSeconds": 1.4
+    "prompt": "A small, quiet, polite audience gasp of surprise, a few people, soft",
+    "durationSeconds": 1.2
   },
   "school-bell": {
-    "prompt": "An old-fashioned school hallway bell ringing briefly, end of class, bright metallic clang",
-    "durationSeconds": 1.6
+    "prompt": "An old brass teacher's hand bell rung briskly a few times in a classroom, warm and bright, not electric",
+    "durationSeconds": 1.8
   }
 }

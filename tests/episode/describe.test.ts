@@ -40,6 +40,9 @@ describe('description and tags', () => {
     for (const src of script().sources) expect(d).toContain(src.url);
     expect(d.split('\n')[0]).toBe('Why do we say OK?');
   });
+  it('includes the Patreon link', () => {
+    expect(description(script(), tl([0, 40, 95], 160), CREDIT)).toContain('https://www.patreon.com/cw/MuddledLectures');
+  });
   it('includes the music credit verbatim', () => {
     expect(description(script(), tl([0, 40, 95], 160), CREDIT)).toContain(CREDIT.join('\n'));
   });

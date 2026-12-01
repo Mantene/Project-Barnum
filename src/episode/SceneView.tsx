@@ -6,10 +6,13 @@ import {layoutFor} from '../components/layouts';
 import {PropCard} from '../components/PropCard';
 import {TextItem} from '../components/TextItem';
 import {Professor} from '../puppet/Professor';
-import {isBlinking, puppetStateAt, type Beat} from '../puppet/timeline';
+import {eyesFor, isBlinking, puppetStateAt, type Beat} from '../puppet/timeline';
 import {mouthAt} from '../puppet/visemes';
 import type {EpisodeManifest} from './manifest';
 import {cueTime} from './timing';
+
+/** Sound effects sit under the voice: present, never jarring. */
+export const SFX_VOLUME = 0.32;
 
 const BACKDROPS: BackdropKind[] = ['teal', 'navy', 'teal', 'paper', 'chalkboard'];
 
@@ -58,9 +61,9 @@ export const SceneView: React.FC<{
         >
           <Professor
             pose={state.pose}
-            emotion={state.emotion}
+            emotion={eyesFor(state)}
             mouth={mouthAt(t, voiced.mouthAlignment)}
-            blink={state.emotion !== 'happy' && isBlinking(frame + sceneIndex * 23, fps)}
+            blink={eyesFor(state) !== 'happy' && isBlinking(frame + sceneIndex * 23, fps)}
             scale={layout.host.scale}
             squash={squash}
           />
@@ -102,7 +105,7 @@ export const SceneSfx: React.FC<{manifest: EpisodeManifest; sceneIndex: number; 
           from={s.atSceneStart ? 0 : audioOffset + Math.round(cueTime(voiced, s as Parameters<typeof cueTime>[1]) * fps)}
           layout="none"
         >
-          <Audio src={staticFile(manifest.sfx[s.id])} volume={0.6} />
+          <Audio src={staticFile(manifest.sfx[s.id])} volume={SFX_VOLUME} />
         </Sequence>
       ))}
     </>

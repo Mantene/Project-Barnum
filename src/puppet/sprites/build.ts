@@ -17,14 +17,15 @@ const raster = (svg: string) => sharp(Buffer.from(svg)).png().toBuffer();
  * painted head pixels are locked (so wings can pass behind the beak), plus the whole torso
  * and legs regions. For patches, the model paints only inside the patch region.
  */
-export async function writeApiMask(kind: 'pose' | PatchKind, out: string, master?: string): Promise<void> {
-  if (kind !== 'pose') {
+export async function writeApiMask(kind: 'pose' | 'pose-face-locked' | PatchKind, out: string, master?: string): Promise<void> {
+  if (kind !== 'pose' && kind !== 'pose-face-locked') {
     await sharp(await raster(holesSvg([PATCH_REGIONS[kind]]))).toFile(out);
     return;
   }
   if (!master) throw new Error('pose mask needs the master image');
   const head = await keep(master, regionSvg(REGIONS.head));
-  const body = await raster(regionSvg([...REGIONS.torso, ...REGIONS.legs]));
+  // Face-locked poses can't repaint the beak, eyes or jaw area at all (no painted-in expressions).
+  const body = await raster(regionSvg([...REGIONS.torso, ...REGIONS.legs, ...(kind === 'pose-face-locked' ? [...ALL_PATCHES, REGIONS.jaw] : [])]));
   await sharp(body).composite([{input: head}]).png().toFile(out);
 }
 
@@ -43,7 +44,7 @@ async function keep(img: string | Buffer, svg: string): Promise<Buffer> {
  * A pose sprite: the edit, with the master's painted body pixels laid over the protected
  * regions, and the master's own beak, eye and crest pixels cut out so patches layer cleanly.
  */
-export async function composePose(edited: string, master: string, out: string): Promise<void> {
+export async function composePose(edited: string, master: string, out: string, opts: {clearJaw?: boolean} = {}): Promise<void> {
   const body = await keep(master, regionSvg(PROTECTED));
   const merged = await sharp(edited).ensureAlpha().composite([{input: body}]).png().toBuffer();
   // Cut the master's patch-region pixels (grown a few pixels so the edit's slightly offset
@@ -53,7 +54,9 @@ export async function composePose(edited: string, master: string, out: string): 
   // Dilation by blur + binarize (sharp's dilate() does not grow an extracted alpha channel).
   const grown = await alphaMap(await sharp(own).blur(GHOST_PX).png().toBuffer(), (v) => (v > 6 ? 255 : 0));
   const core = await alphaMap(await feathered(ALL_PATCHES), (v) => (v >= 250 ? 255 : 0));
-  const cut = await keepMask(grown, core);
+  // Poses whose art has its own open beak also clear the jaw area (it would show as a second lower beak).
+  const cutSource = opts.clearJaw ? await sharp(grown).composite([{input: await raster(regionSvg([REGIONS.jaw]))}]).png().toBuffer() : grown;
+  const cut = await keepMask(cutSource, core);
   await sharp(merged).composite([{input: cut, blend: 'dest-out'}]).png().toFile(out);
 }
 

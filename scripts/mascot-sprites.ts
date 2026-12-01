@@ -19,6 +19,7 @@ const spec = JSON.parse(readFileSync('prompts/mascot/sprites.json', 'utf8')) as 
   beaks: Record<string, string>;
   eyes: Record<string, string>;
   crest: Record<string, string>;
+  clearJaw?: string[];
 };
 // Measured in the spike: about 1,600 input and 1,400 output tokens per high-quality edit.
 const perEdit = imageCostUsd('gpt-image-2.6', {input_tokens: 1700, output_tokens: 1500});
@@ -28,7 +29,7 @@ if (!existsSync(MASTER)) {
   mkdirSync('assets/puppet', {recursive: true});
   copyFileSync('media/phase0/spike/master.png', MASTER);
 }
-for (const k of ['pose', 'beak', 'eyes', 'crest'] as const) await writeApiMask(k, join(MASKS, `${k}.png`), MASTER);
+for (const k of ['pose', 'pose-face-locked', 'beak', 'eyes', 'crest'] as const) await writeApiMask(k, join(MASKS, `${k}.png`), MASTER);
 
 const failures: string[] = [];
 async function raw(group: 'pose' | PatchKind, name: string, prompt: string): Promise<string | null> {
@@ -45,7 +46,7 @@ async function raw(group: 'pose' | PatchKind, name: string, prompt: string): Pro
   }
   try {
     const r = await editImage({
-      prompt: `${spec.style}\n\n${prompt}`, images: [MASTER], mask: join(MASKS, `${group}.png`),
+      prompt: `${spec.style}\n\n${prompt}`, images: [MASTER], mask: join(MASKS, `${group === 'pose' && spec.clearJaw?.includes(name) ? 'pose-face-locked' : group}.png`),
       model: 'gpt-image-2.6', size: '1024x1536', quality: 'high', background: 'transparent',
       outPath: path, purpose: 'phase0-sprites',
     });
@@ -64,7 +65,7 @@ await composePose(MASTER, MASTER, join(OUT, 'pose-neutral.png'));
 await composeGlasses(MASTER, join(OUT, 'glasses.png'));
 for (const [name, prompt] of Object.entries(spec.poses)) {
   const p = await raw('pose', name, prompt);
-  if (p) await composePose(p, MASTER, join(OUT, `pose-${name}.png`));
+  if (p) await composePose(p, MASTER, join(OUT, `pose-${name}.png`), {clearJaw: spec.clearJaw?.includes(name)});
 }
 const patchSets: [PatchKind, string, Record<string, string>][] = [
   ['beak', 'rest', spec.beaks],

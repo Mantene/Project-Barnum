@@ -3,7 +3,7 @@ import {mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {describe, expect, it} from 'vitest';
-import {loudnorm, measureLufs} from '../../src/pipeline/loudnorm';
+import {loudnorm, measurePeakDb, measureLufs, peakNormalize} from '../../src/pipeline/loudnorm';
 
 describe('loudnorm', () => {
   it('brings a quiet signal to -14 LUFS within 1 LU', async () => {
@@ -16,4 +16,14 @@ describe('loudnorm', () => {
     await loudnorm(quiet, out);
     expect(Math.abs((await measureLufs(out)) + 14)).toBeLessThan(1);
   }, 60_000);
+
+  it('peak-normalizes a quiet clip to -6 dBFS', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'pk-'));
+    const quiet = join(dir, 'q.wav');
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=f=440:d=1', '-af', 'volume=-40dB', quiet]);
+    expect(await measurePeakDb(quiet)).toBeLessThan(-35);
+    const out = join(dir, 'n.wav');
+    await peakNormalize(quiet, out, -6);
+    expect(Math.abs((await measurePeakDb(out)) + 6)).toBeLessThan(0.6);
+  }, 30_000);
 });

@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {isBlinking, puppetStateAt, type Beat} from '../../src/puppet/timeline';
+import {eyesFor, isBlinking, puppetStateAt, type Beat} from '../../src/puppet/timeline';
 
 const beats: Beat[] = [
   {t: 0, pose: 'neutral'},
@@ -24,5 +24,11 @@ describe('puppetStateAt', () => {
     const n = Array.from({length: 300}, (_, f) => isBlinking(f, 30)).filter(Boolean).length;
     expect(n).toBeGreaterThan(8);
     expect(n).toBeLessThan(40);
+  });
+
+  it('happy (closed-crescent) eyes last about a second, then open again', () => {
+    expect(eyesFor(puppetStateAt(1.5, beats))).toBe('happy');
+    expect(eyesFor(puppetStateAt(3, beats))).toBe('neutral');
+    expect(eyesFor(puppetStateAt(0.5, beats))).toBe('neutral');
   });
 });

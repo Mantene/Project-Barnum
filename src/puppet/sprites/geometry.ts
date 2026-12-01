@@ -6,7 +6,7 @@ export type Polygon = Point[];
 
 export const CANVAS = {w: 1024, h: 1536};
 
-export const REGIONS: {head: Polygon[]; torso: Polygon[]; legs: Polygon[]; beak: Polygon; eyes: Polygon; crest: Polygon} = {
+export const REGIONS: {head: Polygon[]; torso: Polygon[]; legs: Polygon[]; beak: Polygon; eyes: Polygon; crest: Polygon; jaw: Polygon} = {
   // crest, head, beak (with room for it to open) and neck
   head: [[[380, 0], [655, 0], [655, 200], [708, 209], [846, 316], [856, 428], [580, 440], [575, 480], [440, 480], [380, 330]]],
   // scarf, jacket front, waistcoat and belly; the sleeves stay outside so poses can move them
@@ -18,6 +18,9 @@ export const REGIONS: {head: Polygon[]; torso: Polygon[]; legs: Polygon[]; beak:
   eyes: [[462, 96], [648, 96], [648, 212], [462, 212]],
   // top of the head and crest feathers (for the spare-spectacles gag)
   crest: [[381, 1], [654, 1], [654, 95], [462, 95], [462, 212], [440, 300], [385, 320]],
+  // Under the closed beak, where an open lower beak would hang. Some pose edits paint their
+  // own open beak here; those poses clear it (clearJaw) so only the lip-sync beak shows.
+  jaw: [[505, 262], [555, 275], [800, 362], [848, 410], [720, 418], [575, 418], [556, 330]],
 };
 
 // Spectacle rims (measured at 4x zoom). Drawn from the master as a fixed top layer so the

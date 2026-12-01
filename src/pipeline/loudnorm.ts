@@ -36,3 +36,17 @@ export async function loudnorm(inPath: string, outPath: string, targetLufs = -14
     outPath,
   ]);
 }
+
+/** Highest sample level of a file, in dBFS. */
+export async function measurePeakDb(path: string): Promise<number> {
+  const err = await ffmpegStderr(['-i', path, '-af', 'volumedetect', '-f', 'null', '-']);
+  const m = err.match(/max_volume:\s*(-?[\d.]+) dB/);
+  if (!m) throw new Error(`could not measure peak of ${path}`);
+  return Number(m[1]);
+}
+
+/** Scales a short clip (a sound effect) so its loudest sample sits at targetDb. */
+export async function peakNormalize(inPath: string, outPath: string, targetDb = -6): Promise<void> {
+  const gain = targetDb - (await measurePeakDb(inPath));
+  await ffmpegStderr(['-y', '-i', inPath, '-af', `volume=${gain.toFixed(2)}dB`, outPath]);
+}

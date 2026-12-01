@@ -87,3 +87,15 @@
 {"ts":"2026-12-01T20:57:34.598Z","service":"openai","amount":0.044206,"unit":"usd","purpose":"ep001-props","episode":"001"}
 {"ts":"2026-12-01T20:57:58.756Z","service":"openai","amount":0.04423,"unit":"usd","purpose":"ep001-props","episode":"001"}
 {"ts":"2026-12-01T20:58:20.895Z","service":"openai","amount":0.04415,"unit":"usd","purpose":"ep001-props","episode":"001"}
+{"ts":"2026-12-01T21:49:48.892Z","service":"openai","amount":0.054416,"unit":"usd","purpose":"phase0-sprites"}
+{"ts":"2026-12-01T21:50:12.843Z","service":"elevenlabs","amount":6,"unit":"credits","purpose":"sfx-library"}
+{"ts":"2026-12-01T21:50:14.426Z","service":"elevenlabs","amount":8,"unit":"credits","purpose":"sfx-library"}
+{"ts":"2026-12-01T21:50:16.468Z","service":"elevenlabs","amount":9,"unit":"credits","purpose":"sfx-library"}
+{"ts":"2026-12-01T21:50:17.981Z","service":"elevenlabs","amount":7,"unit":"credits","purpose":"sfx-library"}
+{"ts":"2026-12-01T21:50:20.118Z","service":"elevenlabs","amount":14,"unit":"credits","purpose":"sfx-library"}
+{"ts":"2026-12-01T21:50:22.343Z","service":"elevenlabs","amount":8,"unit":"credits","purpose":"sfx-library"}
+{"ts":"2026-12-01T21:50:23.990Z","service":"elevenlabs","amount":11,"unit":"credits","purpose":"sfx-library"}
+{"ts":"2026-12-01T21:50:26.123Z","service":"elevenlabs","amount":9,"unit":"credits","purpose":"sfx-library"}
+{"ts":"2026-12-01T21:50:27.585Z","service":"elevenlabs","amount":6,"unit":"credits","purpose":"sfx-library"}
+{"ts":"2026-12-01T21:50:28.952Z","service":"elevenlabs","amount":14,"unit":"credits","purpose":"sfx-library"}
+{"ts":"2026-12-01T21:50:30.458Z","service":"elevenlabs","amount":20,"unit":"credits","purpose":"sfx-library"}

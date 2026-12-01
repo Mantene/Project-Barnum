@@ -39,8 +39,8 @@ describe('composePose', () => {
   it('lets a wing show through empty background inside the head region', async () => {
     const out = join(dir, 'pose2.png');
     await composePose(edited, master, out);
-    // (800, 380) is inside the head region next to the beak, transparent in the master
-    expect(await px(out, 800, 380)).toEqual([0, 0, 255, 255]);
+    // (830, 330) is inside the head region beside the beak tip, transparent in the master
+    expect(await px(out, 830, 330)).toEqual([0, 0, 255, 255]);
   });
 
   it("cuts the master's own beak and eye pixels so patches don't ghost", async () => {
@@ -65,7 +65,21 @@ describe('composePose ghost removal', () => {
     const out = join(dir, 'pose4.png');
     await composePose(edited, m3, out);
     expect((await px(out, 642, 300))[3]).toBe(0); // 2 px outside the master beak: cut
-    expect(await px(out, 800, 395)).toEqual([0, 0, 255, 255]); // far from it: wing kept
+    expect(await px(out, 830, 330)).toEqual([0, 0, 255, 255]); // beside the beak tip, outside the jaw zone: wing kept
+  });
+});
+
+describe('jaw zone', () => {
+  it("clears anything a pose edit painted under the beak (no second lower beak)", async () => {
+    const out = join(dir, 'pose-jaw.png');
+    await composePose(edited, master, out, {clearJaw: true}); // edit is solid blue; master is empty there
+    expect((await px(out, 650, 380))[3]).toBe(0);
+  });
+
+  it('keeps wings and props behind the beak in poses that do not clear the jaw', async () => {
+    const out = join(dir, 'pose-nojaw.png');
+    await composePose(edited, master, out);
+    expect(await px(out, 650, 380)).toEqual([0, 0, 255, 255]);
   });
 });
 
@@ -74,7 +88,7 @@ describe('writeApiMask', () => {
     const out = join(dir, 'mask.png');
     await writeApiMask('pose', out, master);
     expect((await px(out, 510, 310))[3]).toBe(255); // protected
-    expect((await px(out, 800, 380))[3]).toBe(0); // editable
+    expect((await px(out, 830, 330))[3]).toBe(0); // editable
     expect((await px(out, 520, 700))[3]).toBe(255); // torso stays protected
   });
 });
@@ -130,5 +144,13 @@ describe('feathered patch borders', () => {
 
   it('cuts the base fully deep inside a patch', async () => {
     expect((await px(pose, 700, 330))[3]).toBe(0);
+  });
+
+  it('face-locked pose mask also locks the beak and jaw areas', async () => {
+    const out = join(dir, 'mask-face.png');
+    await writeApiMask('pose-face-locked', out, master);
+    expect((await px(out, 650, 380))[3]).toBe(255); // jaw
+    expect((await px(out, 700, 300))[3]).toBe(255); // beak region
+    expect((await px(out, 900, 200))[3]).toBe(0); // open background stays editable
   });
 });

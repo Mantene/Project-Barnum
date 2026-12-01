@@ -1,4 +1,5 @@
 // YouTube title, description (with chapters, sources and credits) and tags.
+import channel from '../../config/channel.json';
 import {wordsOf, type EpisodeScript} from './schema';
 import type {Timeline} from './timing';
 
@@ -38,6 +39,8 @@ export function description(script: EpisodeScript, timeline: Timeline, musicCred
     '',
     summary,
     ...(ch.length ? ['', 'Chapters:', ...ch.map((c) => `${c.start} ${c.title}`)] : []),
+    '',
+    `Support the channel on Patreon: ${channel.patreon}`,
     '',
     'Sources:',
     ...script.sources.map((s) => `- ${s.label}: ${s.url}`),

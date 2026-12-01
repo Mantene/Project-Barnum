@@ -1,11 +1,11 @@
 {
-  "_note": "Masked gpt-image-2.6 edits of assets/puppet/master.png. 'Right' and 'left' mean the right and left side of the image. Every prompt is appended to the shared 'style' line. Beak and eye patches are drawn without spectacles; public/puppet/glasses.png (from the master) is layered on top.",
+  "_note": "Masked gpt-image-2.6 edits of assets/puppet/master.png. 'Right' and 'left' mean the right and left side of the image. Every prompt is appended to the shared 'style' line. Beak and eye patches are drawn without spectacles; public/puppet/glasses.png (from the master) is layered on top. Poses listed in clearJaw had an open beak painted into the pose art; its jaw area is cleared.",
   "style": "Same character, same art style, same outlines and colors as the reference: Professor Ambrose Muddle the heron in his tweed jacket, mustard waistcoat and teal tartan scarf. Keep everything outside the editable area exactly as it is. Transparent background, no text.",
   "poses": {
     "explain": "His wing on the right side of the image is raised to shoulder height and opened outward, palm up, gesturing as if explaining a point. The wing on the left side hangs relaxed. Tweed sleeves follow the wings.",
     "point": "His wing on the right side of the image is raised high, holding a long thin wooden pointer stick that points up and to the right. The wing on the left side hangs relaxed. Tweed sleeves follow the wings.",
     "triumph": "Both wings are thrown up above his shoulders in triumph, feathers spread wide. Tweed sleeves follow the wings.",
-    "oops": "Both wings are flung out to the sides in a clumsy, flustered flail, feathers splayed, as if he just dropped something. Tweed sleeves follow the wings.",
+    "oops": "Both wings are flung out to the sides in a clumsy, flustered flail, feathers splayed, as if he just dropped something. His face and beak are unchanged (beak closed). Tweed sleeves follow the wings.",
     "shrug": "Both wings are raised outward at elbow height with the feather tips turned up, in an apologetic shrug. Tweed sleeves follow the wings.",
     "think": "His wing on the left side of the image rests on his hip. His wing on the right side of the image holds a small open red book out to the side at chest height, as if reading from it. Tweed sleeves follow the wings."
   },
@@ -28,5 +28,8 @@
   },
   "crest": {
     "spectacles": "A second pair of round gold spectacles is pushed up and resting on top of his head among the crest feathers, slightly askew."
-  }
+  },
+  "clearJaw": [
+    "oops"
+  ]
 }
