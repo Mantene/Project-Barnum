@@ -22,6 +22,10 @@ export type ProfessorProps = {
   bodyTilt?: number;
   /** Vertical head offset in px (for bobs and recoils). */
   headDy?: number;
+  /** Hide the pose's held prop, e.g. after it has been dropped. */
+  hideProp?: boolean;
+  /** A second pair of spectacles pushed up on the crest (running gag). */
+  spareSpectacles?: boolean;
 };
 
 export const Professor: React.FC<ProfessorProps> = ({
@@ -35,6 +39,8 @@ export const Professor: React.FC<ProfessorProps> = ({
   armRight,
   bodyTilt,
   headDy = 0,
+  hideProp = false,
+  spareSpectacles = false,
 }) => {
   const spec = poses[pose];
   const left = armLeft ?? spec.armLeft;
@@ -54,10 +60,10 @@ export const Professor: React.FC<ProfessorProps> = ({
         <Arms left={left} right={right} layer="back" />
         <Body />
         <g transform={`translate(0 ${headDy})`}>
-          <Head mouth={mouth} emotion={emotion} blink={blink} lookX={look} />
+          <Head mouth={mouth} emotion={emotion} blink={blink} lookX={look} spareSpectacles={spareSpectacles} />
         </g>
         <Scarf />
-        <Arms left={left} right={right} prop={spec.prop} layer="front" />
+        <Arms left={left} right={right} prop={hideProp ? undefined : spec.prop} layer="front" />
       </g>
     </svg>
   );

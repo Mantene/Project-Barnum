@@ -1,7 +1,7 @@
 import {renderToStaticMarkup} from 'react-dom/server';
 import {describe, expect, it} from 'vitest';
 import {Professor} from '../../src/puppet/Professor';
-import {POSES, poses, type Pose} from '../../src/puppet/poses';
+import {POSES, poses} from '../../src/puppet/poses';
 import type {MouthShape} from '../../src/puppet/visemes';
 
 const MOUTHS: MouthShape[] = ['rest', 'A', 'E', 'I', 'O', 'U', 'MBP', 'FV', 'L'];
@@ -14,7 +14,7 @@ describe('Professor puppet', () => {
   });
 
   it('renders every pose × mouth without throwing', () => {
-    for (const pose of POSES as Pose[]) {
+    for (const pose of POSES) {
       for (const mouth of MOUTHS) {
         const svg = render({pose, mouth});
         expect(svg.startsWith('<svg')).toBe(true);
@@ -50,5 +50,14 @@ describe('Professor puppet', () => {
   it('pose props appear only when the pose holds them', () => {
     expect(render({pose: 'point', mouth: 'rest'})).toContain('data-prop="pointer"');
     expect(render({pose: 'neutral', mouth: 'rest'})).not.toContain('data-prop=');
+  });
+
+  it('hideProp removes the held prop (for drops)', () => {
+    expect(render({pose: 'oops', mouth: 'rest', hideProp: true})).not.toContain('data-prop=');
+  });
+
+  it('spareSpectacles draws a second pair on the crest', () => {
+    expect(render({pose: 'neutral', mouth: 'rest', spareSpectacles: true})).toContain('data-part="spare-spectacles"');
+    expect(render({pose: 'neutral', mouth: 'rest'})).not.toContain('spare-spectacles');
   });
 });

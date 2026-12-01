@@ -4,11 +4,12 @@ import {Mouth} from './Mouth';
 import {C, OUTLINE} from './style';
 
 /** Neck, head, crest, eyes, beak and spectacles. The head group can bob via headDy. */
-export const Head: React.FC<{mouth: MouthShape; emotion: Emotion; blink: boolean; lookX: number}> = ({
+export const Head: React.FC<{mouth: MouthShape; emotion: Emotion; blink: boolean; lookX: number; spareSpectacles?: boolean}> = ({
   mouth,
   emotion,
   blink,
   lookX,
+  spareSpectacles = false,
 }) => (
   <g data-part="head">
     {/* long S-curved neck: dark outline stroke under a white stroke */}
@@ -33,6 +34,13 @@ export const Head: React.FC<{mouth: MouthShape; emotion: Emotion; blink: boolean
       <circle cx={372} cy={150} r={13} />
       <path d="M357 148 L359 148 M331 142 L312 132" />
     </g>
+    {spareSpectacles && (
+      <g data-part="spare-spectacles" fill="none" stroke="#c99a2e" strokeWidth={4} transform="rotate(-12 296 84)">
+        <circle cx={282} cy={84} r={12} fill="#ffffff" fillOpacity={0.35} />
+        <circle cx={310} cy={84} r={12} fill="#ffffff" fillOpacity={0.35} />
+        <path d="M294 84 L298 84" />
+      </g>
+    )}
     {emotion === 'flustered' && <path d="M250 104 q-8 14 0 20 q8 -6 0 -20 z" fill="#8fd3ff" stroke={C.ink} strokeWidth={3} />}
     </g>
   </g>

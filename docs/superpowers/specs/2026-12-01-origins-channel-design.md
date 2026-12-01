@@ -154,6 +154,9 @@ session. No scheduler or automation runs between sessions.
   (git and/or Drive) so a later session can resume an episode.
 - *Claude's call:* the pilot confirms the Drive connector accepts large
   MP4s. If it does not, fall back to Git LFS for finished videos only.
+  *Phase 0 result (2026-12-01):* a 2.9 MB 1080p MP4 uploaded fine using the
+  connector's file-reference upload. Full episodes, at roughly 30–150 MB,
+  are still untested; the pilot checks them.
 
 **Budget.**
 - **ElevenLabs Creator:** 121k credits per month (about 120 minutes of
