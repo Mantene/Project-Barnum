@@ -45,6 +45,21 @@ describe('voice', () => {
     expect(existsSync(req().outPath)).toBe(false);
   });
 
+  it('stores normalized alignment when the API sends it', async () => {
+    const normalized = {characters: ['h', 'i'], character_start_times_seconds: [0, 0.1], character_end_times_seconds: [0.1, 0.2]};
+    const fetchImpl = async () =>
+      new Response(JSON.stringify({audio_base64: MP3.toString('base64'), alignment, normalized_alignment: normalized}), {status: 200});
+    const r = await synthesize(req(), {fetchImpl, ledgerDir, baseDelayMs: 1});
+    expect(r.normalizedAlignment).toEqual(normalized);
+    expect(JSON.parse(readFileSync(`${r.audioPath}.normalized.json`, 'utf8'))).toEqual(normalized);
+  });
+
+  it('normalizedAlignment is null when absent', async () => {
+    const r = await synthesize(req(), {fetchImpl: async () => ok(), ledgerDir, baseDelayMs: 1});
+    expect(r.normalizedAlignment).toBeNull();
+    expect(existsSync(`${r.audioPath}.normalized.json`)).toBe(false);
+  });
+
   it('listVoices maps id, name and labels', async () => {
     const fetchImpl = async () => new Response(JSON.stringify({voices: [{voice_id: 'a', name: 'Arthur', labels: {accent: 'british'}}]}));
     expect(await listVoices({fetchImpl})).toEqual([{voiceId: 'a', name: 'Arthur', labels: {accent: 'british'}}]);

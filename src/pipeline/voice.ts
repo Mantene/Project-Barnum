@@ -22,7 +22,7 @@ export async function listVoices(deps: Deps = {}): Promise<Voice[]> {
 export async function synthesize(
   req: {voiceId: string; text: string; modelId?: string; outPath: string; purpose: string; episode?: string},
   deps: Deps = {},
-): Promise<{audioPath: string; alignment: CharAlignment; credits: number}> {
+): Promise<{audioPath: string; alignment: CharAlignment; normalizedAlignment: CharAlignment | null; credits: number}> {
   const credits = req.text.length;
   assertWithinBudget('elevenlabs', credits, {dir: deps.ledgerDir});
   const url = `${API}/text-to-speech/${req.voiceId}/with-timestamps`;
@@ -31,13 +31,16 @@ export async function synthesize(
     {method: 'POST', headers: HEADERS, body: JSON.stringify({text: req.text, model_id: req.modelId ?? DEFAULT_TTS_MODEL})},
     {fetchImpl: deps.fetchImpl, baseDelayMs: deps.baseDelayMs},
   );
-  const json = await jsonOrThrow<{audio_base64: string; alignment: CharAlignment}>(res, url);
+  const json = await jsonOrThrow<{audio_base64: string; alignment: CharAlignment; normalized_alignment?: CharAlignment | null}>(res, url);
   mkdirSync(dirname(req.outPath), {recursive: true});
   writeFileSync(req.outPath, Buffer.from(json.audio_base64, 'base64'));
   writeFileSync(`${req.outPath}.alignment.json`, JSON.stringify(json.alignment));
+  const normalizedAlignment = json.normalized_alignment ?? null;
+  // Normalized text spells out digits ("1839" -> "eighteen thirty-nine"), so it suits lip-sync.
+  if (normalizedAlignment) writeFileSync(`${req.outPath}.normalized.json`, JSON.stringify(normalizedAlignment));
   recordSpend(
     {service: 'elevenlabs', amount: credits, unit: 'credits', purpose: req.purpose, episode: req.episode},
     {dir: deps.ledgerDir},
   );
-  return {audioPath: req.outPath, alignment: json.alignment, credits};
+  return {audioPath: req.outPath, alignment: json.alignment, normalizedAlignment, credits};
 }
