@@ -8,3 +8,5 @@
 {"ts":"2026-12-01T18:26:21.845Z","service":"openai","amount":0.054528,"unit":"usd","purpose":"phase0-concepts"}
 {"ts":"2026-12-01T18:26:50.998Z","service":"openai","amount":0.054576,"unit":"usd","purpose":"phase0-concepts"}
 {"ts":"2026-12-01T18:27:21.633Z","service":"openai","amount":0.054568,"unit":"usd","purpose":"phase0-concepts"}
+{"ts":"2026-12-01T18:29:30.599Z","service":"elevenlabs","amount":210,"unit":"credits","purpose":"phase0-voices"}
+{"ts":"2026-12-01T18:29:35.414Z","service":"elevenlabs","amount":210,"unit":"credits","purpose":"phase0-voices"}
