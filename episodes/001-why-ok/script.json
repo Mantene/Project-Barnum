@@ -1,0 +1,678 @@
+{
+  "number": 1,
+  "slug": "why-ok",
+  "title": "Why do we say OK?",
+  "series": "words",
+  "music": "thingamajig",
+  "sources": [
+    {
+      "label": "Wikipedia, \"OK\" (summarising Allen Walker Read, American Speech, 1963-64)",
+      "url": "https://en.wikipedia.org/wiki/OK"
+    },
+    {
+      "label": "Wikipedia, \"List of proposed etymologies of OK\"",
+      "url": "https://en.wikipedia.org/wiki/List_of_proposed_etymologies_of_OK"
+    },
+    {
+      "label": "Merriam-Webster, \"The Hilarious History of 'OK'\"",
+      "url": "https://www.merriam-webster.com/wordplay/the-hilarious-history-of-ok-okay"
+    },
+    {
+      "label": "History.com, \"OK enters national vernacular\"",
+      "url": "https://www.history.com/this-day-in-history/march-23/ok-enters-national-vernacular"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cold-open",
+      "layout": "host-left",
+      "background": "teal",
+      "chapter": "The world's favourite word",
+      "narration": "Ah. OK. Two little letters. They say it is the most frequently spoken word on the planet. You have said it today. You will say it again in a moment. Go on. There. Splendid.",
+      "beats": [
+        {
+          "atWord": "OK",
+          "pose": "explain",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "planet",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "Go",
+          "pose": "neutral",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "Splendid",
+          "pose": "triumph",
+          "emotion": "happy"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "OK",
+          "kind": "title",
+          "content": "OK"
+        },
+        {
+          "atWord": "Go",
+          "kind": "label",
+          "content": "(go on, say it)"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "OK",
+          "id": "pop"
+        },
+        {
+          "atWord": "Splendid",
+          "id": "ding"
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "layout": "host-right",
+      "background": "navy",
+      "narration": "But what does it actually stand for? O for, um, okay? K for... kay? That is not a word. That is a filing system.",
+      "beats": [
+        {
+          "atWord": "But",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "kay",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "filing",
+          "pose": "oops",
+          "emotion": "surprised"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "stand",
+          "kind": "title",
+          "content": "O = ?  K = ?"
+        },
+        {
+          "atWord": "filing",
+          "kind": "stamp",
+          "content": "FILED UNDER K"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "filing",
+          "id": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "myths",
+      "layout": "host-small",
+      "background": "chalkboard",
+      "chapter": "The usual suspects",
+      "narration": "Ask around and you will hear wonderful theories. A president who could not spell. Very relatable. A Choctaw word, okeh, meaning it is so. A West African phrase. A diary from eighteen fifteen. Lovely stories. But most dictionaries now side with something much sillier.",
+      "beats": [
+        {
+          "atWord": "Ask",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "sillier",
+          "pose": "oops",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "old-dictionary",
+          "prompt": "a thick old leather-bound dictionary lying open, pages fluttering",
+          "at": {
+            "atWord": "Choctaw"
+          },
+          "position": "left"
+        },
+        {
+          "id": "old-diary",
+          "prompt": "a small battered handwritten diary from the early 1800s, ink blots on the page",
+          "at": {
+            "atWord": "diary"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "president",
+          "kind": "label",
+          "content": "Theory 1: bad spelling"
+        },
+        {
+          "atWord": "Choctaw",
+          "kind": "label",
+          "content": "Theory 2: Choctaw \"okeh\""
+        },
+        {
+          "atWord": "African",
+          "kind": "label",
+          "content": "Theory 3: West Africa"
+        },
+        {
+          "atWord": "diary",
+          "kind": "label",
+          "content": "Theory 4: a mysterious diary"
+        },
+        {
+          "atWord": "sillier",
+          "kind": "stamp",
+          "content": "PLOT TWIST"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "sillier",
+          "id": "record-scratch"
+        }
+      ]
+    },
+    {
+      "id": "boston",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "Boston, 1838",
+      "narration": "The real story starts in Boston, in the summer of eighteen thirty-eight, with newspaper editors who were, frankly, bored.",
+      "beats": [
+        {
+          "atWord": "real",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "bored",
+          "pose": "shrug",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "newspaper-1838",
+          "prompt": "a folded 1830s Boston newspaper with an ornate masthead and tiny columns of text, no readable words",
+          "at": {
+            "atWord": "newspaper"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Boston",
+          "kind": "stamp",
+          "content": "BOSTON, 1838"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "newspaper",
+          "id": "paper-rustle"
+        }
+      ]
+    },
+    {
+      "id": "fad",
+      "layout": "kinetic-full",
+      "background": "navy",
+      "narration": "They started a craze for abbreviations. O F M meant our first men. N G meant no go. G T meant gone to Texas. And S P meant small potatoes. Nobody knows why anyone needed an abbreviation for small potatoes. But here we are.",
+      "beats": [],
+      "props": [
+        {
+          "id": "small-potatoes",
+          "prompt": "three comically tiny potatoes sitting together, cute and slightly sad",
+          "at": {
+            "atWord": "potatoes"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "They",
+          "kind": "title",
+          "content": "THE ABBREVIATION CRAZE"
+        },
+        {
+          "atWord": "our",
+          "kind": "kinetic",
+          "content": "OFM = our first men"
+        },
+        {
+          "atWord": "no",
+          "kind": "kinetic",
+          "content": "NG = no go"
+        },
+        {
+          "atWord": "gone",
+          "kind": "kinetic",
+          "content": "GT = gone to Texas"
+        },
+        {
+          "atWord": "small",
+          "kind": "kinetic",
+          "content": "SP = small potatoes"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "potatoes",
+          "id": "boing"
+        }
+      ]
+    },
+    {
+      "id": "misspell",
+      "layout": "host-right",
+      "background": "teal",
+      "narration": "Then they made it funnier, by spelling things wrong on purpose. O W meant oll wright. Which is all right, spelled by someone in a tremendous hurry.",
+      "beats": [
+        {
+          "atWord": "wrong",
+          "pose": "point",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "tremendous",
+          "pose": "oops",
+          "emotion": "flustered"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "oll",
+          "kind": "kinetic",
+          "content": "oll wright",
+          "keep": [
+            0,
+            4
+          ],
+          "collapseAt": {
+            "atWord": "Which"
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "Which",
+          "id": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "first-ok",
+      "layout": "prop-full",
+      "background": "paper",
+      "chapter": "The first OK",
+      "narration": "On the twenty-third of March, eighteen thirty-nine, the Boston Morning Post printed it. O K, all correct. In a joke about something called the Anti-Bell-Ringing Society. Yes. That was a real society.",
+      "beats": [],
+      "props": [
+        {
+          "id": "morning-post",
+          "prompt": "an 1839 newspaper front page with a big ornate masthead, one tiny paragraph circled in red ink, no readable words",
+          "at": {
+            "atWord": "On"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "On",
+          "kind": "stamp",
+          "content": "23 MARCH 1839"
+        },
+        {
+          "atWord": "all",
+          "kind": "label",
+          "content": "\"o.k. — all correct\""
+        },
+        {
+          "atWord": "Anti-Bell-Ringing",
+          "kind": "label",
+          "content": "The Anti-Bell-Ringing Society"
+        },
+        {
+          "atWord": "real",
+          "kind": "stamp",
+          "content": "100% REAL"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "On",
+          "id": "stamp"
+        },
+        {
+          "atWord": "real",
+          "id": "crowd-gasp"
+        }
+      ]
+    },
+    {
+      "id": "oll-korrect",
+      "layout": "kinetic-full",
+      "background": "navy",
+      "narration": "Oll korrect. Get it? Neither did most people. Which is exactly why it was funny.",
+      "beats": [],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Oll",
+          "kind": "kinetic",
+          "content": "oll korrect",
+          "keep": [
+            0,
+            4
+          ],
+          "collapseAt": {
+            "atWord": "Neither"
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "Neither",
+          "id": "record-scratch"
+        }
+      ]
+    },
+    {
+      "id": "catching-on",
+      "layout": "host-right",
+      "background": "navy",
+      "narration": "And here is the clever bit. Soon, other papers were printing O K with no explanation at all. Which tells us readers already knew it. The joke had escaped into the wild.",
+      "beats": [
+        {
+          "atWord": "clever",
+          "pose": "point",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "escaped",
+          "pose": "oops",
+          "emotion": "surprised"
+        }
+      ],
+      "props": [
+        {
+          "id": "newspaper-stack",
+          "prompt": "a messy stack of 1830s newspapers, some fluttering loose",
+          "at": {
+            "atWord": "papers"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "explanation",
+          "kind": "label",
+          "content": "no explanation needed"
+        },
+        {
+          "atWord": "escaped",
+          "kind": "stamp",
+          "content": "IT ESCAPED"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "escaped",
+          "id": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "van-buren",
+      "layout": "host-left",
+      "background": "teal",
+      "chapter": "How it spread",
+      "narration": "OK might have gone the way of small potatoes. But in eighteen forty, President Martin Van Buren ran for re-election. He came from Kinderhook, New York, so his supporters called him Old Kinderhook. Vote for O K! Which was a lot snappier than his actual Dutch name. Suddenly the joke was everywhere.",
+      "beats": [
+        {
+          "atWord": "might",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Kinderhook",
+          "occurrence": 2,
+          "pose": "point",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "everywhere",
+          "pose": "triumph",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "id": "campaign-banner",
+          "prompt": "an 1840 election campaign banner with stars and stripes bunting and the big letters O.K. in the middle",
+          "at": {
+            "atWord": "Vote"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Old",
+          "kind": "kinetic",
+          "content": "Old Kinderhook",
+          "keep": [
+            0,
+            4
+          ]
+        },
+        {
+          "atWord": "Vote",
+          "kind": "title",
+          "content": "VOTE O.K.!"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "Vote",
+          "id": "pop"
+        }
+      ]
+    },
+    {
+      "id": "attack-ad",
+      "layout": "host-small",
+      "background": "chalkboard",
+      "narration": "His opponents fired back that O K was how the previous president, Andrew Jackson, spelled all correct, because he could not spell. Political attack ads. Older than you think.",
+      "beats": [
+        {
+          "atWord": "opponents",
+          "pose": "explain",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "Political",
+          "pose": "shrug",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "school-slate",
+          "prompt": "an old wooden-framed school chalk slate with the words OLL KORRECT scrawled on it in wobbly chalk",
+          "at": {
+            "atWord": "spelled"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Political",
+          "kind": "stamp",
+          "content": "1840 ATTACK AD"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "spell",
+          "id": "crowd-gasp"
+        }
+      ]
+    },
+    {
+      "id": "detective",
+      "layout": "host-right",
+      "background": "paper",
+      "chapter": "The detective",
+      "narration": "So who worked all this out? A linguist called Allen Walker Read, who spent years reading very old newspapers, and published the answer in nineteen sixty-three. As for that eighteen fifteen diary, scholars tracked it down, photographed it, enlarged it, studied it, and concluded that whatever the marks were, they were not OK.",
+      "beats": [
+        {
+          "atWord": "So",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "published",
+          "pose": "point",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "diary",
+          "pose": "explain",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "concluded",
+          "pose": "neutral",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "magnifier",
+          "prompt": "a brass magnifying glass hovering over a smudged ink mark on old paper",
+          "at": {
+            "atWord": "enlarged"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Allen",
+          "kind": "label",
+          "content": "Allen Walker Read, linguist"
+        },
+        {
+          "atWord": "not",
+          "kind": "title",
+          "content": "NOT OK"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "not",
+          "id": "thud"
+        }
+      ]
+    },
+    {
+      "id": "sign-off",
+      "layout": "host-left",
+      "background": "teal",
+      "chapter": "Class dismissed",
+      "narration": "So OK began as a misspelled joke, in a Boston newspaper, about bells. And now it may be the most used word on Earth, in more languages than I can pronounce. Which is a great comfort to anyone who has ever made a typo. Right. Class dismissed. Is that OK? Splendid.",
+      "beats": [
+        {
+          "atWord": "misspelled",
+          "pose": "explain",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "typo",
+          "pose": "shrug",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "Class",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Splendid",
+          "pose": "triumph",
+          "emotion": "happy"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "misspelled",
+          "kind": "kinetic",
+          "content": "oll korrect",
+          "keep": [
+            0,
+            4
+          ],
+          "collapseAt": {
+            "atWord": "now"
+          }
+        },
+        {
+          "atWord": "Class",
+          "kind": "title",
+          "content": "CLASS DISMISSED"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "Class",
+          "id": "chalk-squeak"
+        },
+        {
+          "atWord": "Splendid",
+          "id": "ding"
+        }
+      ]
+    }
+  ],
+  "short": {
+    "sceneIds": [
+      "fad",
+      "misspell",
+      "first-ok",
+      "oll-korrect"
+    ],
+    "hook": "OK started as a typo. On purpose."
+  },
+  "thumbnail": {
+    "texts": [
+      "OK = TYPO?!",
+      "A JOKE?!"
+    ],
+    "pose": "point",
+    "emotion": "surprised",
+    "prop": "morning-post"
+  }
+}
