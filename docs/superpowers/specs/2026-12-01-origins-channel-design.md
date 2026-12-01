@@ -1,0 +1,231 @@
+# Project Barnum: "Origins" YouTube Channel — Design
+
+Date: 2026-12-01 · Status: draft for owner approval
+
+## 1. Intent
+
+The owner wants a side-project YouTube channel of short, funny, animated
+educational videos, produced end to end by Claude (research, script, voice,
+animation, render, packaging). The owner approves topics and final cuts but
+does not do production work.
+
+Why this niche: the owner wants high search demand with weak competition, and
+videos with staying power (evergreen, not news-driven). Word and phrase
+origins is a personal interest of the owner.
+
+## 2. The channel
+
+**Topic:** "Why is it like this?" origin stories of everyday words and things.
+
+- **Core series — Word origins.** Why do we say "OK", "goodbye", "nerd"…
+- **Everyday things.** Why are pencils yellow, why is a week seven days…
+- **Sub-series — Adulting origins.** The *history* behind grown-up paperwork
+  and money words: "mortgage", the credit score, US tax day, the 9-to-5. These
+  are told as history, never as advice (see §6).
+
+**Format:**
+- Main videos: 3–5 minutes, 16:9, one question per video. *(Claude's call:
+  research showed competitor videos in this range; long enough for a story
+  with a twist, short enough to keep a joke density of roughly one gag every
+  10–15 seconds.)*
+- One YouTube Short (9:16, under 60 s) cut from each main video, re-edited and
+  re-framed, not a crop of the same timeline (§6).
+- Cadence target: 1 main video + 1 Short per week. *(Claude's call; adjustable.)*
+
+**Recurring story shape** (a guide, not a fixed template; vary it):
+cold-open gag → the question → the popular (often wrong) explanation → the
+real story with evidence → a twist or modern payoff → sign-off gag.
+"Myth vs. real story" is the channel's signature angle, because folk
+etymologies are common and debunking them is both funny and differentiating.
+
+**Market evidence (from research, 2026-12-01):** YouTube searches for word
+origins return ~20 videos each, mostly tiny low-effort AI channels (1–200
+views); the best results get 5k–120k views. The strongest faceless competitor
+("History of Simple Things") mixes word and object origins. Competition is
+numerous but low quality, so the edge is quality and real humor, not volume.
+
+## 3. Goals, non-goals, anti-goals
+
+**Goals**
+- A repeatable pipeline where Claude turns an approved topic into a finished,
+  upload-ready package.
+- A recognizable identity: one mascot host, one palette, one type system.
+- Accuracy: every factual claim traceable to a cited source.
+- Stay eligible for the YouTube Partner Program under the 2025–2026
+  "inauthentic content" rules.
+
+**Non-goals (for now)**
+- Automated upload to YouTube (owner uploads manually; API upload may come later).
+- Analytics dashboards, comment management, other platforms (TikTok/Instagram).
+- Channel branding beyond what videos need (banner/avatar come in Phase 0 only
+  as simple renders of the mascot).
+
+**Anti-goals (failure even if it "works")**
+- Looking like AI slop: same template, stock visuals, flat narration.
+- Spreading folk etymologies as fact.
+- Anything that reads as financial, legal, health or political advice.
+- A realistic synthetic human anywhere.
+- Using other creators' footage, music or art.
+
+## 4. Look and sound (decided by the owner)
+
+**Visual style:** flat vector cartoon with a **mascot host**, combined with
+**kinetic typography** for word reveals (style board option 2 + 4:
+https://claude.ai/artifact/K5MQwcvcxYsVvQZqd6YVzo). One shared palette and
+font set across everything.
+
+**Mascot approach (owner chose "C"):**
+- The mascot is designed by exploring concepts with OpenAI `gpt-image-2.6`;
+  the owner picks one.
+- Claude rebuilds the chosen design as an **SVG puppet** (separate body, eyes,
+  brows, arms, 6–8 mouth shapes, a pose library) animated in Remotion, so it is
+  identical in every video and can lip-sync.
+- `gpt-image-2.6` is also used per video for **props and backgrounds** (an 1839
+  newspaper, a vintage tax form) in a matching flat style, which keeps videos
+  visually distinct from each other.
+- The mascot is the narrator: the ElevenLabs voice is the mascot's voice.
+
+**Sub-series look:** Adulting origins may use the paper-collage treatment
+(style board option 3) for its props to feel distinct. Optional; decided when
+the first adulting episode is made.
+
+**Voice:** ElevenLabs (owner has a Creator subscription). Voice choice happens
+in Phase 0 alongside the mascot.
+
+## 5. Tools and accounts
+
+| Need | Tool | Status |
+|---|---|---|
+| Rendering | Remotion (React) | From owner's list. Free for individuals / small companies under its license *(Likely; confirm at setup)*. |
+| Motion | Remotion's own `interpolate`/`spring` | *Claude's call:* Remotion-native animation renders frame-accurately with no extra setup. `greensock/gsap-skills` (owner's list) is used as a reference for easing and choreography ideas, not as the runtime. |
+| Voice + word timing | ElevenLabs TTS "with timestamps" endpoint | Key saved on the `project-barnum` environment, injected by proxy. Verified working. |
+| Images | OpenAI `gpt-image-2.6` | Key saved on `project-barnum`, injected by proxy. Verified working. |
+| Sound effects | `Leonxlnx/earshot` (code-rendered SFX, CPU-only) | From owner's list. Read its code before running. Fallback if unsuitable: synthesize SFX directly (e.g. with FFmpeg/sox). |
+| Music | Royalty-free / CC0 tracks | **Gap.** See §9. |
+| Post-processing | FFmpeg (loudness to −14 LUFS, encode) | Available. |
+| Research | Web (Etymonline, Wiktionary, Library of Congress *Chronicling America*, Google Books), plus the `api-anything` YouTube reads for competition checks | Some sites may need hosts added to the environment. |
+
+Keys are never written into the repo or environment variables. Code that
+expects a key variable gets the placeholder `proxy-injected`.
+
+## 6. YouTube policy guardrails
+
+Based on research of the July 2025 and July 2026 policy updates (confidence:
+Likely; vendor and press summaries, not the full policy text):
+
+1. Every script is original and researched, with sources listed in the description.
+2. Scene structure, props and backgrounds vary per video; no one-timeline
+   template with swapped text.
+3. The narrator is an obvious cartoon, never presented as a human expert.
+4. Adulting episodes tell history only. No "you should…", no product or rate
+   comparisons, no tax/legal/medical guidance. Each such script ends with a
+   one-line "this is history, not advice" gag or card.
+5. Shorts are re-edited, not mechanical duplicates.
+6. The "altered or synthetic content" disclosure box is not needed for
+   obviously animated content; tick it only if a video ever contains a
+   realistic synthetic person, place or event.
+
+## 7. Production pipeline (per video)
+
+Each video lives in its own folder (`episodes/NNN-slug/`) and moves through
+these stages. Two **owner approval gates** are marked ★.
+
+1. **Topic brief.** Question, angle, the myth(s) to bust, 3+ sources, list of
+   claims each tagged verified / disputed / unknown.
+2. **Script** ★ — narration plus joke beats plus scene directions, in a
+   structured file (scene list with narration lines, on-screen text, mascot
+   pose/emotion, props needed, SFX cues). Roughly 450–750 words. Owner
+   approves the script (and the topic implicitly) before any paid generation.
+3. **Voice.** ElevenLabs renders narration per scene with timestamps; the
+   alignment drives captions, kinetic type and mouth shapes.
+4. **Assets.** gpt-image props/backgrounds generated from a shared house-style
+   prompt; SFX from earshot; music bed selected.
+5. **Animation and render.** Remotion composition built from reusable
+   components (mascot puppet, kinetic-word reveals, caption track, prop/scene
+   layouts, transitions) arranged per the script, not a fixed timeline.
+6. **Short.** A separate 9:16 composition reusing the episode's assets.
+7. **Thumbnail.** Rendered as a Remotion still; 2 variants.
+8. **Package** ★ — owner reviews: `main.mp4` (1080p), `short.mp4`,
+   thumbnails, title, description with sources, tags, chapter marks, and a
+   cost note. Owner uploads.
+
+## 8. First topic list
+
+Each needs fact-checking in stage 1; "Myth?" marks topics where a popular
+explanation is likely false, which is good material.
+
+**Word origins**
+1. Why do we say "OK"? (1839 Boston joke: "oll korrect") — **pilot candidate**
+2. "Goodbye" — from "God be with ye"
+3. "Bless you" after a sneeze — Myth? (plague story)
+4. "Nerd" — first printed in a 1950 Dr. Seuss book
+5. "Hot dog" — Myth? (the famous cartoon story)
+6. "Salary" and Roman salt — Myth?
+7. "Robot" — coined for a 1920 Czech play
+8. "Muscle" — Latin for "little mouse"
+9. "Sincere" — "without wax" — Myth?
+10. "Deadline" — a literal line in a Civil War prison camp
+11. "Computer bug" — Myth? (the moth story; the word is older)
+12. "Clue" — a ball of thread in a labyrinth
+13. "Hello" — and the telephone
+14. "Raining cats and dogs" — Myth? (thatched roofs)
+
+**Everyday things**
+15. Why are pencils yellow?
+16. Why is a week seven days?
+17. Why QWERTY? — Myth? (the "slow typists down" story)
+18. Why do we clink glasses? — Myth? (poison story)
+
+**Adulting origins (sub-series)**
+19. "Mortgage" literally means "death pledge"
+20. Who invented the credit score?
+21. Why is US tax day April 15th?
+22. Where did the 9-to-5, five-day week come from?
+23. Who wrote the first résumé? (the Leonardo da Vinci letter claim)
+24. "Bankrupt" — a broken bench? — Myth?
+25. Why do Social Security numbers exist?
+
+## 9. Phases
+
+- **Phase 0 — Identity.** Mascot concept exploration with gpt-image (owner
+  picks); concept prompts ask for simple, rig-friendly shapes (flat fills, few
+  overlapping parts, a clear face). SVG puppet build, aiming to be faithful to
+  the concept's silhouette, colors and expression, simplified for rigging.
+  **Owner approves the puppet** (a short test clip of it talking and posing)
+  before any episode work, since every video builds on it. *(Claude's call,
+  added after review.)* Voice audition in ElevenLabs (owner picks); palette
+  and fonts locked; channel name and mascot name chosen by owner.
+- **Phase 1 — Pipeline + pilot.** Build the Remotion project and pipeline
+  scripts; produce the pilot ("Why do we say OK?") through every stage.
+- **Phase 2 — Batch.** Produce episodes 2–4 (including one adulting episode)
+  to prove the pipeline varies enough between videos.
+
+## 10. Open items
+
+**Owner decides (not blocking the design):**
+- Channel name and mascot name/personality (Phase 0).
+- Music source: download a small set from the YouTube Audio Library and
+  commit them (owner does this once), or let Claude find CC0 tracks online.
+- Whether the "Adulting origins" sub-series uses the collage look.
+
+**Left to the builder:**
+- Repo layout, scripting language for pipeline steps, Remotion component
+  structure, exact ElevenLabs model/voice settings, prompt wording for the
+  house image style, caption styling details, how scene layouts are varied.
+
+## 11. Approaches considered
+
+- **Niche:** insurance/adulting paperwork (highest CPM, but in YouTube's grey
+  zone for AI narrators), pet behaviour, tech for non-technical people
+  (rejected: goes stale), word origins. Owner chose origins of words *and*
+  things (broader topic pool, proven by the leading competitor) over words
+  only, and folded adulting in as history.
+- **Visual style:** line art (cheap but common), flat vector + mascot,
+  paper collage (hard to vary without image generation), kinetic type.
+  Owner chose flat vector + mascot with kinetic type.
+- **Mascot:** (A) AI sprite sheets directly — fast but drifts between poses;
+  (B) AI concept → SVG puppet — consistent, lip-syncs; (C) B plus AI props and
+  backgrounds. Owner chose C.
+- **Voice:** VibeVoice (needs a GPU, which the cloud session lacks), Kokoro/
+  Piper (free, lower quality), ElevenLabs (owner already pays for it). Chose
+  ElevenLabs.
