@@ -20,6 +20,14 @@ describe('kineticState', () => {
     expect(s[0]).toMatchObject({kept: true, opacity: 1, y: 0, rot: 0});
     expect(s[4]).toMatchObject({char: 'k', kept: true, opacity: 1});
   });
+  it('kept letters slide together after collapse', () => {
+    const s = kineticState(3, 1, 'oll korrect', [0, 4]);
+    expect(s[0].x).toBe(0);
+    // 'k' had 3 removed characters before it ('l', 'l', ' '), each about 0.55 em wide
+    expect(s[4].x).toBeCloseTo(-3 * 0.55);
+    expect(kineticState(3, null, 'oll korrect', [0, 4])[4].x).toBe(0);
+  });
+
   it('nothing falls before collapse', () => {
     expect(kineticState(3, null, 'ab', []).every((c) => c.opacity === 1)).toBe(true);
   });

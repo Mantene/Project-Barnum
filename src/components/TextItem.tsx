@@ -38,7 +38,7 @@ export const TextItem: React.FC<{
                 whiteSpace: 'pre',
                 color: c.kept ? tokens.colors.yellow : ink,
                 opacity: c.opacity,
-                transform: `translateY(${c.y}px) rotate(${c.rot}deg) scale(${c.scale})`,
+                transform: `translateX(${c.x}em) translateY(${c.y}px) rotate(${c.rot}deg) scale(${c.scale})`,
               }}
             >
               {c.char}

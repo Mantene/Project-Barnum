@@ -81,8 +81,27 @@ export const SceneView: React.FC<{
       <Sequence from={audioOffset} layout="none">
         <Audio src={staticFile(voiced.audio)} />
       </Sequence>
+    </>
+  );
+};
+
+/**
+ * A scene's sound effects, rendered outside the scene's own time window so a sound cued near
+ * the end of a scene can ring on past the cut. Place it in a Sequence starting where the scene
+ * starts, without a duration.
+ */
+export const SceneSfx: React.FC<{manifest: EpisodeManifest; sceneIndex: number; audioOffset: number}> = ({manifest, sceneIndex, audioOffset}) => {
+  const {fps} = useVideoConfig();
+  const scene = manifest.script.scenes[sceneIndex];
+  const voiced = manifest.voiced[sceneIndex];
+  return (
+    <>
       {scene.sfx.map((s, i) => (
-        <Sequence key={i} from={s.atSceneStart ? 0 : at(s as Parameters<typeof cueTime>[1])} layout="none">
+        <Sequence
+          key={i}
+          from={s.atSceneStart ? 0 : audioOffset + Math.round(cueTime(voiced, s as Parameters<typeof cueTime>[1]) * fps)}
+          layout="none"
+        >
           <Audio src={staticFile(manifest.sfx[s.id])} volume={0.6} />
         </Sequence>
       ))}

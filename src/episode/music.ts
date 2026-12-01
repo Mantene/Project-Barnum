@@ -9,9 +9,13 @@ export function musicPlan(trackDurationS: number | null, episodeS: number): Musi
   return {loop: trackDurationS < episodeS, fadeOutStartS: Math.max(0, episodeS - FADE_S), volume: MUSIC_VOLUME};
 }
 
-/** Music volume at time t (seconds): a short fade-in, then the bed, then a fade-out. */
-export function musicVolumeAt(t: number, plan: MusicPlan, episodeS: number): number {
-  const fadeIn = Math.min(1, t / 1);
-  const fadeOut = t <= plan.fadeOutStartS ? 1 : Math.max(0, (episodeS - t) / (episodeS - plan.fadeOutStartS || 1));
+/**
+ * Music volume at time t (seconds) for a render that lasts renderS: a 1 s fade-in, the bed,
+ * then a fade-out over the last 2 s of that render (so a Short fades at its own end).
+ */
+export function musicVolumeAt(t: number, plan: MusicPlan, renderS: number): number {
+  const fadeIn = Math.min(1, Math.max(0, t));
+  const fadeStart = Math.max(0, renderS - FADE_S);
+  const fadeOut = t <= fadeStart ? 1 : Math.max(0, (renderS - t) / FADE_S);
   return plan.volume * fadeIn * fadeOut;
 }

@@ -1,9 +1,10 @@
 // The main 16:9 episode, and the 9:16 Short, both rendered from one EpisodeManifest.
+import {Fragment} from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig, type CalculateMetadataFunction} from 'remotion';
 import {TextItem} from '../components/TextItem';
 import type {EpisodeManifest} from '../episode/manifest';
 import {musicVolumeAt} from '../episode/music';
-import {SceneView} from '../episode/SceneView';
+import {SceneSfx, SceneView} from '../episode/SceneView';
 import {shortPlan} from '../episode/shortPlan';
 import {layoutFor} from '../components/layouts';
 
@@ -32,7 +33,8 @@ const Music: React.FC<{m: EpisodeManifest; totalFrames: number}> = ({m, totalFra
   const {fps} = useVideoConfig();
   if (!m.music) return null;
   const plan = m.music.plan;
-  return <Audio src={staticFile(m.music.src)} loop={plan.loop} volume={(f) => musicVolumeAt(f / fps, plan, totalFrames / fps)} />;
+  // 'extend' keeps one volume curve across loops, so the fade-out happens at the real end.
+  return <Audio src={staticFile(m.music.src)} loop={plan.loop} loopVolumeCurveBehavior="extend" volume={(f) => musicVolumeAt(f / fps, plan, totalFrames / fps)} />;
 };
 
 export const Episode: React.FC<EpisodeProps> = ({manifest}) => {
@@ -42,6 +44,11 @@ export const Episode: React.FC<EpisodeProps> = ({manifest}) => {
       {manifest.timeline.scenes.map((s, i) => (
         <Sequence key={s.id} from={s.startFrame} durationInFrames={s.durationFrames}>
           <SceneView manifest={manifest} sceneIndex={i} audioOffset={s.audioStartFrame - s.startFrame} frameSize={{w: width, h: height}} />
+        </Sequence>
+      ))}
+      {manifest.timeline.scenes.map((s, i) => (
+        <Sequence key={`sfx-${s.id}`} from={s.startFrame} layout="none">
+          <SceneSfx manifest={manifest} sceneIndex={i} audioOffset={s.audioStartFrame - s.startFrame} />
         </Sequence>
       ))}
       <Music m={manifest} totalFrames={manifest.timeline.totalFrames} />
@@ -63,9 +70,14 @@ export const Short: React.FC<EpisodeProps> = ({manifest}) => {
         const start = from;
         from += s.durationFrames;
         return (
-          <Sequence key={s.id} from={start} durationInFrames={s.durationFrames}>
-            <SceneView manifest={manifest} sceneIndex={index} audioOffset={0} frameSize={{w: width, h: height}} hideTextBefore={start === 0 ? Math.round(HOOK_S * fps) : 0} />
-          </Sequence>
+          <Fragment key={s.id}>
+            <Sequence from={start} durationInFrames={s.durationFrames}>
+              <SceneView manifest={manifest} sceneIndex={index} audioOffset={0} frameSize={{w: width, h: height}} hideTextBefore={start === 0 ? Math.round(HOOK_S * fps) : 0} />
+            </Sequence>
+            <Sequence from={start} durationInFrames={plan.totalFrames - start} layout="none">
+              <SceneSfx manifest={manifest} sceneIndex={index} audioOffset={0} />
+            </Sequence>
+          </Fragment>
         );
       })}
       <Sequence from={0} durationInFrames={Math.round(HOOK_S * fps)}>
