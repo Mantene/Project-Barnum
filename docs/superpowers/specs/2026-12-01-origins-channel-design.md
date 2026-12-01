@@ -85,6 +85,26 @@ font set across everything.
   visually distinct from each other.
 - The mascot is the narrator: the ElevenLabs voice is the mascot's voice.
 
+**Mascot approach, revised by the owner (2026-12-01, after the vector puppet test):**
+The vector puppet was too simple for the character. The professor is now a
+**painted cut-out puppet** made with `gpt-image-2.6`:
+- **Master:** one high-quality master image (transparent background), redrawn
+  from the chosen heron concept.
+- **Poses:** each pose is a *masked edit* that repaints only the arm and wing
+  areas. The head, neck, torso and legs stay pixel-identical to the master.
+- **Mouths and eyes:** each mouth shape and eye or emotion state is a masked
+  edit of only the beak or eye region, cut out as a patch.
+- **Assembly:** Remotion stacks pose sprite + eye patch + beak patch. The
+  patches line up in every pose because the head never changes.
+- **Pose changes:** poses switch with a quick cartoon snap (limited-animation
+  style), not smooth arm rotation.
+- **Storage:** the sprite set is a permanent brand asset. It is committed to
+  git under `public/puppet/` and backed up to Drive. The puppet-building code
+  (geometry, masks, compositing) is also in the repo, so the set can be
+  extended later with new poses.
+
+The vector puppet (§4 option C above) is superseded.
+
 **Mascot character (owner's brief):** a somewhat clumsy British professor
 who really knows his subject. The comedy comes from that contrast: he is
 completely sure of the facts and keeps fumbling the physical world (dropped

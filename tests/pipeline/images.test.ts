@@ -3,7 +3,8 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {beforeEach, describe, expect, it, vi} from 'vitest';
 import {ApiError} from '../../src/pipeline/http';
-import {generateImage, imageCostUsd} from '../../src/pipeline/images';
+import {editImage, generateImage, imageCostUsd} from '../../src/pipeline/images';
+import {writeFileSync} from 'node:fs';
 import {monthTotal, recordSpend} from '../../src/pipeline/ledger';
 
 const PNG = Buffer.from('fake-png-bytes');
@@ -69,5 +70,45 @@ describe('generateImage', () => {
 
   it('imageCostUsd prices by model', () => {
     expect(imageCostUsd('gpt-image-2', {input_tokens: 1_000_000, output_tokens: 0})).toBe(8);
+  });
+});
+
+describe('editImage', () => {
+  const setup = () => {
+    const src = join(dir, 'src.png');
+    const mask = join(dir, 'mask.png');
+    writeFileSync(src, Buffer.from('src-bytes'));
+    writeFileSync(mask, Buffer.from('mask-bytes'));
+    return {...req(), images: [src], mask, background: 'transparent' as const};
+  };
+
+  it('posts multipart to images/edits with image, mask and placeholder auth', async () => {
+    const fetchImpl = vi.fn(async () => ok());
+    await editImage(setup(), {fetchImpl, ledgerDir, baseDelayMs: 1});
+    const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe('https://api.openai.com/v1/images/edits');
+    expect((init.headers as Record<string, string>).Authorization).toBe('Bearer proxy-injected');
+    const form = init.body as FormData;
+    expect(form.get('model')).toBe('gpt-image-2.6-sunburst');
+    expect(form.get('background')).toBe('transparent');
+    expect(form.getAll('image[]')).toHaveLength(1);
+    expect(form.get('mask')).toBeInstanceOf(Blob);
+  });
+
+  it('writes the PNG and records the cost', async () => {
+    const r = await editImage(setup(), {fetchImpl: async () => ok(), ledgerDir, baseDelayMs: 1});
+    expect(readFileSync(r.path)).toEqual(PNG);
+    expect(monthTotal('openai', {dir: ledgerDir})).toBeCloseTo(r.costUsd, 6);
+  });
+
+  it('does not charge or write on failure, and checks budget first', async () => {
+    const r = setup();
+    await expect(editImage(r, {fetchImpl: async () => new Response('bad', {status: 400}), ledgerDir, baseDelayMs: 1})).rejects.toBeInstanceOf(ApiError);
+    expect(existsSync(r.outPath)).toBe(false);
+    expect(monthTotal('openai', {dir: ledgerDir})).toBe(0);
+    recordSpend({service: 'openai', amount: 9.99, unit: 'usd', purpose: 'x'}, {dir: ledgerDir});
+    const fetchImpl = vi.fn(async () => ok());
+    await expect(editImage(r, {fetchImpl, ledgerDir, baseDelayMs: 1})).rejects.toThrow(/budget/);
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
 });

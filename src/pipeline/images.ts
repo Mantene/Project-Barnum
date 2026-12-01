@@ -1,6 +1,6 @@
 // OpenAI image generation. The proxy injects the real key; we send a placeholder.
-import {mkdirSync, writeFileSync} from 'node:fs';
-import {dirname} from 'node:path';
+import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {basename, dirname} from 'node:path';
 import pricing from '../../config/pricing.json';
 import {fetchWithRetry, jsonOrThrow} from './http';
 import {assertWithinBudget, recordSpend} from './ledger';
@@ -54,13 +54,45 @@ export async function generateImage(
     },
     {fetchImpl: deps.fetchImpl, baseDelayMs: deps.baseDelayMs},
   );
-  const json = await jsonOrThrow<{data: {b64_json: string}[]; usage: Usage}>(res, URL);
+  return finish(req, res, URL, deps.ledgerDir);
+}
+
+async function finish(req: ImageRequest, res: Response, url: string, ledgerDir?: string) {
+  const json = await jsonOrThrow<{data: {b64_json: string}[]; usage: Usage}>(res, url);
   mkdirSync(dirname(req.outPath), {recursive: true});
   writeFileSync(req.outPath, Buffer.from(json.data[0].b64_json, 'base64'));
   const costUsd = imageCostUsd(req.model, json.usage);
-  recordSpend(
-    {service: 'openai', amount: costUsd, unit: 'usd', purpose: req.purpose, episode: req.episode},
-    {dir: deps.ledgerDir},
-  );
+  recordSpend({service: 'openai', amount: costUsd, unit: 'usd', purpose: req.purpose, episode: req.episode}, {dir: ledgerDir});
   return {path: req.outPath, costUsd};
+}
+
+const EDIT_URL = 'https://api.openai.com/v1/images/edits';
+const png = (path: string) => new Blob([readFileSync(path)], {type: 'image/png'});
+
+/**
+ * Edits or redraws from reference images. With a mask, only the mask's transparent area is
+ * repainted (the model may still nudge pixels elsewhere; composite with the mask afterwards).
+ */
+export async function editImage(
+  req: ImageRequest & {images: string[]; mask?: string},
+  deps: {fetchImpl?: typeof fetch; ledgerDir?: string; baseDelayMs?: number} = {},
+): Promise<{path: string; costUsd: number}> {
+  // Reference images add roughly 1,000 input tokens each.
+  assertWithinBudget('openai', estimateUsd(req) + (req.images.length * 1100 * pricing.openaiImages[req.model].inputPerM) / 1e6, {
+    dir: deps.ledgerDir,
+  });
+  const form = new FormData();
+  form.set('model', pricing.openaiImages[req.model].apiModel);
+  form.set('prompt', req.prompt);
+  form.set('size', req.size);
+  form.set('quality', req.quality ?? 'medium');
+  if (req.background) form.set('background', req.background);
+  for (const img of req.images) form.append('image[]', png(img), basename(img));
+  if (req.mask) form.set('mask', png(req.mask), basename(req.mask));
+  const res = await fetchWithRetry(
+    EDIT_URL,
+    {method: 'POST', headers: {Authorization: 'Bearer proxy-injected'}, body: form},
+    {fetchImpl: deps.fetchImpl, baseDelayMs: deps.baseDelayMs},
+  );
+  return finish(req, res, EDIT_URL, deps.ledgerDir);
 }

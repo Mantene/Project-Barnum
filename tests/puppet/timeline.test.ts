@@ -1,5 +1,4 @@
 import {describe, expect, it} from 'vitest';
-import {poses} from '../../src/puppet/poses';
 import {isBlinking, puppetStateAt, type Beat} from '../../src/puppet/timeline';
 
 const beats: Beat[] = [
@@ -9,19 +8,20 @@ const beats: Beat[] = [
 
 describe('puppetStateAt', () => {
   it('holds the first pose before any change', () => {
-    expect(puppetStateAt(0.5, beats)).toMatchObject({pose: 'neutral', armLeft: poses.neutral.armLeft});
+    expect(puppetStateAt(0.5, beats)).toMatchObject({pose: 'neutral', emotion: 'neutral'});
   });
-  it('settles on the new pose after the transition', () => {
-    expect(puppetStateAt(2, beats)).toMatchObject({pose: 'triumph', emotion: 'happy', armLeft: poses.triumph.armLeft});
+  it('switches pose and emotion at the beat', () => {
+    expect(puppetStateAt(2, beats)).toMatchObject({pose: 'triumph', emotion: 'happy'});
   });
-  it('is between poses mid-transition', () => {
-    const s = puppetStateAt(1.07, beats);
-    expect(s.armLeft).toBeGreaterThan(poses.neutral.armLeft);
-    expect(s.armLeft).toBeLessThan(poses.triumph.armLeft);
+  it('reports how long the current pose has been held (for the snap squash)', () => {
+    expect(puppetStateAt(1.25, beats).sincePoseChange).toBeCloseTo(0.25);
+    expect(puppetStateAt(0.5, beats).sincePoseChange).toBe(Infinity);
+  });
+  it('tolerates unsorted beats', () => {
+    expect(puppetStateAt(2, [...beats].reverse())).toMatchObject({pose: 'triumph'});
   });
   it('blinks briefly and not constantly', () => {
-    const frames = Array.from({length: 300}, (_, f) => isBlinking(f, 30));
-    const n = frames.filter(Boolean).length;
+    const n = Array.from({length: 300}, (_, f) => isBlinking(f, 30)).filter(Boolean).length;
     expect(n).toBeGreaterThan(8);
     expect(n).toBeLessThan(40);
   });

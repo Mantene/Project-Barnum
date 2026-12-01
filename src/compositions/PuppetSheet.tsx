@@ -12,7 +12,7 @@ export const PuppetSheet: React.FC = () => (
     <div style={{display: 'flex', justifyContent: 'space-around'}}>
       {POSES.map((p) => (
         <div key={p}>
-          <Professor pose={p} mouth="rest" scale={0.6} />
+          <Professor pose={p} mouth="rest" scale={0.32} />
           <div style={label}>{p}</div>
         </div>
       ))}
@@ -20,7 +20,7 @@ export const PuppetSheet: React.FC = () => (
     <div style={{display: 'flex', justifyContent: 'space-around'}}>
       {EMOTIONS.map((e, i) => (
         <div key={e}>
-          <Professor pose="neutral" mouth={i % 2 ? 'A' : 'O'} emotion={e} scale={0.6} />
+          <Professor pose="neutral" mouth={i % 2 ? 'A' : 'O'} emotion={e} scale={0.32} />
           <div style={label}>{e}</div>
         </div>
       ))}

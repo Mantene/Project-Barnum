@@ -4,6 +4,7 @@
 // Re-runnable: skips files that already exist.
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {fetchWithRetry, jsonOrThrow} from '../src/pipeline/http';
 import {totalByPurposePrefix} from '../src/pipeline/ledger';
 import {listVoices, synthesize} from '../src/pipeline/voice';
 
@@ -45,10 +46,9 @@ for (const v of own) {
 }
 
 // Library previews are free public sample clips (their own sample text).
-const res = await fetch('https://api.elevenlabs.io/v1/shared-voices?page_size=100&gender=male&accent=british&language=en&sort=usage_character_count_1y', {
-  headers: {'xi-api-key': 'proxy-injected'},
-});
-const shared = ((await res.json()) as {voices: {voice_id: string; preview_url?: string}[]}).voices;
+const LIB_URL = 'https://api.elevenlabs.io/v1/shared-voices?page_size=100&gender=male&accent=british&language=en&sort=usage_character_count_1y';
+const res = await fetchWithRetry(LIB_URL, {headers: {'xi-api-key': 'proxy-injected'}});
+const shared = (await jsonOrThrow<{voices: {voice_id: string; preview_url?: string}[]}>(res, LIB_URL)).voices;
 for (const l of LIBRARY) {
   const file = `library-${l.id}.mp3`;
   const outPath = join(OUT, file);
@@ -62,7 +62,14 @@ for (const l of LIBRARY) {
       console.warn(`no preview for ${l.name}`);
       continue;
     }
-    writeFileSync(outPath, Buffer.from(await (await fetch(url)).arrayBuffer()));
+    // Only save real audio: an error page saved as .mp3 would be skipped forever on re-runs.
+    const clip = await fetchWithRetry(url, {});
+    const type = clip.headers.get('content-type') ?? '';
+    if (!clip.ok || !type.startsWith('audio/')) {
+      console.warn(`preview for ${l.name} failed (${clip.status} ${type}); not saved`);
+      continue;
+    }
+    writeFileSync(outPath, Buffer.from(await clip.arrayBuffer()));
     console.log(`downloaded preview ${l.name}`);
   }
   manifest.push({file, name: l.name, source: 'library-preview', voiceId: l.id});

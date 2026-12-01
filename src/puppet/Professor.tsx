@@ -1,70 +1,64 @@
-// Professor Ambrose Muddle: a clumsy British heron, as a layered SVG puppet.
-import {Arms} from './parts/Arms';
-import {Body, Scarf} from './parts/Body';
-import type {Emotion} from './parts/Eyes';
-import {Head} from './parts/Head';
-import {RIG} from './parts/style';
-import {poses, type Pose} from './poses';
+// Professor Ambrose Muddle: a painted cut-out puppet built from gpt-image-2.6 sprites.
+// Layers (bottom to top): pose sprite, crest patch, eye patch, beak patch, fixed spectacles.
+// Every layer is a full 1024x1536 canvas, so they line up without offsets.
+import {Img, staticFile} from 'remotion';
+import type {Emotion, Pose} from './poses';
 import type {MouthShape} from './visemes';
 
 export type {Emotion};
+export const PUPPET_CANVAS = {w: 1024, h: 1536};
+
 export type ProfessorProps = {
   pose: Pose;
   mouth: MouthShape;
   emotion?: Emotion;
   blink?: boolean;
-  /** -1 (look left) .. 1 (look right); clamped. */
-  lookX?: number;
   scale?: number;
-  /** Optional overrides for animating between poses. */
-  armLeft?: number;
-  armRight?: number;
+  /** Whole-sprite rotation in degrees about the feet. */
   bodyTilt?: number;
-  /** Vertical head offset in px (for bobs and recoils). */
-  headDy?: number;
-  /** Hide the pose's held prop, e.g. after it has been dropped. */
-  hideProp?: boolean;
+  /** Vertical squash for the pose-change snap (1 = none). */
+  squash?: number;
   /** A second pair of spectacles pushed up on the crest (running gag). */
   spareSpectacles?: boolean;
 };
+
+const layer: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%'};
 
 export const Professor: React.FC<ProfessorProps> = ({
   pose,
   mouth,
   emotion = 'neutral',
   blink = false,
-  lookX = 0,
   scale = 1,
-  armLeft,
-  armRight,
-  bodyTilt,
-  headDy = 0,
-  hideProp = false,
+  bodyTilt = 0,
+  squash = 1,
   spareSpectacles = false,
 }) => {
-  const spec = poses[pose];
-  const left = armLeft ?? spec.armLeft;
-  const right = armRight ?? spec.armRight;
-  const tilt = bodyTilt ?? spec.bodyTilt;
-  const look = Math.max(-1, Math.min(1, lookX));
+  const eyes = blink ? 'closed' : emotion;
+  const files = [
+    `pose-${pose}`,
+    `crest-${spareSpectacles ? 'spectacles' : 'plain'}`,
+    `eyes-${eyes}`,
+    `beak-${mouth}`,
+    'glasses',
+  ];
   return (
-    <svg
-      viewBox="0 0 600 800"
-      width={600 * scale}
-      height={800 * scale}
+    <div
       data-pose={pose}
+      data-mouth={mouth}
       data-emotion={emotion}
-      style={{overflow: 'visible'}}
+      data-eyes={blink ? 'closed' : 'open'}
+      style={{
+        position: 'relative',
+        width: `${PUPPET_CANVAS.w * scale}px`,
+        height: `${PUPPET_CANVAS.h * scale}px`,
+        transformOrigin: '50% 97%',
+        transform: `rotate(${bodyTilt}deg) scale(${1 / Math.sqrt(squash)}, ${squash})`,
+      }}
     >
-      <g transform={`rotate(${tilt} ${RIG.feet.x} ${RIG.feet.y})`}>
-        <Arms left={left} right={right} layer="back" />
-        <Body />
-        <g transform={`translate(0 ${headDy})`}>
-          <Head mouth={mouth} emotion={emotion} blink={blink} lookX={look} spareSpectacles={spareSpectacles} />
-        </g>
-        <Scarf />
-        <Arms left={left} right={right} prop={hideProp ? undefined : spec.prop} layer="front" />
-      </g>
-    </svg>
+      {files.map((f) => (
+        <Img key={f} src={staticFile(`puppet/${f}.png`)} style={layer} />
+      ))}
+    </div>
   );
 };

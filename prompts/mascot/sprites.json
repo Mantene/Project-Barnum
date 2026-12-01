@@ -1,0 +1,32 @@
+{
+  "_note": "Masked gpt-image-2.6 edits of assets/puppet/master.png. 'Right' and 'left' mean the right and left side of the image. Every prompt is appended to the shared 'style' line. Beak and eye patches are drawn without spectacles; public/puppet/glasses.png (from the master) is layered on top.",
+  "style": "Same character, same art style, same outlines and colors as the reference: Professor Ambrose Muddle the heron in his tweed jacket, mustard waistcoat and teal tartan scarf. Keep everything outside the editable area exactly as it is. Transparent background, no text.",
+  "poses": {
+    "explain": "His wing on the right side of the image is raised to shoulder height and opened outward, palm up, gesturing as if explaining a point. The wing on the left side hangs relaxed. Tweed sleeves follow the wings.",
+    "point": "His wing on the right side of the image is raised high, holding a long thin wooden pointer stick that points up and to the right. The wing on the left side hangs relaxed. Tweed sleeves follow the wings.",
+    "triumph": "Both wings are thrown up above his shoulders in triumph, feathers spread wide. Tweed sleeves follow the wings.",
+    "oops": "Both wings are flung out to the sides in a clumsy, flustered flail, feathers splayed, as if he just dropped something. Tweed sleeves follow the wings.",
+    "shrug": "Both wings are raised outward at elbow height with the feather tips turned up, in an apologetic shrug. Tweed sleeves follow the wings.",
+    "think": "His wing on the left side of the image rests on his hip. His wing on the right side of the image holds a small open red book out to the side at chest height, as if reading from it. Tweed sleeves follow the wings."
+  },
+  "beaks": {
+    "A": "His long orange beak is wide open as if saying 'Ah!', lower beak dropped, showing a dark red mouth inside. Draw this area WITHOUT any spectacles: no glasses, no gold rims, no lenses (the spectacles are added later as a separate layer).",
+    "E": "His long orange beak is open about halfway, as if saying 'Eh', lower beak dropped, a little dark red mouth visible. Draw this area WITHOUT any spectacles: no glasses, no gold rims, no lenses (the spectacles are added later as a separate layer).",
+    "I": "His long orange beak is open just a little, as if saying 'ee', a thin gap between upper and lower beak. Draw this area WITHOUT any spectacles: no glasses, no gold rims, no lenses (the spectacles are added later as a separate layer).",
+    "O": "His long orange beak is open in a rounded 'Oh' shape, lower beak dropped and curved, dark red mouth visible. Draw this area WITHOUT any spectacles: no glasses, no gold rims, no lenses (the spectacles are added later as a separate layer).",
+    "U": "His long orange beak is barely parted, lips of the beak pushed slightly forward as if saying 'oo'. Draw this area WITHOUT any spectacles: no glasses, no gold rims, no lenses (the spectacles are added later as a separate layer).",
+    "MBP": "His long orange beak is pressed firmly shut, the base of the beak slightly squeezed as if saying 'mm'. Draw this area WITHOUT any spectacles: no glasses, no gold rims, no lenses (the spectacles are added later as a separate layer).",
+    "FV": "His long orange beak is almost closed with a very small gap near the base, as if saying 'f'. Draw this area WITHOUT any spectacles: no glasses, no gold rims, no lenses (the spectacles are added later as a separate layer).",
+    "L": "His long orange beak is open a moderate amount, as if saying 'la', lower beak dropped, a pink tongue tip visible. Draw this area WITHOUT any spectacles: no glasses, no gold rims, no lenses (the spectacles are added later as a separate layer)."
+  },
+  "eyes": {
+    "happy": "His eyes are closed in happy upturned crescent arcs, brows raised and relaxed, a delighted expression. Draw this area WITHOUT any spectacles: no glasses, no gold rims, no lenses (the spectacles are added later as a separate layer).",
+    "surprised": "His eyes are wide open with small pupils, brows raised very high, a startled expression. Draw this area WITHOUT any spectacles: no glasses, no gold rims, no lenses (the spectacles are added later as a separate layer).",
+    "smug": "His eyes are half-closed with heavy lids and one brow raised, a self-satisfied smug expression. Draw this area WITHOUT any spectacles: no glasses, no gold rims, no lenses (the spectacles are added later as a separate layer).",
+    "flustered": "His brows are tilted up in the middle in worry, eyes wide and darting sideways, a small blue sweat drop near his brow. Draw this area WITHOUT any spectacles: no glasses, no gold rims, no lenses (the spectacles are added later as a separate layer).",
+    "closed": "His eyes are gently closed mid-blink, lids down, brows relaxed in their normal position. Draw this area WITHOUT any spectacles: no glasses, no gold rims, no lenses (the spectacles are added later as a separate layer)."
+  },
+  "crest": {
+    "spectacles": "A second pair of round gold spectacles is pushed up and resting on top of his head among the crest feathers, slightly askew."
+  }
+}

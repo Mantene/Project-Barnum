@@ -1,63 +1,59 @@
 import {renderToStaticMarkup} from 'react-dom/server';
-import {describe, expect, it} from 'vitest';
-import {Professor} from '../../src/puppet/Professor';
-import {POSES, poses} from '../../src/puppet/poses';
-import type {MouthShape} from '../../src/puppet/visemes';
+import {describe, expect, it, vi} from 'vitest';
 
-const MOUTHS: MouthShape[] = ['rest', 'A', 'E', 'I', 'O', 'U', 'MBP', 'FV', 'L'];
-const render = (p: Parameters<typeof Professor>[0]) => renderToStaticMarkup(<Professor {...p} />);
+// Remotion's <Img> needs a render context; plain <img> is enough to inspect the layers.
+vi.mock('remotion', () => ({
+  Img: (p: React.ImgHTMLAttributes<HTMLImageElement>) => <img {...p} />,
+  staticFile: (f: string) => `/${f}`,
+}));
 
-describe('Professor puppet', () => {
+const {Professor} = await import('../../src/puppet/Professor');
+const {POSES, poses} = await import('../../src/puppet/poses');
+type Props = Parameters<typeof Professor>[0];
+const MOUTHS = ['rest', 'A', 'E', 'I', 'O', 'U', 'MBP', 'FV', 'L'] as const;
+const render = (p: Props) => renderToStaticMarkup(<Professor {...p} />);
+const srcs = (html: string) => [...html.matchAll(/src="([^"]+)"/g)].map((m) => m[1]);
+
+describe('Professor (painted cut-out puppet)', () => {
   it('has the seven poses', () => {
     expect(POSES).toEqual(['neutral', 'explain', 'point', 'triumph', 'oops', 'shrug', 'think']);
     expect(Object.keys(poses).sort()).toEqual([...POSES].sort());
   });
 
-  it('renders every pose × mouth without throwing', () => {
+  it('stacks pose, crest, eyes, beak and spectacles layers in order', () => {
+    expect(srcs(render({pose: 'point', mouth: 'O'}))).toEqual([
+      '/puppet/pose-point.png',
+      '/puppet/crest-plain.png',
+      '/puppet/eyes-neutral.png',
+      '/puppet/beak-O.png',
+      '/puppet/glasses.png',
+    ]);
+  });
+
+  it('renders every pose × mouth and labels them', () => {
     for (const pose of POSES) {
       for (const mouth of MOUTHS) {
-        const svg = render({pose, mouth});
-        expect(svg.startsWith('<svg')).toBe(true);
-        expect(svg).toContain(`data-pose="${pose}"`);
-        expect(svg).toContain(`data-mouth="${mouth}"`);
+        const html = render({pose, mouth});
+        expect(html).toContain(`data-pose="${pose}"`);
+        expect(html).toContain(`data-mouth="${mouth}"`);
+        expect(srcs(html)).toContain(`/puppet/beak-${mouth}.png`);
       }
     }
   });
 
-  it('mouth shape changes markup', () => {
-    expect(render({pose: 'neutral', mouth: 'A'})).not.toEqual(render({pose: 'neutral', mouth: 'MBP'}));
-  });
-
-  it('blink closes eyes', () => {
-    expect(render({pose: 'neutral', mouth: 'rest', blink: true})).toContain('data-eyes="closed"');
+  it('emotion picks the eye patch; blink overrides it', () => {
+    expect(srcs(render({pose: 'neutral', mouth: 'rest', emotion: 'smug'}))).toContain('/puppet/eyes-smug.png');
+    const blink = render({pose: 'neutral', mouth: 'rest', emotion: 'smug', blink: true});
+    expect(srcs(blink)).toContain('/puppet/eyes-closed.png');
+    expect(blink).toContain('data-eyes="closed"');
     expect(render({pose: 'neutral', mouth: 'rest'})).toContain('data-eyes="open"');
   });
 
-  it('every emotion renders and differs from neutral', () => {
-    const neutral = render({pose: 'neutral', mouth: 'rest'});
-    for (const emotion of ['happy', 'surprised', 'smug', 'flustered'] as const) {
-      const svg = render({pose: 'neutral', mouth: 'rest', emotion});
-      expect(svg).toContain(`data-emotion="${emotion}"`);
-      expect(svg).not.toEqual(neutral);
-    }
+  it('spareSpectacles swaps the crest patch', () => {
+    expect(srcs(render({pose: 'neutral', mouth: 'rest', spareSpectacles: true}))).toContain('/puppet/crest-spectacles.png');
   });
 
-  it('lookX moves the pupils and is clamped', () => {
-    expect(render({pose: 'neutral', mouth: 'rest', lookX: 1})).not.toEqual(render({pose: 'neutral', mouth: 'rest', lookX: -1}));
-    expect(render({pose: 'neutral', mouth: 'rest', lookX: 5})).toEqual(render({pose: 'neutral', mouth: 'rest', lookX: 1}));
-  });
-
-  it('pose props appear only when the pose holds them', () => {
-    expect(render({pose: 'point', mouth: 'rest'})).toContain('data-prop="pointer"');
-    expect(render({pose: 'neutral', mouth: 'rest'})).not.toContain('data-prop=');
-  });
-
-  it('hideProp removes the held prop (for drops)', () => {
-    expect(render({pose: 'oops', mouth: 'rest', hideProp: true})).not.toContain('data-prop=');
-  });
-
-  it('spareSpectacles draws a second pair on the crest', () => {
-    expect(render({pose: 'neutral', mouth: 'rest', spareSpectacles: true})).toContain('data-part="spare-spectacles"');
-    expect(render({pose: 'neutral', mouth: 'rest'})).not.toContain('spare-spectacles');
+  it('scale sets the box size from the 1024x1536 canvas', () => {
+    expect(render({pose: 'neutral', mouth: 'rest', scale: 0.5})).toMatch(/width:\s*512px;\s*height:\s*768px/);
   });
 });

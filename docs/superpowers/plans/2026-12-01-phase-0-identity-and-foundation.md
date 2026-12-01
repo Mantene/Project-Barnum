@@ -252,6 +252,36 @@ Phase 1, the episode pipeline and the pilot, gets its own plan once this phase's
   - Owner approves, or requests changes, which loop back to Task 7.
 - [ ] **Step 6:** Commit: `feat: puppet test clip and loudness normalization`.
 
+### Task 7R: Painted sprite puppet (owner change, replaces Task 7's vector art)
+
+The owner reviewed the Task 8 clip and found the vector puppet too simple. A spike
+(`media/phase0/spike/`) proved that a masked `gpt-image-2.6` edit of the beak changes only
+0.7% of pixels outside the mask. Those pixels are discarded by compositing.
+
+**Files:**
+- Modify: `src/pipeline/images.ts` (add `editImage`)
+- Create: `src/puppet/sprites/geometry.ts` (regions), `src/puppet/sprites/build.ts` (masks and compositing via `sharp`), `prompts/mascot/sprites.json`, `scripts/mascot-sprites.ts`, `public/puppet/**`
+- Modify: `src/puppet/Professor.tsx` (raster layers, same props minus vector-only ones)
+- Test: `tests/pipeline/images.test.ts`, `tests/puppet/geometry.test.ts`, `tests/puppet/professor.test.tsx`
+
+**Interfaces:**
+- `editImage(req: ImageRequest & {images: string[]; mask?: string}, deps?)`. Uses POST `/v1/images/edits` (multipart), with the same budget, ledger and retry behaviour as `generateImage`.
+- `REGIONS: {head: Polygon[]; torso: Polygon[]; legs: Polygon[]; beak: Polygon; eyes: Polygon}` in the 1024×1536 master space.
+- The editable area for a pose edit is everything outside head ∪ torso ∪ legs.
+- Sprite files:
+  - `public/puppet/pose-<pose>.png`: full canvas, with the beak and eye regions cut out.
+  - `public/puppet/beak-<shape>.png` and `public/puppet/eyes-<state>.png`: full canvas, opaque only inside their region.
+  - Eye states are `neutral|happy|surprised|smug|flustered|closed`.
+- `<Professor pose mouth emotion? blink? scale? hideProp? spareSpectacles?>`. It renders three stacked `<Img>` layers, and `data-*` attributes are kept for the tests. The `lookX`, `armLeft`, `armRight` and `headDy` overrides are removed. `bodyTilt` is kept as a whole-sprite rotation.
+
+**Steps (TDD for the code; the owner reviews the art):**
+1. Write the `editImage` tests (multipart to `/v1/images/edits`, mask attached, ledger and budget). See them fail, implement, see them pass.
+2. Write the geometry tests: the beak and eye regions don't overlap, every region is inside the canvas, and the beak region sits inside head ∪ the beak extension. See them fail, implement, see them pass.
+3. Run `scripts/mascot-sprites.ts`. It covers 6 pose edits, 8 beak edits and 6 eye edits, at about $1.10 total under the phase-0 $5 cap, and skips any output that already exists. Then build `public/puppet/`.
+4. Visually check a sheet of every pose, beak and eye state. Regenerate any bad item by deleting it and re-running.
+5. Update the Professor tests (layer srcs per pose, mouth and eye state; blink selects `eyes-closed`). See them fail, re-implement, see them pass.
+6. Re-render `PuppetTest`, normalize loudness, upload to Drive and get the owner's review.
+
 ### Task 9: Lock Phase 0
 
 **Files:**

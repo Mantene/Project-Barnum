@@ -12,8 +12,8 @@ export type PuppetTestProps = {audioSrc: string; alignment: CharAlignment};
 
 const FPS = 30;
 const TAIL_S = 1.5;
-const SCALE = 1.2;
-const PUP = {x: 230, y: 96}; // top-left of the puppet's 600x800 box, in frame pixels
+const SCALE = 0.66;
+const PUP = {x: 170, y: 30}; // top-left of the puppet's 1024x1536 box, in frame pixels
 
 export const calculatePuppetTestMetadata: CalculateMetadataFunction<PuppetTestProps> = ({props}) => {
   const ends = props.alignment.character_end_times_seconds;
@@ -94,15 +94,15 @@ export const PuppetTest: React.FC<PuppetTestProps> = ({audioSrc, alignment}) => 
   const beats: Beat[] = [
     {t: 0, pose: 'explain', emotion: 'surprised'},
     {t: T.ok, pose: 'explain', emotion: 'happy'},
-    {t: T.born, pose: 'point', emotion: 'neutral', lookX: 0.6},
+    {t: T.born, pose: 'point', emotion: 'neutral'},
     {t: T.joke, pose: 'shrug', emotion: 'happy'},
-    {t: T.oll, pose: 'explain', emotion: 'neutral', lookX: 1},
-    {t: T.dreadful, pose: 'think', emotion: 'smug', lookX: 1},
+    {t: T.oll, pose: 'explain', emotion: 'neutral'},
+    {t: T.dreadful, pose: 'think', emotion: 'smug'},
     {t: T.deliberately, pose: 'triumph', emotion: 'happy'},
     {t: T.fashion, pose: 'explain', emotion: 'neutral'},
-    {t: T.now, pose: 'neutral', emotion: 'neutral', lookX: -1},
-    {t: T.spectacles - 0.2, pose: 'oops', emotion: 'flustered', lookX: -1},
-    {t: T.ah2, pose: 'shrug', emotion: 'surprised', lookX: 0},
+    {t: T.now, pose: 'neutral', emotion: 'neutral'},
+    {t: T.spectacles - 0.2, pose: 'oops', emotion: 'flustered'},
+    {t: T.ah2, pose: 'shrug', emotion: 'surprised'},
     {t: T.head, pose: 'neutral', emotion: 'smug'},
     {t: T.splendid, pose: 'triumph', emotion: 'happy'},
   ];
@@ -114,9 +114,9 @@ export const PuppetTest: React.FC<PuppetTestProps> = ({audioSrc, alignment}) => 
   const drop = T.spectacles + 0.35;
   const dropped = t >= drop;
   const fallT = Math.max(0, t - drop);
-  const handX = PUP.x + 505 * SCALE;
-  const handY = PUP.y + 540 * SCALE;
-  const floorY = PUP.y + 760 * SCALE;
+  const handX = PUP.x + 760 * SCALE;
+  const handY = PUP.y + 560 * SCALE;
+  const floorY = PUP.y + 1490 * SCALE;
   const g = 2600;
   const y1 = Math.min(floorY, handY + 0.5 * g * fallT * fallT);
   const tHit = Math.sqrt((2 * (floorY - handY)) / g);
@@ -144,12 +144,8 @@ export const PuppetTest: React.FC<PuppetTestProps> = ({audioSrc, alignment}) => 
           mouth={mouth}
           emotion={s.emotion}
           blink={blink}
-          lookX={s.lookX}
-          armLeft={s.armLeft}
-          armRight={s.armRight}
-          bodyTilt={s.bodyTilt}
           scale={SCALE}
-          hideProp={dropped}
+          squash={s.sincePoseChange < 0.18 ? 0.94 + (0.06 * s.sincePoseChange) / 0.18 : 1}
           spareSpectacles
         />
       </div>
@@ -164,7 +160,7 @@ export const PuppetTest: React.FC<PuppetTestProps> = ({audioSrc, alignment}) => 
       {t >= T.head && (
         <div
           style={{
-            position: 'absolute', left: PUP.x + 222 * SCALE, top: PUP.y + 18 * SCALE, width: 150, height: 110,
+            position: 'absolute', left: PUP.x + 360 * SCALE, top: PUP.y - 10 * SCALE, width: 150, height: 100,
             border: `8px solid ${tokens.colors.yellow}`, borderRadius: '50%',
             transform: `scale(${ring})`, opacity: ringFade,
           }}
