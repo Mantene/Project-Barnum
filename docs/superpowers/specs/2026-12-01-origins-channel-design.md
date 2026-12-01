@@ -165,7 +165,7 @@ session. No scheduler or automation runs between sessions.
 - **OpenAI images:** a $10 per month soft limit, which auto-adds another
   $10 when reached. *Claude's call:* treat $10 per month as the budget, and
   ask the owner before going past it. Aim for about $2 per episode. Use a
-  cheaper model (`gpt-image-1-mini`) for drafts and exploration, and
+  cheaper model (`gpt-image-2` (gpt-image-1-mini is not available on this account; checked 2026-12-01)) for drafts and exploration, and
   `gpt-image-2.6` for final assets. Phase 0 mascot exploration is a one-off,
   capped at about $5.
 - Every episode package includes a cost note covering credits and dollars

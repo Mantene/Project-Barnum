@@ -24,7 +24,7 @@ Phase 1, the episode pipeline and the pilot, gets its own plan once this phase's
 ## Global Constraints
 
 - API keys are never written to the repo, `.env` files or environment variables. The proxy injects them. Code sends the literal placeholder `proxy-injected` in `Authorization: Bearer …` (OpenAI) and in `xi-api-key` (ElevenLabs).
-- OpenAI budget is $10 per calendar month. Ask the owner before exceeding it. Phase 0 mascot exploration is capped at about $5. Use `gpt-image-1-mini` for drafts and exploration and `gpt-image-2.6` for final assets.
+- OpenAI budget is $10 per calendar month. Ask the owner before exceeding it. Phase 0 mascot exploration is capped at about $5. Use `gpt-image-2` for drafts and exploration and `gpt-image-2.6` (API model `gpt-image-2.6-sunburst`) for final assets.
 - ElevenLabs quota is 121,000 credits per month. Phase 0 voice auditions are capped at 3,000 credits.
 - The mascot is a somewhat clumsy British professor who really knows his subject. He is a cartoon, never a realistic human. His look is flat vector, so it matches style board option 2 + 4 (https://claude.ai/artifact/K5MQwcvcxYsVvQZqd6YVzo).
 - The SVG puppet has separate body, eyes, brows and arms, 6–8 mouth shapes and a pose library.

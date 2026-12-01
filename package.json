@@ -7,7 +7,7 @@
     "studio": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts",
     "still": "remotion still src/index.ts",
-    "script": "tsx"
+    "script": "NODE_NO_WARNINGS=1 NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt tsx"
   },
   "dependencies": {
     "@remotion/cli": "4.0.548",

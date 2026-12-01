@@ -1,0 +1,12 @@
+{
+  "_checked": "2026-12-01. Rates per 1M tokens from developers.openai.com/api/docs/pricing (via search snippet). gpt-image-2 rates are assumed equal to 2.6 until confirmed; usage tokens in each API response are the real basis.",
+  "openaiImages": {
+    "gpt-image-2": {"apiModel": "gpt-image-2", "inputPerM": 8, "outputPerM": 30},
+    "gpt-image-2.6": {"apiModel": "gpt-image-2.6-sunburst", "inputPerM": 8, "outputPerM": 30}
+  },
+  "_estimate": "Pre-call output-token estimates for a 1024x1024 image, used only for the budget check. Larger sizes scale by pixel count.",
+  "estimateOutputTokens": {
+    "gpt-image-2": {"low": 200, "medium": 800, "high": 3200},
+    "gpt-image-2.6": {"low": 830, "medium": 1150, "high": 4600}
+  }
+}
