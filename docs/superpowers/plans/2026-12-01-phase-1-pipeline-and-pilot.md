@@ -41,7 +41,9 @@
 **Delivery**
 - Finished MP4s go to the owner through `SendUserFile`, not Google Drive.
 - Drive (`config/drive.json` root `1jBG5W2-oeWJuRCTO10K0U-TIVpVLaI8f`) holds only files under 3.1 MB: thumbnails, `description.txt`, `captions.srt`, `cost.md`.
-- Music comes from the owner's Drive `music` folder (`1FACSe96_yyjlROa-xdmvOmyLtxw5fOxA`). Each track must be under 3.1 MB.
+- Music comes from `assets/music/<id>.mp3`, committed alongside the owner's attribution file `<id>.txt`. Tracks so far: `thingamajig` (Audionautix, CC BY 3.0) and `thatched-villagers-v2` (Kevin MacLeod, CC BY 4.0). More tracks can be pulled from the owner's Drive `music` folder (`1FACSe96_yyjlROa-xdmvOmyLtxw5fOxA`; each under 3.1 MB).
+- CC BY music must be credited: the description includes the track's `.txt` lines verbatim.
+- `EpisodeScript` gets a `music: string` field (a track id that must exist in `assets/music/`).
 
 ## Review Focus
 
@@ -249,7 +251,7 @@ wordCount(s: EpisodeScript): number
 **Interfaces:**
 - **srt.ts:** `toSrt(voiced: VoicedScene[], timeline: Timeline, maxChars = 42): string`. Lines are built from words, at most 2 lines per cue and at most 7 s per cue.
 - **describe.ts:** `chapters(script, timeline): {start: string; title: string}[]` and `description(script, timeline): string`.
-  - The description is: first line the title's question; a 2-sentence summary (the script's first `title` text or its first scene narration, trimmed to 200 characters); `Chapters:`; `Sources:` with one line per source; the line `Narrated by an AI voice; animated by The Muddled Lectures.`; and, for adulting, `This video is history, not financial or legal advice.`
+  - The description is: first line the title's question; a 2-sentence summary (the script's first `title` text or its first scene narration, trimmed to 200 characters); `Chapters:`; `Sources:` with one line per source; the line `Narrated by an AI voice; animated by The Muddled Lectures.`; the music credit (the track's `.txt` lines); and, for adulting, `This video is history, not financial or legal advice.`
   - `tags(script): string[]` holds at most 15 tags, derived from the title words plus the series.
 - **scripts/episode.ts:** `npm run script scripts/episode.ts <episodeDir> <stage>`, where stage is one of `validate | voice | assets | render | short | thumbnail | package | all`.
   - `render` and `short` write raw MP4s, then run `loudnorm` to `out/episodes/NNN/main.mp4` and `short.mp4`.
@@ -258,7 +260,7 @@ wordCount(s: EpisodeScript): number
 
 - [ ] **Step 1:** Write tests.
   - `srt.test.ts::formats timestamps as 00:00:01,500`, `::wraps at 42 chars`, `::offsets by scene start`.
-  - `describe.test.ts::first chapter is 0:00`, `::merges short chapters` (under 10 s), `::includes every source url`, `::adds not-advice line for adulting`, `::at most 15 tags`.
+  - `describe.test.ts::first chapter is 0:00`, `::includes the music credit verbatim`, `::merges short chapters` (under 10 s), `::includes every source url`, `::adds not-advice line for adulting`, `::at most 15 tags`.
 - [ ] **Step 2:** Run them. Expected: FAIL.
 - [ ] **Step 3:** Implement the code.
 - [ ] **Step 4:** Run the tests. Expected: PASS. Then run `episode.ts <fixtureDir> validate`. Expected: warnings printed, exit 0.
@@ -280,7 +282,6 @@ wordCount(s: EpisodeScript): number
   - Run `episode.ts validate` until there are zero errors.
 - [ ] **Step 3: ★ Owner approves the script.** Send `script.json` rendered as readable text: scene, narration, what's on screen. Revise until approved. No paid generation happens before approval.
 - [ ] **Step 4: Produce.**
-  - Get music: ask the owner which Drive track to use, or pick one from `music/`. Download it with `download_file_content` into `media/music/`.
   - Run `episode.ts … all`. Expected: `main.mp4` 3–5 min at about −14 ±1 LUFS, `short.mp4` under 60 s at 1080×1920, 2 thumbnails, `description.txt`, `captions.srt`, `cost.md`.
   - Check ElevenLabs credits used are under 9,000 and image spend under $2.
 - [ ] **Step 5: ★ Owner reviews the package.**
