@@ -1,0 +1,95 @@
+// On-screen text: kinetic (letters pop and collapse), title card, label pill or rubber stamp.
+import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {tokens} from '../brand/tokens';
+import {fonts} from '../puppet/fonts';
+import {kineticState} from './kinetic';
+
+type Box = {x: number; y: number; w: number; h: number};
+export type TextKind = 'kinetic' | 'title' | 'label' | 'stamp';
+
+export const TextItem: React.FC<{
+  kind: TextKind;
+  content: string;
+  box: Box;
+  enterFrame: number;
+  collapseFrame?: number | null;
+  keep?: number[];
+  dark?: boolean;
+}> = ({kind, content, box, enterFrame, collapseFrame = null, keep = [], dark = true}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  if (frame < enterFrame) return null;
+  const t = (frame - enterFrame) / fps;
+  const pop = spring({frame: frame - enterFrame, fps, config: {damping: 10}});
+  const ink = dark ? tokens.colors.paper : tokens.colors.ink;
+  const wrap: React.CSSProperties = {position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h, display: 'grid', placeItems: 'center'};
+
+  if (kind === 'kinetic') {
+    const tc = collapseFrame === null || frame < collapseFrame ? null : (frame - collapseFrame) / fps;
+    const size = Math.min(box.h * 0.6, (box.w / Math.max(4, content.length)) * 1.6);
+    return (
+      <div style={wrap}>
+        <div style={{display: 'flex', fontFamily: fonts.kinetic, fontSize: size, lineHeight: 1}}>
+          {kineticState(t, tc, content, keep).map((c, i) => (
+            <span
+              key={i}
+              style={{
+                display: 'inline-block',
+                whiteSpace: 'pre',
+                color: c.kept ? tokens.colors.yellow : ink,
+                opacity: c.opacity,
+                transform: `translateY(${c.y}px) rotate(${c.rot}deg) scale(${c.scale})`,
+              }}
+            >
+              {c.char}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  if (kind === 'title') {
+    return (
+      <div style={wrap}>
+        <div
+          style={{
+            fontFamily: fonts.display, fontWeight: 800, fontSize: Math.min(box.h * 0.55, 130), color: tokens.colors.ink,
+            background: tokens.colors.yellow, padding: '0.08em 0.4em', borderRadius: 28, textAlign: 'center',
+            boxShadow: `0 12px 0 ${tokens.colors.tealDark}`, transform: `scale(${pop}) rotate(-3deg)`, maxWidth: box.w,
+          }}
+        >
+          {content}
+        </div>
+      </div>
+    );
+  }
+  if (kind === 'stamp') {
+    return (
+      <div style={wrap}>
+        <div
+          style={{
+            fontFamily: fonts.kinetic, fontSize: Math.min(box.h * 0.4, 88), color: tokens.colors.ink, background: tokens.colors.paper,
+            border: `6px solid ${tokens.colors.ink}`, borderRadius: 12, padding: '0.15em 0.5em',
+            transform: `scale(${1 + (1 - pop) * 1.5}) rotate(5deg)`, opacity: Math.min(1, pop * 1.5),
+          }}
+        >
+          {content}
+        </div>
+      </div>
+    );
+  }
+  // label
+  return (
+    <div style={{...wrap, placeItems: 'start center'}}>
+      <div
+        style={{
+          fontFamily: fonts.body, fontWeight: 600, fontSize: Math.min(box.h * 0.28, 48), color: tokens.colors.paper,
+          background: 'rgba(15, 61, 59, .88)', padding: '0.3em 0.8em', borderRadius: 999, transform: `translateY(${(1 - pop) * 30}px)`,
+          opacity: pop,
+        }}
+      >
+        {content}
+      </div>
+    </div>
+  );
+};

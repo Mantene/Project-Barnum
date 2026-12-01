@@ -1,5 +1,5 @@
 // Episode script format (episodes/NNN-slug/script.json) and its validation.
-import {existsSync} from 'node:fs';
+// Browser-safe (the renderer imports it): file checks are passed in by the caller.
 import {z} from 'zod';
 import {EMOTIONS, POSES} from '../puppet/poses';
 
@@ -67,7 +67,10 @@ export const wordsOf = (text: string) => text.split(/\s+/).map(normWord).filter(
 
 export const wordCount = (s: EpisodeScript) => s.scenes.reduce((n, sc) => n + wordsOf(sc.narration).length, 0);
 
-export function parseScript(json: unknown): {script: EpisodeScript; warnings: string[]} {
+export function parseScript(
+  json: unknown,
+  opts: {fileExists?: (path: string) => boolean} = {},
+): {script: EpisodeScript; warnings: string[]} {
   const parsed = scriptSchema.safeParse(json);
   if (!parsed.success) {
     throw new ScriptError(parsed.error.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`));
@@ -104,7 +107,7 @@ export function parseScript(json: unknown): {script: EpisodeScript; warnings: st
   for (const sid of script.short.sceneIds) if (!seen.has(sid)) problems.push(`short: scene "${sid}" does not exist`);
   const propIds = new Set(script.scenes.flatMap((s) => s.props.map((p) => p.id)));
   if (script.thumbnail.prop && !propIds.has(script.thumbnail.prop)) problems.push(`thumbnail: prop "${script.thumbnail.prop}" does not exist`);
-  if (!existsSync(`assets/music/${script.music}.mp3`)) problems.push(`music "${script.music}" is not in assets/music/`);
+  if (opts.fileExists && !opts.fileExists(`assets/music/${script.music}.mp3`)) problems.push(`music "${script.music}" is not in assets/music/`);
 
   if (script.series === 'adulting') {
     const last = script.scenes[script.scenes.length - 1];

@@ -87,6 +87,11 @@ describe('parseScript', () => {
     expect(() => parseScript(j)).not.toThrow();
   });
 
+  it('checks the music file when given a file check', () => {
+    expect(() => parseScript(clone(), {fileExists: () => true})).not.toThrow();
+    expect(() => parseScript(clone(), {fileExists: () => false})).toThrow(/music "thingamajig"/);
+  });
+
   it('collects every problem in one message', () => {
     const j = clone();
     j.scenes[0].beats[0].atWord = 'bananas';
