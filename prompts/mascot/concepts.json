@@ -1,0 +1,13 @@
+{
+  "base": "Character design sheet, single character, full body, front three-quarter view, neutral standing pose, arms relaxed at sides, plain flat off-white background (#fbfaf6). Flat vector cartoon style: thick clean dark outlines (#1b1e27), solid flat color fills, no gradients, no texture, no shading beyond one flat shadow tone. Simple, rig-friendly shapes for 2D puppet animation: big readable head, clear separate arms, large expressive eyes, a simple mouth, few overlapping parts. Friendly, slightly goofy expression. Palette leans on teal #1fa5a0, warm orange #ff8a3d, mustard yellow #ffd43b and ink #1b1e27 with tweed browns. The character is a somewhat clumsy British professor who really knows his subject: confident, a little absent-minded, endearing. Clearly a cartoon, not a realistic human. No text, no logo, no watermark.",
+  "concepts": [
+    {"id": "tweed-human", "prompt": "A tall, lanky human professor with a big round head, wild white hair tufts, half-moon spectacles sliding down his nose, a tweed jacket with elbow patches, a slightly crooked bow tie, and chalk dust on one sleeve."},
+    {"id": "owl", "prompt": "A round, plump owl professor with huge eyes behind round spectacles, wearing a small tweed waistcoat and a bow tie, one feather sticking up untidily on his head."},
+    {"id": "walrus", "prompt": "A walrus professor with a magnificent bushy moustache and small tusks, a monocle, a tweed jacket stretched over a round belly and a little bow tie."},
+    {"id": "bookworm", "prompt": "A friendly green bookworm professor (a cartoon worm) peeking out of an old hardback book he wears like a coat, with big round glasses and a tiny mortarboard."},
+    {"id": "inkpot", "prompt": "A living inkpot professor: a round glass ink bottle body with a face, a quill pen tucked behind where an ear would be, stubby arms, small legs, half-moon glasses and a bow tie."},
+    {"id": "tortoise", "prompt": "An elderly tortoise professor standing upright, his shell patterned like tweed, round spectacles, a bow tie, and a small stack of books under one arm."},
+    {"id": "heron", "prompt": "A tall, gangly heron professor with long thin legs, a long beak, a tweed jacket and scarf, small round glasses perched on his beak, looking slightly startled."},
+    {"id": "hedgehog", "prompt": "A small, round hedgehog professor with a big friendly nose, round spectacles, a tweed waistcoat and bow tie, a few spines poking out at odd angles."}
+  ]
+}
