@@ -28,6 +28,11 @@ describe('kineticState', () => {
     expect(kineticState(3, null, 'oll korrect', [0, 4])[4].x).toBe(0);
   });
 
+  it('uses measured widths when given', () => {
+    const widths = [0.6, 0.3, 0.3, 0.25, 0.6, 0.6, 0.5, 0.5, 0.5, 0.5, 0.4];
+    expect(kineticState(3, 1, 'oll korrect', [0, 4], widths)[4].x).toBeCloseTo(-(0.3 + 0.3 + 0.25));
+  });
+
   it('nothing falls before collapse', () => {
     expect(kineticState(3, null, 'ab', []).every((c) => c.opacity === 1)).toBe(true);
   });

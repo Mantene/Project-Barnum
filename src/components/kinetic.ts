@@ -15,7 +15,14 @@ const easeOutBack = (x: number) => {
   return 1 + (c1 + 1) * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
 };
 
-export function kineticState(tSinceAppear: number, tSinceCollapse: number | null, text: string, keep: number[]): KineticChar[] {
+/** widthsEm: each character's advance width in em (measured in the renderer); defaults to an estimate. */
+export function kineticState(
+  tSinceAppear: number,
+  tSinceCollapse: number | null,
+  text: string,
+  keep: number[],
+  widthsEm?: number[],
+): KineticChar[] {
   const chars = [...text];
   const slide = tSinceCollapse === null ? 0 : easeOutBack(clamp01(tSinceCollapse / SLIDE_S));
   return chars.map((char, i) => {
@@ -23,11 +30,11 @@ export function kineticState(tSinceAppear: number, tSinceCollapse: number | null
     const pop = local <= 0 ? 0 : local >= POP_S ? 1 : easeOutBack(clamp01(local / POP_S));
     const kept = keep.includes(i);
     const fall = kept || tSinceCollapse === null ? 0 : clamp01(tSinceCollapse / FALL_S);
-    const removedBefore = chars.slice(0, i).filter((_, j) => !keep.includes(j)).length;
+    const removedBefore = chars.slice(0, i).reduce((n, _, j) => (keep.includes(j) ? n : n + (widthsEm?.[j] ?? CHAR_EM)), 0);
     return {
       char,
       kept,
-      x: kept && slide && removedBefore ? -removedBefore * CHAR_EM * slide : 0,
+      x: kept && slide && removedBefore ? -removedBefore * slide : 0,
       scale: pop,
       y: (1 - Math.min(pop, 1)) * 60 + fall * fall * 420,
       rot: fall === 0 ? 0 : fall * (i % 2 ? 50 : -40),

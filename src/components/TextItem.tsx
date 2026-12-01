@@ -5,6 +5,15 @@ import {fonts} from '../puppet/fonts';
 import {kineticState} from './kinetic';
 
 type Box = {x: number; y: number; w: number; h: number};
+
+/** Each character's advance width in em, measured with the loaded kinetic font. */
+function measureEm(text: string, size: number): number[] | undefined {
+  if (typeof document === 'undefined') return undefined;
+  const ctx = document.createElement('canvas').getContext('2d');
+  if (!ctx) return undefined;
+  ctx.font = `${size}px ${fonts.kinetic}`;
+  return [...text].map((c) => ctx.measureText(c).width / size);
+}
 export type TextKind = 'kinetic' | 'title' | 'label' | 'stamp';
 
 export const TextItem: React.FC<{
@@ -30,7 +39,7 @@ export const TextItem: React.FC<{
     return (
       <div style={wrap}>
         <div style={{display: 'flex', fontFamily: fonts.kinetic, fontSize: size, lineHeight: 1}}>
-          {kineticState(t, tc, content, keep).map((c, i) => (
+          {kineticState(t, tc, content, keep, measureEm(content, size)).map((c, i) => (
             <span
               key={i}
               style={{
