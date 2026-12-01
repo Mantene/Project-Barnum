@@ -1,6 +1,23 @@
 {
   "_note": "Google Drive folder ids, used by Claude through the Drive connector.",
-  "root": {"name": "Project Barnum", "id": "1jBG5W2-oeWJuRCTO10K0U-TIVpVLaI8f"},
-  "phase0": {"name": "phase-0", "id": "1sAy63RWhEbdXuslB9C3V5rvlhwVCyHx1"},
-  "music": {"name": "music", "id": "1FACSe96_yyjlROa-xdmvOmyLtxw5fOxA"}
+  "root": {
+    "name": "Project Barnum",
+    "id": "1jBG5W2-oeWJuRCTO10K0U-TIVpVLaI8f"
+  },
+  "phase0": {
+    "name": "phase-0",
+    "id": "1sAy63RWhEbdXuslB9C3V5rvlhwVCyHx1"
+  },
+  "music": {
+    "name": "music",
+    "id": "1FACSe96_yyjlROa-xdmvOmyLtxw5fOxA"
+  },
+  "episodes": {
+    "name": "episodes",
+    "id": "1QkWNMkbuN01FXe0hO4bPElyVmCL9gG59"
+  },
+  "ep001": {
+    "name": "001-why-ok",
+    "id": "1ioqmNVLkd_rVf_-oFkbMEhO1tCqaB17y"
+  }
 }
