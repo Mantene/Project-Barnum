@@ -1,0 +1,36 @@
+{
+  "number": 900,
+  "slug": "test-ok",
+  "title": "Why do we say OK?",
+  "series": "words",
+  "music": "thingamajig",
+  "sources": [
+    {"label": "Allen Walker Read, The Evidence on O.K., Saturday Review, 1941", "url": "https://example.org/read"},
+    {"label": "Boston Morning Post, 23 March 1839", "url": "https://example.org/post"}
+  ],
+  "scenes": [
+    {
+      "id": "intro", "layout": "host-left", "background": "teal",
+      "narration": "Ah! OK! Yes, OK, the most famous word on Earth. Where did it come from?",
+      "beats": [{"atWord": "OK", "pose": "explain", "emotion": "happy"}],
+      "props": [], "text": [{"atWord": "OK", "kind": "title", "content": "OK?"}], "sfx": [{"atWord": "OK", "id": "pop"}],
+      "chapter": "The question"
+    },
+    {
+      "id": "joke", "layout": "kinetic-full",
+      "narration": "In eighteen thirty-nine, Boston papers wrote oll korrect as a joke.",
+      "beats": [], "props": [],
+      "text": [{"atWord": "oll", "kind": "kinetic", "content": "oll korrect", "keep": [0, 4], "collapseAt": {"atWord": "joke"}}],
+      "sfx": []
+    },
+    {
+      "id": "outro", "layout": "host-right",
+      "narration": "And that, my dears, is OK. Splendid.",
+      "beats": [{"atWord": "Splendid", "pose": "triumph", "emotion": "happy"}],
+      "props": [{"id": "newspaper", "prompt": "an 1839 newspaper", "at": {"atWord": "OK"}, "position": "left"}],
+      "text": [], "sfx": []
+    }
+  ],
+  "short": {"sceneIds": ["intro", "joke"], "hook": "OK started as a joke"},
+  "thumbnail": {"texts": ["OK?!", "A JOKE?!"], "pose": "point", "emotion": "surprised", "prop": "newspaper"}
+}

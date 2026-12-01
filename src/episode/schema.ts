@@ -1,0 +1,121 @@
+// Episode script format (episodes/NNN-slug/script.json) and its validation.
+import {existsSync} from 'node:fs';
+import {z} from 'zod';
+import {EMOTIONS, POSES} from '../puppet/poses';
+
+const LAYOUTS = ['host-left', 'host-right', 'host-small', 'prop-full', 'kinetic-full'] as const;
+const id = z.string().regex(/^[a-z0-9-]+$/, 'ids use a-z, 0-9 and -');
+const cue = z.object({atWord: z.string().min(1), occurrence: z.number().int().positive().optional()});
+
+const sceneSchema = z.object({
+  id,
+  layout: z.enum(LAYOUTS),
+  narration: z.string().min(1),
+  background: z.enum(['teal', 'navy', 'paper', 'chalkboard']).optional(),
+  beats: z.array(cue.extend({pose: z.enum(POSES), emotion: z.enum(EMOTIONS).optional()})),
+  props: z.array(
+    z.object({id, prompt: z.string().min(3), at: cue.optional(), position: z.enum(['left', 'right', 'center']).optional()}),
+  ),
+  text: z.array(
+    cue.extend({
+      kind: z.enum(['kinetic', 'title', 'label', 'stamp']),
+      content: z.string().min(1),
+      keep: z.array(z.number().int().nonnegative()).optional(),
+      collapseAt: cue.optional(),
+    }),
+  ),
+  sfx: z.array(cue.extend({id})),
+  chapter: z.string().optional(),
+});
+
+const scriptSchema = z.object({
+  number: z.number().int().positive(),
+  slug: id,
+  title: z.string().min(3),
+  series: z.enum(['words', 'things', 'adulting']),
+  music: id,
+  sources: z
+    .array(z.object({label: z.string().min(3), url: z.string().url().startsWith('https://', 'source urls must be https')}))
+    .min(2, 'at least 2 sources are required'),
+  scenes: z.array(sceneSchema).min(3),
+  short: z.object({sceneIds: z.array(id).min(1), hook: z.string().min(3)}),
+  thumbnail: z.object({
+    texts: z.tuple([z.string().min(1), z.string().min(1)]),
+    pose: z.enum(POSES),
+    emotion: z.enum(EMOTIONS),
+    prop: id.optional(),
+  }),
+});
+
+export type EpisodeScript = z.infer<typeof scriptSchema>;
+export type Scene = EpisodeScript['scenes'][number];
+export type Cue = z.infer<typeof cue>;
+export type Series = EpisodeScript['series'];
+export type Layout = Scene['layout'];
+export const LAYOUT_NAMES = LAYOUTS;
+
+export class ScriptError extends Error {
+  constructor(public problems: string[]) {
+    super(`script has ${problems.length} problem(s):\n- ${problems.join('\n- ')}`);
+    this.name = 'ScriptError';
+  }
+}
+
+/** Lowercase, keep letters, digits and apostrophes: "O.K.!" -> "ok". */
+export const normWord = (w: string) => w.toLowerCase().replace(/[^a-z0-9']/g, '');
+export const wordsOf = (text: string) => text.split(/\s+/).map(normWord).filter(Boolean);
+
+export const wordCount = (s: EpisodeScript) => s.scenes.reduce((n, sc) => n + wordsOf(sc.narration).length, 0);
+
+export function parseScript(json: unknown): {script: EpisodeScript; warnings: string[]} {
+  const parsed = scriptSchema.safeParse(json);
+  if (!parsed.success) {
+    throw new ScriptError(parsed.error.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`));
+  }
+  const script = parsed.data;
+  const problems: string[] = [];
+  const warnings: string[] = [];
+
+  const seen = new Set<string>();
+  for (const sc of script.scenes) {
+    if (seen.has(sc.id)) problems.push(`duplicate scene id "${sc.id}"`);
+    seen.add(sc.id);
+
+    const words = wordsOf(sc.narration);
+    const check = (c: Cue | undefined, what: string) => {
+      if (!c) return;
+      const n = words.filter((w) => w === normWord(c.atWord)).length;
+      const want = c.occurrence ?? 1;
+      if (n === 0) problems.push(`scene "${sc.id}": ${what} cue word "${c.atWord}" is not in the narration`);
+      else if (want > n) problems.push(`scene "${sc.id}": ${what} cue "${c.atWord}" occurrence ${want}, but it appears ${n} time(s)`);
+    };
+    sc.beats.forEach((b) => check(b, 'beat'));
+    sc.props.forEach((p) => check(p.at, `prop "${p.id}"`));
+    sc.text.forEach((t) => {
+      check(t, `${t.kind} text`);
+      check(t.collapseAt, `${t.kind} collapse`);
+    });
+    sc.sfx.forEach((s) => check(s, `sfx "${s.id}"`));
+
+    const digits = sc.narration.match(/\d[\d,.]*/g);
+    if (digits) warnings.push(`scene "${sc.id}": digits ${digits.join(', ')} — spell numbers out so the voice and lip-sync match`);
+  }
+
+  for (const sid of script.short.sceneIds) if (!seen.has(sid)) problems.push(`short: scene "${sid}" does not exist`);
+  const propIds = new Set(script.scenes.flatMap((s) => s.props.map((p) => p.id)));
+  if (script.thumbnail.prop && !propIds.has(script.thumbnail.prop)) problems.push(`thumbnail: prop "${script.thumbnail.prop}" does not exist`);
+  if (!existsSync(`assets/music/${script.music}.mp3`)) problems.push(`music "${script.music}" is not in assets/music/`);
+
+  if (script.series === 'adulting') {
+    const last = script.scenes[script.scenes.length - 1];
+    if (!last.text.some((t) => t.kind === 'title' && /not advice/i.test(t.content))) {
+      problems.push('adulting episodes must end with a title card that says it is history, "not advice"');
+    }
+  }
+
+  const n = wordCount(script);
+  if (n < 450 || n > 750) warnings.push(`script has ${n} words; aim for 450–750 words (3–5 minutes)`);
+
+  if (problems.length) throw new ScriptError(problems);
+  return {script, warnings};
+}
