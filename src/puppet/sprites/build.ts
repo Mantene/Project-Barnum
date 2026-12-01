@@ -8,6 +8,8 @@ export type PatchKind = keyof typeof PATCH_REGIONS;
 const ALL_PATCHES: Polygon[] = Object.values(PATCH_REGIONS);
 
 const GHOST_PX = 5;
+/** Patch borders cross-fade over about this many pixels so no seam shows. */
+export const FEATHER_PX = 3;
 const raster = (svg: string) => sharp(Buffer.from(svg)).png().toBuffer();
 
 /**
@@ -26,6 +28,13 @@ export async function writeApiMask(kind: 'pose' | PatchKind, out: string, master
   await sharp(body).composite([{input: head}]).png().toFile(out);
 }
 
+/** Region mask with soft edges; base cut and patch both use it, so their alphas sum to opaque. */
+const feathered = async (polys: Polygon[]) => sharp(await raster(regionSvg(polys))).blur(FEATHER_PX).png().toBuffer();
+
+async function keepMask(img: string | Buffer, mask: Buffer): Promise<Buffer> {
+  return sharp(img).ensureAlpha().composite([{input: mask, blend: 'dest-in'}]).png().toBuffer();
+}
+
 async function keep(img: string | Buffer, svg: string): Promise<Buffer> {
   return sharp(img).ensureAlpha().composite([{input: await raster(svg), blend: 'dest-in'}]).png().toBuffer();
 }
@@ -37,23 +46,55 @@ async function keep(img: string | Buffer, svg: string): Promise<Buffer> {
 export async function composePose(edited: string, master: string, out: string): Promise<void> {
   const body = await keep(master, regionSvg(PROTECTED));
   const merged = await sharp(edited).ensureAlpha().composite([{input: body}]).png().toBuffer();
-  // Cut the master's patch-region pixels, grown by a few pixels so the edit's slightly
-  // offset outlines (thin ghost lines) go too; then limit the cut to the patch regions.
+  // Cut the master's patch-region pixels (grown a few pixels so the edit's slightly offset
+  // outlines go too), but only in the patch core: in the feather band the base stays solid and
+  // the semi-transparent patch cross-fades over it.
   const own = await keep(master, regionSvg(ALL_PATCHES));
   // Dilation by blur + binarize (sharp's dilate() does not grow an extracted alpha channel).
-  const {data: soft, info} = await sharp(own).extractChannel(3).blur(GHOST_PX).raw().toBuffer({resolveWithObject: true});
-  const grown = Buffer.from(soft.map((v) => (v > 6 ? 255 : 0)));
-  const grownRgba = await sharp(Buffer.alloc(info.width * info.height * 3), {raw: {width: info.width, height: info.height, channels: 3}})
-    .joinChannel(grown, {raw: {width: info.width, height: info.height, channels: 1}})
-    .png()
-    .toBuffer();
-  const cut = await keep(grownRgba, regionSvg(ALL_PATCHES));
+  const grown = await alphaMap(await sharp(own).blur(GHOST_PX).png().toBuffer(), (v) => (v > 6 ? 255 : 0));
+  const core = await alphaMap(await feathered(ALL_PATCHES), (v) => (v >= 250 ? 255 : 0));
+  const cut = await keepMask(grown, core);
   await sharp(merged).composite([{input: cut, blend: 'dest-out'}]).png().toFile(out);
 }
 
-/** A patch: the edited image, kept only inside its region. */
+/** A mask whose alpha is f(alpha of img). */
+async function alphaMap(img: Buffer, f: (a: number) => number): Promise<Buffer> {
+  const {data, info} = await sharp(img).ensureAlpha().extractChannel(3).raw().toBuffer({resolveWithObject: true});
+  const {width, height} = info;
+  return sharp(Buffer.alloc(width * height * 3), {raw: {width, height, channels: 3}})
+    .joinChannel(Buffer.from(data.map(f)), {raw: {width, height, channels: 1}})
+    .png()
+    .toBuffer();
+}
+
+/** Patches stack in this order (bottom to top), matching the Professor component. */
+export const PATCH_ORDER: PatchKind[] = ['crest', 'eyes', 'beak'];
+
+/** Single-channel alpha of the polygons, optionally blurred. */
+async function grayOf(polys: Polygon[], blur = 0): Promise<Uint8Array> {
+  let img = sharp(await raster(regionSvg(polys))).ensureAlpha().extractChannel(3);
+  if (blur) img = img.blur(blur);
+  return new Uint8Array(await img.raw().toBuffer());
+}
+
+/**
+ * A patch: the edited image, kept inside its region. Its edges fade out, except where a
+ * patch above it in PATCH_ORDER sits: there it stays solid a few pixels past its edge, so the
+ * upper patch's fading edge always blends over solid paint (no see-through seams).
+ */
 export async function composePatch(edited: string, kind: PatchKind, out: string): Promise<void> {
-  await sharp(await keep(edited, regionSvg([PATCH_REGIONS[kind]]))).toFile(out);
+  const above = PATCH_ORDER.slice(PATCH_ORDER.indexOf(kind) + 1).map((k) => PATCH_REGIONS[k]);
+  const soft = await grayOf([PATCH_REGIONS[kind]], FEATHER_PX);
+  const reach = FEATHER_PX + 2;
+  const grownSelf = await grayOf([PATCH_REGIONS[kind]], reach);
+  const grownAbove = above.length ? await grayOf(above, reach) : null;
+  const alpha = soft.map((v, i) => (grownAbove && grownSelf[i] > 6 && grownAbove[i] > 6 ? 255 : v));
+  const {width, height} = (await sharp(edited).metadata()) as {width: number; height: number};
+  const mask = await sharp(Buffer.alloc(width * height * 3), {raw: {width, height, channels: 3}})
+    .joinChannel(Buffer.from(alpha), {raw: {width, height, channels: 1}})
+    .png()
+    .toBuffer();
+  await sharp(await keepMask(edited, mask)).toFile(out);
 }
 
 /** The master's spectacle rims, drawn above every patch. */

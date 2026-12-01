@@ -3,7 +3,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import sharp from 'sharp';
 import {beforeAll, describe, expect, it} from 'vitest';
-import {composePose, writeApiMask} from '../../src/puppet/sprites/build';
+import {composePatch, composePose, writeApiMask} from '../../src/puppet/sprites/build';
 import {CANVAS} from '../../src/puppet/sprites/geometry';
 
 // Synthetic master: transparent except an opaque red block on the face (inside the head
@@ -76,5 +76,59 @@ describe('writeApiMask', () => {
     expect((await px(out, 510, 310))[3]).toBe(255); // protected
     expect((await px(out, 800, 380))[3]).toBe(0); // editable
     expect((await px(out, 520, 700))[3]).toBe(255); // torso stays protected
+  });
+});
+
+describe('feathered patch borders', () => {
+  // Stack pose + crest + eyes + beak like the renderer does and read the final pixel.
+  const stacked = async (files: string[], x: number, y: number) => {
+    const [base, ...rest] = files;
+    const out = join(dir, `stack-${x}-${y}.png`);
+    await sharp(base).composite(rest.map((input) => ({input}))).png().toFile(out);
+    return px(out, x, y);
+  };
+  let pose: string;
+  const patch: Record<string, string> = {};
+  beforeAll(async () => {
+    const full = join(dir, 'full-master.png');
+    await sharp({create: {width: CANVAS.w, height: CANVAS.h, channels: 4, background: {r: 255, g: 0, b: 0, alpha: 1}}}).png().toFile(full);
+    pose = join(dir, 'pose-f.png');
+    await composePose(edited, full, pose);
+    for (const k of ['crest', 'eyes', 'beak'] as const) {
+      patch[k] = join(dir, `patch-${k}.png`);
+      await composePatch(edited, k, patch[k]);
+    }
+  });
+
+  it('cross-fades at the outer border: patch partly transparent, stack fully opaque', async () => {
+    // (650, 417) is 1 px inside the beak region's bottom edge, away from other patches
+    const top = (await px(patch.beak, 650, 417))[3];
+    expect(top).toBeGreaterThan(0);
+    expect(top).toBeLessThan(255);
+    expect((await stacked([pose, patch.beak], 650, 417))[3]).toBe(255);
+  });
+
+  it('leaves no see-through line where two patches meet', async () => {
+    const files = [pose, patch.crest, patch.eyes, patch.beak];
+    for (const [x, y] of [[461, 150], [462, 150], [463, 150], [550, 212], [550, 213]] as const) {
+      expect((await stacked(files, x, y))[3]).toBe(255);
+    }
+  });
+
+  it('blends where patches meet: the upper patch fades over a lower patch that is solid there', async () => {
+    // eyes (upper) over crest (lower) at the shared edge x = 462
+    expect((await px(patch.crest, 463, 150))[3]).toBe(255); // crest extends under the eyes
+    const eyesEdge = (await px(patch.eyes, 462, 150))[3];
+    expect(eyesEdge).toBeGreaterThan(0);
+    expect(eyesEdge).toBeLessThan(255);
+    // beak (upper) over eyes (lower) at the shared edge y = 212/213
+    expect((await px(patch.eyes, 550, 214))[3]).toBe(255);
+    const beakEdge = (await px(patch.beak, 550, 213))[3];
+    expect(beakEdge).toBeGreaterThan(0);
+    expect(beakEdge).toBeLessThan(255);
+  });
+
+  it('cuts the base fully deep inside a patch', async () => {
+    expect((await px(pose, 700, 330))[3]).toBe(0);
   });
 });
