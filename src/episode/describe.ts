@@ -1,0 +1,64 @@
+// YouTube title, description (with chapters, sources and credits) and tags.
+import {wordsOf, type EpisodeScript} from './schema';
+import type {Timeline} from './timing';
+
+const MIN_CHAPTER_S = 10;
+
+const clock = (s: number) => {
+  const t = Math.floor(s);
+  const h = Math.floor(t / 3600);
+  const m = Math.floor(t / 60) % 60;
+  const sec = String(t % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
+};
+
+/** YouTube chapters: first at 0:00, each at least 10 s, and at least 3 of them (else none). */
+export function chapters(script: EpisodeScript, timeline: Timeline): {start: string; title: string}[] {
+  const list: {s: number; title: string}[] = [];
+  script.scenes.forEach((sc, i) => {
+    if (i === 0) list.push({s: 0, title: sc.chapter ?? 'Intro'});
+    else if (sc.chapter) list.push({s: timeline.scenes[i].startFrame / timeline.fps, title: sc.chapter});
+  });
+  const total = timeline.totalFrames / timeline.fps;
+  // Merge any chapter shorter than the minimum into the one before it.
+  for (let i = 1; i < list.length; ) {
+    if (list[i].s - list[i - 1].s < MIN_CHAPTER_S) list.splice(i, 1);
+    else i++;
+  }
+  while (list.length > 1 && total - list[list.length - 1].s < MIN_CHAPTER_S) list.pop();
+  return list.length >= 3 ? list.map((c) => ({start: clock(c.s), title: c.title})) : [];
+}
+
+export function description(script: EpisodeScript, timeline: Timeline, musicCredit: string[]): string {
+  const first = script.scenes[0].narration.replace(/\s+/g, ' ').trim();
+  const summary = first.length > 200 ? `${first.slice(0, 197).replace(/\s+\S*$/, '')}…` : first;
+  const ch = chapters(script, timeline);
+  const parts = [
+    script.title,
+    '',
+    summary,
+    ...(ch.length ? ['', 'Chapters:', ...ch.map((c) => `${c.start} ${c.title}`)] : []),
+    '',
+    'Sources:',
+    ...script.sources.map((s) => `- ${s.label}: ${s.url}`),
+    '',
+    'Narrated by an AI voice; animated by The Muddled Lectures.',
+    ...(script.series === 'adulting' ? ['This video is history, not financial or legal advice.'] : []),
+    '',
+    ...musicCredit,
+  ];
+  return parts.join('\n').trim() + '\n';
+}
+
+const STOP = new Set(['why', 'do', 'we', 'say', 'the', 'a', 'an', 'is', 'it', 'of', 'to', 'and', 'in', 'on', 'what', 'who', 'how', 'did', 'does', 'are', 'was']);
+const SERIES_TAGS: Record<EpisodeScript['series'], string[]> = {
+  words: ['word origins', 'etymology', 'english language'],
+  things: ['history of everyday things', 'origins'],
+  adulting: ['adulting', 'history of money', 'origins'],
+};
+
+export function tags(script: EpisodeScript): string[] {
+  const fromTitle = wordsOf(script.title).filter((w) => !STOP.has(w) && w.length > 1);
+  const all = [...SERIES_TAGS[script.series], script.title.replace(/[?!]/g, '').toLowerCase(), ...fromTitle, 'the muddled lectures', 'animated explainer', 'funny history', 'professor ambrose muddle'];
+  return [...new Set(all)].slice(0, 15);
+}
