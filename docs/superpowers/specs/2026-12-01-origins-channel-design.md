@@ -1,6 +1,6 @@
 # Project Barnum: "Origins" YouTube Channel — Design
 
-Date: 2026-12-01 · Status: draft for owner approval
+Date: 2026-12-01 · Status: ready for owner approval
 
 ## 1. Intent
 
@@ -101,7 +101,7 @@ in Phase 0 alongside the mascot.
 | Voice + word timing | ElevenLabs TTS "with timestamps" endpoint | Key saved on the `project-barnum` environment, injected by proxy. Verified working. |
 | Images | OpenAI `gpt-image-2.6` | Key saved on `project-barnum`, injected by proxy. Verified working. |
 | Sound effects | `Leonxlnx/earshot` (code-rendered SFX, CPU-only) | From owner's list. Read its code before running. Fallback if unsuitable: synthesize SFX directly (e.g. with FFmpeg/sox). |
-| Music | Royalty-free / CC0 tracks | **Gap.** See §9. |
+| Music | Royalty-free / CC0 tracks | **Gap.** See §11. |
 | Post-processing | FFmpeg (loudness to −14 LUFS, encode) | Available. |
 | Research | Web (Etymonline, Wiktionary, Library of Congress *Chronicling America*, Google Books), plus the `api-anything` YouTube reads for competition checks | Some sites may need hosts added to the environment. |
 
@@ -125,7 +125,44 @@ Likely; vendor and press summaries, not the full policy text):
    obviously animated content; tick it only if a video ever contains a
    realistic synthetic person, place or event.
 
-## 7. Production pipeline (per video)
+## 7. Operating model, storage and budget (decided by the owner)
+
+**How work starts.** The owner opens a session and says "make the next
+video" (or "the next three"). Claude takes the next topic from the list
+(§9) and works through the stages, pausing at each ★ gate within that
+session. No scheduler or automation runs between sessions.
+
+**Storage.**
+- **Git (this repo):** code, the Remotion project, the mascot SVG puppet,
+  prompts, topic briefs, scripts, source lists, and per-episode metadata.
+  Small enough to version.
+- **Google Drive** (via the session's Drive connector): every generated or
+  rendered binary: voice audio, generated images, `main.mp4`, `short.mp4`,
+  thumbnails, plus a copy of the title/description. One folder per episode
+  inside a channel folder. This is what the owner opens to review and
+  download. Generated media is git-ignored.
+- Because containers are wiped, each stage ends by pushing its outputs
+  (git and/or Drive) so a later session can resume an episode.
+- *Claude's call:* the pilot confirms the Drive connector accepts large
+  MP4s. If it does not, fall back to Git LFS for finished videos only.
+
+**Budget.**
+- **ElevenLabs Creator:** 121k credits per month (about 120 minutes of
+  speech). Target about 10 minutes of generated speech per episode,
+  including retakes. Re-voice only the scenes that changed. The Short reuses
+  the main episode's audio where it can. At about 4 episodes a month this
+  uses about a third of the quota, which leaves room for Phase 0 voice
+  auditions.
+- **OpenAI images:** a $10 per month soft limit, which auto-adds another
+  $10 when reached. *Claude's call:* treat $10 per month as the budget, and
+  ask the owner before going past it. Aim for about $2 per episode. Use a
+  cheaper model (`gpt-image-1-mini`) for drafts and exploration, and
+  `gpt-image-2.6` for final assets. Phase 0 mascot exploration is a one-off,
+  capped at about $5.
+- Every episode package includes a cost note covering credits and dollars
+  used, plus the running monthly totals.
+
+## 8. Production pipeline (per video)
 
 Each video lives in its own folder (`episodes/NNN-slug/`) and moves through
 these stages. Two **owner approval gates** are marked ★.
@@ -145,11 +182,12 @@ these stages. Two **owner approval gates** are marked ★.
    layouts, transitions) arranged per the script, not a fixed timeline.
 6. **Short.** A separate 9:16 composition reusing the episode's assets.
 7. **Thumbnail.** Rendered as a Remotion still; 2 variants.
-8. **Package** ★ — owner reviews: `main.mp4` (1080p), `short.mp4`,
-   thumbnails, title, description with sources, tags, chapter marks, and a
-   cost note. Owner uploads.
+8. **Package** ★: uploaded to the episode's Google Drive folder. It
+   contains `main.mp4` (1080p), `short.mp4`, thumbnails, a title, a
+   description with sources, tags, chapter marks, and a cost note. The owner
+   reviews the package and uploads it to YouTube.
 
-## 8. First topic list
+## 9. First topic list
 
 Each needs fact-checking in stage 1; "Myth?" marks topics where a popular
 explanation is likely false, which is good material.
@@ -185,7 +223,7 @@ explanation is likely false, which is good material.
 24. "Bankrupt" — a broken bench? — Myth?
 25. Why do Social Security numbers exist?
 
-## 9. Phases
+## 10. Phases
 
 - **Phase 0 — Identity.** Mascot concept exploration with gpt-image (owner
   picks); concept prompts ask for simple, rig-friendly shapes (flat fills, few
@@ -200,7 +238,7 @@ explanation is likely false, which is good material.
 - **Phase 2 — Batch.** Produce episodes 2–4 (including one adulting episode)
   to prove the pipeline varies enough between videos.
 
-## 10. Open items
+## 11. Open items
 
 **Owner decides (not blocking the design):**
 - Channel name and mascot name/personality (Phase 0).
@@ -213,7 +251,7 @@ explanation is likely false, which is good material.
   structure, exact ElevenLabs model/voice settings, prompt wording for the
   house image style, caption styling details, how scene layouts are varied.
 
-## 11. Approaches considered
+## 12. Approaches considered
 
 - **Niche:** insurance/adulting paperwork (highest CPM, but in YouTube's grey
   zone for AI narrators), pet behaviour, tech for non-technical people
