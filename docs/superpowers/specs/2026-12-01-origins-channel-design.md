@@ -1,6 +1,6 @@
 # Project Barnum: "Origins" YouTube Channel — Design
 
-Date: 2026-12-01 · Status: ready for owner approval
+Date: 2026-12-01 · Status: approved by owner 2026-12-01
 
 ## 1. Intent
 
@@ -85,9 +85,18 @@ font set across everything.
   visually distinct from each other.
 - The mascot is the narrator: the ElevenLabs voice is the mascot's voice.
 
-**Sub-series look:** Adulting origins may use the paper-collage treatment
-(style board option 3) for its props to feel distinct. Optional; decided when
-the first adulting episode is made.
+**Mascot character (owner's brief):** a somewhat clumsy British professor
+who really knows his subject. The comedy comes from that contrast: he is
+completely sure of the facts and keeps fumbling the physical world (dropped
+books, tangled chalk, a pointer that won't behave). He is a cartoon academic,
+never a realistic human. His name and look are developed in Phase 0, where
+Claude proposes options and the owner picks. The voice should be a British
+male voice to match (auditioned in Phase 0).
+
+**Sub-series look (owner decided):** Adulting origins uses the paper-collage
+treatment (style board option 3) for its scenes and props: cut paper,
+stop-motion stepping and archival textures. The professor still hosts, in his
+usual flat-vector style, so the channel's identity carries across.
 
 **Voice:** ElevenLabs (owner has a Creator subscription). Voice choice happens
 in Phase 0 alongside the mascot.
@@ -100,8 +109,8 @@ in Phase 0 alongside the mascot.
 | Motion | Remotion's own `interpolate`/`spring` | *Claude's call:* Remotion-native animation renders frame-accurately with no extra setup. `greensock/gsap-skills` (owner's list) is used as a reference for easing and choreography ideas, not as the runtime. |
 | Voice + word timing | ElevenLabs TTS "with timestamps" endpoint | Key saved on the `project-barnum` environment, injected by proxy. Verified working. |
 | Images | OpenAI `gpt-image-2.6` | Key saved on `project-barnum`, injected by proxy. Verified working. |
-| Sound effects | `Leonxlnx/earshot` (code-rendered SFX, CPU-only) | From owner's list. Read its code before running. Fallback if unsuitable: synthesize SFX directly (e.g. with FFmpeg/sox). |
-| Music | Royalty-free / CC0 tracks | **Gap.** See §11. |
+| Sound effects | ElevenLabs sound-effects generation (owner's suggestion), with `Leonxlnx/earshot` for simple free effects | ElevenLabs effects use the same monthly credits, so generate each effect once and reuse it from a shared SFX library. Read earshot's code before running it. |
+| Music | YouTube Audio Library (owner decided) | The library needs a signed-in YouTube account, so the owner downloads a starter set of about 10 tracks into a `music/` folder in the channel's Google Drive. Claude picks a track per episode and records it in the episode metadata, so any required attribution goes into the description. |
 | Post-processing | FFmpeg (loudness to −14 LUFS, encode) | Available. |
 | Research | Web (Etymonline, Wiktionary, Library of Congress *Chronicling America*, Google Books), plus the `api-anything` YouTube reads for competition checks | Some sites may need hosts added to the environment. |
 
@@ -231,8 +240,9 @@ explanation is likely false, which is good material.
   the concept's silhouette, colors and expression, simplified for rigging.
   **Owner approves the puppet** (a short test clip of it talking and posing)
   before any episode work, since every video builds on it. *(Claude's call,
-  added after review.)* Voice audition in ElevenLabs (owner picks); palette
-  and fonts locked; channel name and mascot name chosen by owner.
+  added after review.)* Voice audition in ElevenLabs, with British male
+  voices shortlisted (owner picks). Palette and fonts locked. Claude proposes
+  channel and professor names, and the owner picks.
 - **Phase 1 — Pipeline + pilot.** Build the Remotion project and pipeline
   scripts; produce the pilot ("Why do we say OK?") through every stage.
 - **Phase 2 — Batch.** Produce episodes 2–4 (including one adulting episode)
@@ -241,10 +251,9 @@ explanation is likely false, which is good material.
 ## 11. Open items
 
 **Owner decides (not blocking the design):**
-- Channel name and mascot name/personality (Phase 0).
-- Music source: download a small set from the YouTube Audio Library and
-  commit them (owner does this once), or let Claude find CC0 tracks online.
-- Whether the "Adulting origins" sub-series uses the collage look.
+- Channel name and the professor's name. Claude proposes options in
+  Phase 0, and the owner picks.
+- Download the starter music set into Drive before the pilot's audio stage.
 
 **Left to the builder:**
 - Repo layout, scripting language for pipeline steps, Remotion component
