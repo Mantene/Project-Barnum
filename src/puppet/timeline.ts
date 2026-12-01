@@ -40,10 +40,14 @@ export const isBlinking = (frame: number, fps: number) => {
   return f < 4 || (Math.floor((frame + 17) / period) % 3 === 2 && f >= 9 && f < 13);
 };
 
-/** How long the closed-crescent "happy" eyes stay before opening again (people don't talk eyes-shut). */
-export const HAPPY_EYES_S = 1.1;
+/**
+ * How long eye states that close or half-close the eyes are held before the eyes open again
+ * (people don't talk with their eyes shut).
+ */
+export const CLOSED_EYES_HOLD_S: Partial<Record<Emotion, number>> = {happy: 1.1, smug: 2.0};
 
-/** The eye state to show: "happy" closes the eyes, so it only lasts briefly after it starts. */
+/** The eye state to show at this moment. */
 export function eyesFor(state: PuppetState): Emotion {
-  return state.emotion === 'happy' && state.sinceEmotionChange > HAPPY_EYES_S ? 'neutral' : state.emotion;
+  const hold = CLOSED_EYES_HOLD_S[state.emotion];
+  return hold !== undefined && state.sinceEmotionChange > hold ? 'neutral' : state.emotion;
 }

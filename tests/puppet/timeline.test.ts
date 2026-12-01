@@ -31,4 +31,10 @@ describe('puppetStateAt', () => {
     expect(eyesFor(puppetStateAt(3, beats))).toBe('neutral');
     expect(eyesFor(puppetStateAt(0.5, beats))).toBe('neutral');
   });
+
+  it('smug (half-lidded) eyes last about two seconds, then open', () => {
+    const b: Beat[] = [{t: 0, pose: 'neutral'}, {t: 1, pose: 'point', emotion: 'smug'}];
+    expect(eyesFor(puppetStateAt(2.5, b))).toBe('smug');
+    expect(eyesFor(puppetStateAt(3.5, b))).toBe('neutral');
+  });
 });
