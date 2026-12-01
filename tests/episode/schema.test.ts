@@ -99,6 +99,22 @@ describe('parseScript', () => {
     expect(parseScript(j).warnings.join('\n')).not.toContain('scene "joke": kinetic-full');
   });
 
+  it('allows a scene-start sound with a pause before the narration', () => {
+    const j = clone();
+    j.scenes[2].pauseBefore = 1.5;
+    j.scenes[2].sfx.push({id: 'ding', atSceneStart: true});
+    expect(() => parseScript(j)).not.toThrow();
+  });
+
+  it('rejects a sound with neither a cue word nor atSceneStart, and pauses over 3 s', () => {
+    const j = clone();
+    j.scenes[2].sfx.push({id: 'ding'});
+    expect(errorOf(j)).toMatch(/sfx/);
+    const k = clone();
+    k.scenes[2].pauseBefore = 5;
+    expect(errorOf(k)).toMatch(/pauseBefore/);
+  });
+
   it('collects every problem in one message', () => {
     const j = clone();
     j.scenes[0].beats[0].atWord = 'bananas';

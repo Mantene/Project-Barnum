@@ -82,7 +82,7 @@ export const SceneView: React.FC<{
         <Audio src={staticFile(voiced.audio)} />
       </Sequence>
       {scene.sfx.map((s, i) => (
-        <Sequence key={i} from={at(s)} layout="none">
+        <Sequence key={i} from={s.atSceneStart ? 0 : at(s as Parameters<typeof cueTime>[1])} layout="none">
           <Audio src={staticFile(manifest.sfx[s.id])} volume={0.6} />
         </Sequence>
       ))}

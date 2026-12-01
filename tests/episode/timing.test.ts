@@ -29,6 +29,15 @@ describe('buildTimeline', () => {
   });
 });
 
+describe('pauses before scenes', () => {
+  it('adds silence before a scene and starts its visuals at the pause', () => {
+    const t = buildTimeline([scene('a', 2), scene('b', 3)], 30, 0.35, [0, 1.5]);
+    expect(t.scenes[1].audioStartFrame).toBe(15 + 60 + 11 + 45);
+    expect(t.scenes[1].startFrame).toBe(15 + 60 + 11);
+    expect(t.scenes[0].durationFrames).toBe(t.scenes[1].startFrame);
+  });
+});
+
 describe('cueTime', () => {
   const s = scene('a', 3, 'Ah! OK, yes OK.');
   it('finds the nth occurrence', () => {

@@ -1,12 +1,46 @@
 {
-  "pop": {"prompt": "A short cartoon pop, like a cork, bright and clean", "durationSeconds": 0.6},
-  "whoosh": {"prompt": "A quick cartoon whoosh swipe", "durationSeconds": 0.8},
-  "boing": {"prompt": "A comedic springy cartoon boing", "durationSeconds": 1.0},
-  "thud": {"prompt": "A soft comedic thud of a book dropping on a wooden floor", "durationSeconds": 0.8},
-  "paper-rustle": {"prompt": "Old newspaper pages rustling briefly", "durationSeconds": 1.2},
-  "chalk-squeak": {"prompt": "A short chalk squeak on a blackboard", "durationSeconds": 0.8},
-  "ding": {"prompt": "A bright single bell ding, like a correct answer", "durationSeconds": 1.0},
-  "record-scratch": {"prompt": "A comedic vinyl record scratch", "durationSeconds": 0.9},
-  "stamp": {"prompt": "A rubber stamp pressed firmly on paper, one hit", "durationSeconds": 0.6},
-  "crowd-gasp": {"prompt": "A small crowd gasping in surprise", "durationSeconds": 1.4}
+  "pop": {
+    "prompt": "A short cartoon pop, like a cork, bright and clean",
+    "durationSeconds": 0.6
+  },
+  "whoosh": {
+    "prompt": "A quick cartoon whoosh swipe",
+    "durationSeconds": 0.8
+  },
+  "boing": {
+    "prompt": "A comedic springy cartoon boing",
+    "durationSeconds": 1.0
+  },
+  "thud": {
+    "prompt": "A soft comedic thud of a book dropping on a wooden floor",
+    "durationSeconds": 0.8
+  },
+  "paper-rustle": {
+    "prompt": "Old newspaper pages rustling briefly",
+    "durationSeconds": 1.2
+  },
+  "chalk-squeak": {
+    "prompt": "A short chalk squeak on a blackboard",
+    "durationSeconds": 0.8
+  },
+  "ding": {
+    "prompt": "A bright single bell ding, like a correct answer",
+    "durationSeconds": 1.0
+  },
+  "record-scratch": {
+    "prompt": "A comedic vinyl record scratch",
+    "durationSeconds": 0.9
+  },
+  "stamp": {
+    "prompt": "A rubber stamp pressed firmly on paper, one hit",
+    "durationSeconds": 0.6
+  },
+  "crowd-gasp": {
+    "prompt": "A small crowd gasping in surprise",
+    "durationSeconds": 1.4
+  },
+  "school-bell": {
+    "prompt": "An old-fashioned school hallway bell ringing briefly, end of class, bright metallic clang",
+    "durationSeconds": 1.6
+  }
 }

@@ -24,7 +24,13 @@ const sceneSchema = z.object({
       collapseAt: cue.optional(),
     }),
   ),
-  sfx: z.array(cue.extend({id})),
+  sfx: z.array(
+    z
+      .object({id, atWord: z.string().min(1).optional(), occurrence: z.number().int().positive().optional(), atSceneStart: z.boolean().optional()})
+      .refine((x) => !!x.atWord !== !!x.atSceneStart, 'each sfx needs either atWord or atSceneStart: true'),
+  ),
+  /** Seconds of silence before the narration (a scene-start sound can play in it). */
+  pauseBefore: z.number().min(0).max(3).optional(),
   chapter: z.string().optional(),
 });
 
@@ -98,7 +104,7 @@ export function parseScript(
       check(t, `${t.kind} text`);
       check(t.collapseAt, `${t.kind} collapse`);
     });
-    sc.sfx.forEach((s) => check(s, `sfx "${s.id}"`));
+    sc.sfx.forEach((s) => check(s.atWord ? (s as Cue) : undefined, `sfx "${s.id}"`));
 
     if (sc.layout === 'kinetic-full' || sc.layout === 'prop-full') {
       const first = [...sc.text.map((t) => t as Cue), ...sc.props.map((p) => p.at)].filter(Boolean) as Cue[];

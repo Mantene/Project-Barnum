@@ -601,8 +601,7 @@
       "id": "sign-off",
       "layout": "host-left",
       "background": "teal",
-      "chapter": "Class dismissed",
-      "narration": "So OK began as a misspelled joke, in a Boston newspaper, about bells. And now it may be the most used word on Earth, in more languages than I can pronounce. Which is a great comfort to anyone who has ever made a typo. Right. Class dismissed. Is that OK? Splendid.",
+      "narration": "So OK began as a misspelled joke, in a Boston newspaper, about bells. And now it may be the most used word on Earth, in more languages than I can pronounce. Which is a great comfort to anyone who has ever made a typo. Right.",
       "beats": [
         {
           "atWord": "misspelled",
@@ -613,16 +612,6 @@
           "atWord": "typo",
           "pose": "shrug",
           "emotion": "smug"
-        },
-        {
-          "atWord": "Class",
-          "pose": "point",
-          "emotion": "neutral"
-        },
-        {
-          "atWord": "Splendid",
-          "pose": "triumph",
-          "emotion": "happy"
         }
       ],
       "props": [],
@@ -638,7 +627,36 @@
           "collapseAt": {
             "atWord": "now"
           }
+        }
+      ],
+      "sfx": [],
+      "chapter": "Class dismissed"
+    },
+    {
+      "id": "dismissed",
+      "layout": "host-left",
+      "background": "chalkboard",
+      "pauseBefore": 1.7,
+      "narration": "Class dismissed. Is that OK? Splendid.",
+      "beats": [
+        {
+          "atWord": "Class",
+          "pose": "point",
+          "emotion": "neutral"
         },
+        {
+          "atWord": "OK",
+          "pose": "shrug",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "Splendid",
+          "pose": "triumph",
+          "emotion": "happy"
+        }
+      ],
+      "props": [],
+      "text": [
         {
           "atWord": "Class",
           "kind": "title",
@@ -647,8 +665,8 @@
       ],
       "sfx": [
         {
-          "atWord": "Class",
-          "id": "chalk-squeak"
+          "id": "school-bell",
+          "atSceneStart": true
         },
         {
           "atWord": "Splendid",
