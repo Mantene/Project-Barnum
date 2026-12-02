@@ -156,6 +156,11 @@
       ],
       "text": [
         {
+          "atWord": "story",
+          "kind": "label",
+          "content": "the story everybody tells"
+        },
+        {
           "atWord": "Rome,",
           "kind": "stamp",
           "content": "ROME, 590"
@@ -783,8 +788,8 @@
     }
   ],
   "short": {
-    "sceneIds": ["xenophon", "pliny", "tiberius"],
-    "hook": "An entire army once stopped for a sneeze."
+    "sceneIds": ["pliny", "tiberius", "long-nose"],
+    "hook": "A Roman emperor demanded \"bless you\"."
   },
   "thumbnail": {
     "texts": ["BLESS YOU?!", "NOT THE PLAGUE?!"],

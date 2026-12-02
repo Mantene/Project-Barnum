@@ -29,6 +29,8 @@ after every episode. New mistakes are welcome; repeats are not.
    - Estimated widths overshot, and the k landed on the o.
 7. **Scenes without the host** (`kinetic-full`, `prop-full`) start on an empty screen unless their first text or prop is cued on word 1–2. Validation warns about this.
 8. **The Short's hook card** covers the first scene's text, so scene text is hidden for the first 2.5 s of a Short.
+8b. **Long title cards overflowed (episode 005).** Titles took their size from the box height only, so a long one wrapped onto extra lines and spilled out ("I CAME, I SNEEZED, I CONQUERED" ran off the bottom of the frame; a 9-word quote filled the screen). Titles now shrink to fit (`src/components/titleFit.ts`). Still, keep titles short: a long quote reads better as a label or a smaller title.
+8c. **The Short silently drops scenes past 58 s (episode 005).** `shortPlan` keeps whole scenes in order and stops at the first one that doesn't fit, so the Tiberius punchline vanished. When choosing `short.sceneIds`, add up the scene lengths (`media/episodes/NNN/manifest.json`, timeline) and check `short.mp4`'s duration after rendering.
 
 ### Sound
 
