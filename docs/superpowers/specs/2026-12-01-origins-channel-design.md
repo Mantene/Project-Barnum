@@ -226,6 +226,21 @@ these stages. Two **owner approval gates** are marked ★.
 
 ## 9. First topic list
 
+**Produced:** 001 "OK" (#1), 002 "bug" (#11), 003 "mortgage" (#19),
+004 the weekend (#22).
+
+**Next slate, episodes 005–008 (owner approved, 2026-12-02).** The series
+alternate so that two Adulting episodes never run back to back.
+
+| Episode | Topic | Series and look |
+|---|---|---|
+| 005 | "Bless you" after a sneeze (#3) | Words, flat |
+| 006 | Why is it called a "deductible"? (new; the owner's pick) | Adulting, paper collage |
+| 007 | Why QWERTY? (#17) | Everyday things, flat until the series gets its own look |
+| 008 | "Salary" and Roman salt (#6) | Adulting, paper collage (moved from Words by the owner: it's a money word) |
+
+"Why is a week seven days?" (#16) is held back because it overlaps with 004.
+
 Each needs fact-checking in stage 1; "Myth?" marks topics where a popular
 explanation is likely false, which is good material.
 
@@ -235,7 +250,7 @@ explanation is likely false, which is good material.
 3. "Bless you" after a sneeze — Myth? (plague story)
 4. "Nerd" — first printed in a 1950 Dr. Seuss book
 5. "Hot dog" — Myth? (the famous cartoon story)
-6. "Salary" and Roman salt — Myth?
+6. "Salary" and Roman salt — Myth? (now filed under Adulting; see the slate above)
 7. "Robot" — coined for a 1920 Czech play
 8. "Muscle" — Latin for "little mouse"
 9. "Sincere" — "without wax" — Myth?
