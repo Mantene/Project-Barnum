@@ -36,3 +36,5 @@ On 2026-12-02, Wikipedia "Bug (engineering)" was read in full through the sessio
 - The final card "It's not a bug, it's a feature".
 
 - Hopper as a naval officer, later a rear admiral: verified ("U.S. Navy Rear Adm. Grace Hopper" in the article).
+
+**Owner addition (2026-12-02):** an etymology/entomology joke at the end of the cold open (the owner's idea).

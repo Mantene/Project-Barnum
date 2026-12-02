@@ -24,7 +24,7 @@
       "layout": "host-left",
       "background": "teal",
       "chapter": "A word with legs",
-      "narration": "Your phone freezes. Your game glitches. Your printer does whatever printers do. And somebody sighs: ah, it is a bug. But why a bug? Why not a weasel? Or a gremlin? Why do our machines have insects?",
+      "narration": "Your phone freezes. Your game glitches. Your printer does whatever printers do. And somebody sighs: ah, it is a bug. But why a bug? Why not a weasel? Or a gremlin? Why do our machines have insects? Now, a quick warning. Today's lecture is etymology, the study of where words come from. Not entomology, the study of insects. Although today, rather confusingly, it is both.",
       "beats": [
         {
           "atWord": "Your",
@@ -45,6 +45,16 @@
           "atWord": "insects",
           "pose": "think",
           "emotion": "neutral"
+        },
+        {
+          "atWord": "warning.",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "confusingly,",
+          "pose": "shrug",
+          "emotion": "flustered"
         }
       ],
       "props": [
@@ -67,12 +77,26 @@
           "atWord": "weasel",
           "kind": "label",
           "content": "(not a weasel)"
+        },
+        {
+          "atWord": "etymology,",
+          "kind": "title",
+          "content": "ETYMOLOGY ≠ ENTOMOLOGY"
+        },
+        {
+          "atWord": "both.",
+          "kind": "stamp",
+          "content": "(TODAY: BOTH)"
         }
       ],
       "sfx": [
         {
           "atWord": "bug",
           "id": "boing"
+        },
+        {
+          "atWord": "both",
+          "id": "ding"
         }
       ]
     },
