@@ -166,3 +166,4 @@
 {"ts":"2026-12-02T03:45:38.876Z","service":"openai","amount":0.043902,"unit":"usd","purpose":"ep004-props","episode":"004"}
 {"ts":"2026-12-02T03:46:00.851Z","service":"openai","amount":0.043942,"unit":"usd","purpose":"ep004-props","episode":"004"}
 {"ts":"2026-12-02T03:46:22.898Z","service":"openai","amount":0.04391,"unit":"usd","purpose":"ep004-props","episode":"004"}
+{"ts":"2026-12-02T04:07:35.629Z","service":"elevenlabs","amount":371,"unit":"credits","purpose":"ep002-voice","episode":"002"}
