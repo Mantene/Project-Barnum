@@ -76,6 +76,7 @@ after every episode. New mistakes are welcome; repeats are not.
     - `gpt-image-1-mini` doesn't exist on this account. Drafts use `gpt-image-2`; finals use `gpt-image-2.6` (`-sunburst`).
     - Costs are about $0.05 per high-quality edit and about $0.04 per medium prop.
 24. **ElevenLabs:** sound effects cost about 10 credits per second (estimated 40 at first). The pilot's voice cost about 2,500 credits.
+26. **Paid caches are in git** (`media/episodes/NNN/voice` and `props`). The voice and asset stages skip any file that already exists, so a fresh session can re-render an old episode for free. Commit new voice and prop files after every paid generation. Everything else in `media/` and `public/media/` is regenerated and stays ignored.
 25. **Rendering:** a 3-minute episode plus its Short takes about 12–13 minutes. Run it in the background, and re-render only after batching fixes.
 
 ## QA checklist (before sending anything to the owner)

@@ -1,5 +1,12 @@
 node_modules/
-media/
+# Generated media is ignored, except the paid voice and prop caches,
+# which are kept so any session can re-render without paying again.
+/media/*
+!/media/episodes/
+/media/episodes/*/*
+!/media/episodes/*/voice/
+!/media/episodes/*/props/
+/media/episodes/900/
 out/
 .superpowers/
 public/media/
