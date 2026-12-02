@@ -42,5 +42,9 @@
   "school-bell": {
     "prompt": "An old brass teacher's hand bell rung briskly a few times in a classroom, warm and bright, not electric",
     "durationSeconds": 1.8
+  },
+  "sneeze": {
+    "prompt": "A single soft, polite, comedic cartoon sneeze, a light 'achoo', dry and gentle, not wet or gross, not loud",
+    "durationSeconds": 1.0
   }
 }

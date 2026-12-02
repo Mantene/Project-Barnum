@@ -1,0 +1,798 @@
+{
+  "number": 5,
+  "slug": "bless-you",
+  "title": "Why do we say \"bless you\" when someone sneezes?",
+  "series": "words",
+  "music": "thingamajig",
+  "sources": [
+    {
+      "label": "Wikipedia, \"God bless you\"",
+      "url": "https://en.wikipedia.org/wiki/God_bless_you"
+    },
+    {
+      "label": "Wikipedia, \"Response to sneezing\"",
+      "url": "https://en.wikipedia.org/wiki/Response_to_sneezing"
+    },
+    {
+      "label": "Wikipedia, \"Roman Plague of 590\"",
+      "url": "https://en.wikipedia.org/wiki/Roman_Plague_of_590"
+    },
+    {
+      "label": "Homer, Odyssey, book 17 (tr. Butcher and Lang)",
+      "url": "https://archive.org/details/odysseydoneinto00homegoog"
+    },
+    {
+      "label": "Xenophon, Anabasis 3.2.9 (literal translation, 1883)",
+      "url": "https://archive.org/details/anabasisorexped07xenogoog"
+    },
+    {
+      "label": "Pliny the Elder, Natural History 28.5 (tr. Bostock and Riley)",
+      "url": "https://archive.org/details/naturalhistoryof05plin"
+    },
+    {
+      "label": "T. Sharper Knowlson, The Origins of Popular Superstitions and Customs, \"Sneezing\"",
+      "url": "https://archive.org/details/Superstitionscompleted"
+    },
+    {
+      "label": "Merriam-Webster, \"gesundheit\"",
+      "url": "https://www.merriam-webster.com/dictionary/gesundheit"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cold-open",
+      "layout": "host-left",
+      "background": "teal",
+      "chapter": "Excuse me",
+      "pauseBefore": 1.2,
+      "narration": "Oh. Excuse me. Thank you. You said bless you. Everybody says bless you. Strangers on trains say bless you. But why? Nobody says bless you when you cough. Or hiccup. Or yawn. What is so special about a sneeze?",
+      "beats": [
+        {
+          "atWord": "Oh.",
+          "pose": "oops",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "Thank",
+          "pose": "neutral",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "why?",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "special",
+          "pose": "point",
+          "emotion": "surprised"
+        }
+      ],
+      "props": [
+        {
+          "id": "tissue-box",
+          "prompt": "a cheerful cartoon box of tissues with one tissue popping out of the top like a little flag",
+          "at": {
+            "atWord": "Oh."
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Oh.",
+          "kind": "title",
+          "content": "ACHOO!"
+        },
+        {
+          "atWord": "bless",
+          "kind": "label",
+          "content": "\"bless you!\""
+        },
+        {
+          "atWord": "cough.",
+          "kind": "label",
+          "content": "cough · hiccup · yawn: nothing"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "sneeze",
+          "atSceneStart": true
+        },
+        {
+          "atWord": "special",
+          "id": "boing"
+        }
+      ]
+    },
+    {
+      "id": "myth",
+      "layout": "host-right",
+      "background": "navy",
+      "chapter": "The plague story",
+      "narration": "The story everybody tells goes like this. Rome, the year five hundred and ninety. A terrible plague. And sneezing, people say, was the first sign that you had caught it. So Pope Gregory the Great ordered that anyone who sneezed must be blessed at once. And that is why we say it. It is a tidy story. It is dramatic. It is, most likely, snot. Not! Not true. Excuse me.",
+      "beats": [
+        {
+          "atWord": "story",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "plague.",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "Gregory",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "tidy",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "snot.",
+          "pose": "oops",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "Excuse",
+          "pose": "shrug",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "mitre",
+          "prompt": "a tall white and gold bishop's mitre resting on a red velvet cushion",
+          "at": {
+            "atWord": "Gregory"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Rome,",
+          "kind": "stamp",
+          "content": "ROME, 590"
+        },
+        {
+          "atWord": "blessed",
+          "kind": "label",
+          "content": "\"bless every sneezer!\""
+        },
+        {
+          "atWord": "snot.",
+          "kind": "stamp",
+          "content": "SNOT TRUE"
+        },
+        {
+          "atWord": "Not!",
+          "kind": "title",
+          "content": "NOT TRUE"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "snot.",
+          "id": "record-scratch"
+        }
+      ]
+    },
+    {
+      "id": "procession",
+      "layout": "host-small",
+      "background": "paper",
+      "chapter": "What Gregory really did",
+      "narration": "The plague was real. The old pope died of it, and Gregory took over. But what Gregory actually organised was a great procession: seven groups marching through the streets of Rome to pray. Eighty people collapsed along the way. And the sneeze decree? That seems to be a legend. Legend says achoo. History says nothing.",
+      "beats": [
+        {
+          "atWord": "plague",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "procession:",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Eighty",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "nothing.",
+          "pose": "shrug",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "banners",
+          "prompt": "a row of seven colourful medieval procession banners on tall poles, flat cut-out style",
+          "at": {
+            "atWord": "plague"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "plague",
+          "kind": "label",
+          "content": "the plague: real"
+        },
+        {
+          "atWord": "seven",
+          "kind": "stamp",
+          "content": "7 GROUPS"
+        },
+        {
+          "atWord": "legend.",
+          "kind": "title",
+          "content": "SNEEZE DECREE: LEGEND"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "nothing.",
+          "id": "ding"
+        }
+      ]
+    },
+    {
+      "id": "homer",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "Older than the Pope",
+      "narration": "Because people were answering sneezes long before Gregory. Much longer. In Homer's Odyssey, Penelope wishes her husband would come home and sort out the dreadful suitors. And at that very moment, her son sneezes. So loudly that the roof rings. And Penelope laughs, because her son has, quote, sneezed a blessing on all my words.",
+      "beats": [
+        {
+          "atWord": "Because",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Odyssey,",
+          "pose": "point",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "roof",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "laughs,",
+          "pose": "triumph",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "id": "greek-vase",
+          "prompt": "a black and terracotta ancient Greek vase painted with a young man sneezing in a pillared hall",
+          "at": {
+            "atWord": "Odyssey,"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Because",
+          "kind": "title",
+          "content": "OLDER THAN GREGORY"
+        },
+        {
+          "atWord": "Odyssey,",
+          "kind": "label",
+          "content": "Homer, Odyssey, book 17"
+        },
+        {
+          "atWord": "blessing",
+          "kind": "label",
+          "content": "\"sneezed a blessing on all my words\""
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "sneezes.",
+          "id": "sneeze"
+        },
+        {
+          "atWord": "rings.",
+          "id": "ding"
+        }
+      ]
+    },
+    {
+      "id": "xenophon",
+      "layout": "host-right",
+      "background": "teal",
+      "narration": "Or take four hundred and one B.C. The Greek general Xenophon is giving a rousing speech to his army, about their fair hopes of safety. Somebody sneezes. And the soldiers, quote, with one impulse paid their adoration to the god. A sneeze, said Xenophon, was an omen from Zeus the Preserver. The best-timed sneeze in military history.",
+      "beats": [
+        {
+          "atWord": "Or",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "rousing",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Somebody",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "omen",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "best-timed",
+          "pose": "shrug",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "greek-helmet",
+          "prompt": "a bronze ancient Greek crested helmet with a red horsehair plume",
+          "at": {
+            "atWord": "Or"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Or",
+          "kind": "stamp",
+          "content": "401 BC"
+        },
+        {
+          "atWord": "adoration",
+          "kind": "label",
+          "content": "\"with one impulse paid their adoration to the god\""
+        },
+        {
+          "atWord": "omen",
+          "kind": "title",
+          "content": "AN OMEN!"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "sneezes.",
+          "id": "sneeze"
+        },
+        {
+          "atWord": "adoration",
+          "id": "crowd-gasp"
+        }
+      ]
+    },
+    {
+      "id": "pliny",
+      "layout": "host-left",
+      "background": "chalkboard",
+      "chapter": "Rome asks our question",
+      "narration": "The Romans said salve, be well. Or Jupiter preserve you. And about five hundred years before Gregory, the Roman writer Pliny asked our exact question. Why is it, he wrote, that we salute a person when he sneezes? He does not answer it either. Which I find very comforting.",
+      "beats": [
+        {
+          "atWord": "Romans",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Pliny",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "answer",
+          "pose": "shrug",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "comforting.",
+          "pose": "neutral",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "id": "scroll",
+          "prompt": "an unrolled ancient Roman papyrus scroll with faded Latin handwriting",
+          "at": {
+            "atWord": "Pliny"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "salve,",
+          "kind": "label",
+          "content": "SALVE! = be well"
+        },
+        {
+          "atWord": "Jupiter",
+          "kind": "label",
+          "content": "IUPPITER CONSERVET = Jupiter preserve you"
+        },
+        {
+          "atWord": "Why",
+          "kind": "title",
+          "content": "\"Why is it that we salute a person when he sneezes?\""
+        },
+        {
+          "atWord": "five",
+          "kind": "stamp",
+          "content": "~500 YEARS BEFORE GREGORY"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "Romans",
+          "id": "chalk-squeak"
+        }
+      ]
+    },
+    {
+      "id": "tiberius",
+      "layout": "prop-full",
+      "background": "navy",
+      "narration": "Pliny adds that, so they say, the emperor Tiberius, the most unsociable of men, insisted on being blessed when he sneezed, even while riding in his chariot. I came, I sneezed, I conquered. Bless me, peasants.",
+      "beats": [],
+      "props": [
+        {
+          "id": "chariot",
+          "prompt": "a small golden Roman chariot decorated with laurel leaves, seen from the side, with an empty driver's platform",
+          "at": {
+            "atWord": "Pliny"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Pliny",
+          "kind": "label",
+          "content": "Tiberius: \"the most unsociable of men\""
+        },
+        {
+          "atWord": "came,",
+          "kind": "title",
+          "content": "I CAME, I SNEEZED, I CONQUERED"
+        },
+        {
+          "atWord": "peasants.",
+          "kind": "stamp",
+          "content": "BLESS ME"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "sneezed,",
+          "id": "sneeze"
+        }
+      ]
+    },
+    {
+      "id": "long-nose",
+      "layout": "kinetic-full",
+      "background": "teal",
+      "narration": "The Greeks even had a joke about it. A man had a nose so long that he never said, Zeus save me, when he sneezed. The sneeze was too far away to hear.",
+      "beats": [],
+      "props": [],
+      "text": [
+        {
+          "atWord": "The",
+          "kind": "title",
+          "content": "AN ANCIENT GREEK JOKE"
+        },
+        {
+          "atWord": "nose",
+          "kind": "kinetic",
+          "content": "a very long nose"
+        },
+        {
+          "atWord": "Zeus",
+          "kind": "label",
+          "content": "\"Zeus, save me!\""
+        },
+        {
+          "atWord": "far",
+          "kind": "kinetic",
+          "content": "too far away to hear"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "hear.",
+          "id": "boing"
+        }
+      ]
+    },
+    {
+      "id": "fable",
+      "layout": "host-right",
+      "background": "paper",
+      "chapter": "So where does it come from?",
+      "narration": "So the Pope Gregory story is far too young. Old books of folklore were already calling it a fable contrived against all the rules of probability. Lovely phrase. I shall have it embroidered on a cushion. So where does bless you really come from? Honestly, nobody knows for certain.",
+      "beats": [
+        {
+          "atWord": "So",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "fable",
+          "pose": "point",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "cushion.",
+          "pose": "neutral",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Honestly,",
+          "pose": "shrug",
+          "emotion": "flustered"
+        }
+      ],
+      "props": [
+        {
+          "id": "old-book",
+          "prompt": "a thick old leather-bound book of folklore lying open, with a ribbon bookmark",
+          "at": {
+            "atWord": "books"
+          },
+          "position": "left"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "So",
+          "kind": "label",
+          "content": "Gregory, 590: far too young"
+        },
+        {
+          "atWord": "fable",
+          "kind": "title",
+          "content": "\"a fable contrived against all the rules of probability\""
+        },
+        {
+          "atWord": "nobody",
+          "kind": "stamp",
+          "content": "NOBODY KNOWS"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "books",
+          "id": "paper-rustle"
+        }
+      ]
+    },
+    {
+      "id": "theories",
+      "layout": "host-small",
+      "background": "chalkboard",
+      "narration": "There are plenty of theories. That a sneeze could blow your soul out. That it let evil spirits in. That your heart stopped for a moment. It does not, by the way. Most likely, lots of old superstitions piled on top of each other, and the blessing simply stuck.",
+      "beats": [
+        {
+          "atWord": "theories.",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "soul",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "heart",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "does",
+          "pose": "point",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "stuck.",
+          "pose": "shrug",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "plenty",
+          "kind": "title",
+          "content": "THEORIES"
+        },
+        {
+          "atWord": "soul",
+          "kind": "label",
+          "content": "your soul blows out?"
+        },
+        {
+          "atWord": "evil",
+          "kind": "label",
+          "content": "evil spirits get in?"
+        },
+        {
+          "atWord": "heart",
+          "kind": "label",
+          "content": "your heart stops? (it doesn't)"
+        },
+        {
+          "atWord": "piled",
+          "kind": "stamp",
+          "content": "ALL OF THE ABOVE?"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "plenty",
+          "id": "chalk-squeak"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "layout": "kinetic-full",
+      "background": "navy",
+      "chapter": "Around the world",
+      "narration": "And the world kept the habit. In German, gesundheit means health, and it turns up in English by nineteen fourteen. Spanish says salud. Italian, salute. Polish can wish you a hundred years. Turkish says live long. And in Japan, usually nobody says anything at all. The sneezer apologises instead.",
+      "beats": [],
+      "props": [],
+      "text": [
+        {
+          "atWord": "And",
+          "kind": "title",
+          "content": "BLESS YOU, AROUND THE WORLD"
+        },
+        {
+          "atWord": "gesundheit",
+          "kind": "kinetic",
+          "content": "GESUNDHEIT = health (English: 1914)"
+        },
+        {
+          "atWord": "salud.",
+          "kind": "kinetic",
+          "content": "SALUD · SALUTE"
+        },
+        {
+          "atWord": "hundred",
+          "kind": "kinetic",
+          "content": "STO LAT = a hundred years"
+        },
+        {
+          "atWord": "live",
+          "kind": "kinetic",
+          "content": "ÇOK YAŞA = live long"
+        },
+        {
+          "atWord": "Japan,",
+          "kind": "kinetic",
+          "content": "JAPAN: (polite silence)"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "Japan,",
+          "id": "pop"
+        }
+      ]
+    },
+    {
+      "id": "sign-off",
+      "layout": "host-left",
+      "background": "teal",
+      "chapter": "Class dismissed",
+      "narration": "So, bless you is not a plague prayer from five hundred and ninety. It is something much older: more than two thousand years of people hearing a sudden achoo and wanting, just in case, to say something kind. Which I think is rather lovely.",
+      "beats": [
+        {
+          "atWord": "So,",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "older:",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "kind.",
+          "pose": "neutral",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "lovely.",
+          "pose": "triumph",
+          "emotion": "happy"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "So,",
+          "kind": "label",
+          "content": "not a plague prayer"
+        },
+        {
+          "atWord": "thousand",
+          "kind": "title",
+          "content": "2,000+ YEARS OF \"BLESS YOU\""
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "dismissed",
+      "layout": "host-right",
+      "background": "chalkboard",
+      "pauseBefore": 1.7,
+      "narration": "Class dismissed. Go forth, and sneeze the day.",
+      "beats": [
+        {
+          "atWord": "Class",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "sneeze",
+          "pose": "triumph",
+          "emotion": "happy"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Class",
+          "kind": "title",
+          "content": "CLASS DISMISSED"
+        },
+        {
+          "atWord": "sneeze",
+          "kind": "stamp",
+          "content": "SNEEZE THE DAY"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "school-bell",
+          "atSceneStart": true
+        }
+      ]
+    }
+  ],
+  "short": {
+    "sceneIds": ["xenophon", "pliny", "tiberius"],
+    "hook": "An entire army once stopped for a sneeze."
+  },
+  "thumbnail": {
+    "texts": ["BLESS YOU?!", "NOT THE PLAGUE?!"],
+    "pose": "oops",
+    "emotion": "surprised",
+    "prop": "tissue-box"
+  },
+  "outro": {
+    "mutter": "Handkerchief, handkerchief... ah, ah... achoo. Bless me. Nobody? Bless me anyway. Oh dear, I'm late."
+  }
+}
