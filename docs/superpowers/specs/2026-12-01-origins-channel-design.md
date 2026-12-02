@@ -277,6 +277,9 @@ explanation is likely false, which is good material.
   (@MuddledLectures, not yet claimed). Phase 0 image spend was $2.44.
 - **Phase 1 — Pipeline + pilot.** Build the Remotion project and pipeline
   scripts; produce the pilot ("Why do we say OK?") through every stage.
+  **Status: done (2026-12-02).** Pilot "Why do we say OK?" approved by the owner
+  (3:15 main + 51 s Short). Pipeline in `scripts/episode.ts`. Lessons in
+  `docs/lessons-learned.md`, and YouTube setup and upload steps in `docs/youtube.md`.
 - **Phase 2 — Batch.** Produce episodes 2–4 (including one adulting episode)
   to prove the pipeline varies enough between videos.
 

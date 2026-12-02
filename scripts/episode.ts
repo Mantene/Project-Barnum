@@ -6,7 +6,7 @@ import {copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFil
 import {join} from 'node:path';
 import {assetStage} from '../src/episode/assetStage';
 import {buildManifest, loadScript} from '../src/episode/buildManifest';
-import {description, tags} from '../src/episode/describe';
+import {description, tags, uploadSheet} from '../src/episode/describe';
 import type {EpisodeManifest} from '../src/episode/manifest';
 import {episodePaths} from '../src/episode/paths';
 import {toSrt} from '../src/episode/srt';
@@ -76,6 +76,7 @@ async function pack() {
   const credit = existsSync(creditPath) ? readFileSync(creditPath, 'utf8').trim().split('\n') : [];
   writeFileSync(join(p.out, 'description.txt'), `${description(script, m.timeline, credit)}\nTags: ${tags(script).join(', ')}\n`);
   writeFileSync(join(p.out, 'captions.srt'), toSrt(m.voiced, m.timeline));
+  writeFileSync(join(p.out, 'upload.md'), uploadSheet(script, m.timeline, credit));
   writeFileSync(join(p.out, 'cost.md'), costNote());
   copyFileSync(join(dir, 'script.json'), join(p.out, 'script.json'));
   console.log(`package ready in ${p.out}:`);

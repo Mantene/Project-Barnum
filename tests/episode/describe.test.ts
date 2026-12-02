@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import fixture from '../fixtures/script-min.json';
-import {chapters, description, tags} from '../../src/episode/describe';
+import {chapters, description, tags, uploadSheet} from '../../src/episode/describe';
 import {parseScript} from '../../src/episode/schema';
 import type {Timeline} from '../../src/episode/timing';
 
@@ -57,5 +57,16 @@ describe('description and tags', () => {
     expect(t.length).toBeLessThanOrEqual(15);
     expect(new Set(t).size).toBe(t.length);
     expect(t).toContain('word origins');
+  });
+
+  it('upload sheet lists every YouTube field for the main video and the Short', () => {
+    const sheet = uploadSheet(script(), tl([0, 40, 95], 160), CREDIT);
+    expect(sheet).toContain('Why do we say OK?');
+    expect(sheet).toContain('Category: Education');
+    expect(sheet).toContain('captions.srt');
+    expect(sheet).toContain('thumb-0.png');
+    expect(sheet).toMatch(/Short[\s\S]*#Shorts/);
+    expect(sheet).toContain('https://www.patreon.com/cw/MuddledLectures');
+    expect(sheet).toContain('Altered or synthetic content: No');
   });
 });

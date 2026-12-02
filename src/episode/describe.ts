@@ -65,3 +65,41 @@ export function tags(script: EpisodeScript): string[] {
   const all = [...SERIES_TAGS[script.series], script.title.replace(/[?!]/g, '').toLowerCase(), ...fromTitle, 'the muddled lectures', 'animated explainer', 'funny history', 'professor ambrose muddle'];
   return [...new Set(all)].slice(0, 15);
 }
+
+const PLAYLIST: Record<EpisodeScript['series'], string> = {
+  words: 'Word Origins',
+  things: 'Origins of Everyday Things',
+  adulting: 'Adulting Origins',
+};
+
+/** Everything to type into YouTube Studio for the main video and its Short. */
+export function uploadSheet(script: EpisodeScript, timeline: Timeline, musicCredit: string[]): string {
+  const shortTitle = `${script.short.hook} #Shorts`;
+  return [
+    `# Upload sheet: ${script.title}`,
+    '',
+    '## Main video (`main.mp4`)',
+    '',
+    `- Title: ${script.title}`,
+    '- Description: paste `description.txt` (everything above the "Tags:" line)',
+    `- Thumbnail: \`thumb-0.png\` (or \`thumb-1.png\`; YouTube's "Test & compare" can try both)`,
+    `- Playlist: ${PLAYLIST[script.series]}`,
+    '- Audience: No, it\'s not made for kids (see docs/youtube.md)',
+    '- Altered or synthetic content: No (it is clearly an animated cartoon)',
+    `- Tags: ${tags(script).join(', ')}`,
+    '- Language: English · Caption certification: none',
+    '- Category: Education',
+    '- Captions: Subtitles → Upload file → With timing → `captions.srt`',
+    '- Chapters: automatic from the timestamps in the description',
+    '- End screen: Subscribe element + "Best for viewer" video, last 10–20 s',
+    '',
+    '## Short (`short.mp4`)',
+    '',
+    `- Title: ${shortTitle}`,
+    `- Description: ${script.title} The full story is on the channel. Support us on Patreon: ${channel.patreon}`,
+    ...(musicCredit.length ? ['  (add the music credit lines from description.txt)'] : []),
+    '- Related video: link the main video (Shorts → "Related video")',
+    '- Audience: No, it\'s not made for kids · Altered content: No · Category: Education',
+    '',
+  ].join('\n');
+}
