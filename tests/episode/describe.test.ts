@@ -69,6 +69,9 @@ describe('description and tags', () => {
     expect(sheet).toMatch(/Short[\s\S]*#Shorts/);
     expect(sheet).toContain('https://www.patreon.com/cw/MuddledLectures');
     expect(sheet).toContain('Altered or synthetic content: No');
+    // the full description is included, ready to copy, so description.txt isn't needed
+    expect(sheet).toContain(description(script(), tl([0, 40, 95], 160), CREDIT).trim());
+    expect(sheet).toContain(CREDIT[0]);
   });
 
   it('script review shows every scene, its narration, what is on screen, and the outro', () => {
