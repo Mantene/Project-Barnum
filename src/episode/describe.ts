@@ -98,7 +98,7 @@ export function uploadSheet(script: EpisodeScript, timeline: Timeline, musicCred
     `- Title: ${shortTitle}`,
     `- Description: ${script.title} The full story is on the channel. Support us on Patreon: ${channel.patreon}`,
     ...(musicCredit.length ? ['  (add the music credit lines from description.txt)'] : []),
-    '- Related video: link the main video (Shorts → "Related video")',
+    '- Related video: link the main video (Shorts → "Related video"; available once the channel\'s verification finishes)',
     '- Audience: No, it\'s not made for kids · Altered content: No · Category: Education',
     '',
   ].join('\n');

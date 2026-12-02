@@ -50,6 +50,7 @@ Open `out/episodes/NNN/upload.md`. Claude generates it with each episode, and it
 8. **End screen:** a Subscribe element and one video ("Best for viewer") in the last 10–20 s.
 9. **Visibility:** Public, or schedule it.
 10. **Short:** upload `short.mp4` the same way, with the title and description from `upload.md`. Then set **Related video** to the main video, so viewers can jump to the full lecture.
+    This option only appears once the channel's verification has finished, which took about a day for us (December 2026). Until then, skip it and add it later from Studio → Content → Shorts.
 
 ## Later: monetization
 
