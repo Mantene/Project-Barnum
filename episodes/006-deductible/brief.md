@@ -12,7 +12,7 @@ On 2026-12-02:
   - Joseph Arnould, *A Treatise on the Law of Marine Insurance and Average* (1850, id `atreatiseonlawm00arnogoog`). It explains why the Memorandum exists.
 - Merriam-Webster entries for "deductible", "deduct", "franchise", "excess" and "average" were read on its own site.
 
-Not found: who first used "deductible" for insurance, or how and when US policies switched from franchises to deductibles. Merriam-Webster gives only the 1922 date. The script must not invent this step; it says "by the nineteen-twenties, Americans had a word for it" and no more.
+The owner added the OED entry for "deductible" (screenshots, 2026-12-02): the earliest insurance use is US car collision insurance in 1927 (claim 14). Still not found: who coined it, or how and when policies switched from franchises to deductibles. The script must not invent that step.
 
 ## Claims
 
@@ -31,7 +31,8 @@ Not found: who first used "deductible" for insurance, or how and when US policie
 | 11 | Latin *deducere* (*deduco*) means "to lead or bring out or away", and also "to deduct, subtract". Among its other senses: "to draw out a ship, launch" and "to draw a ship into port". | verified (Wiktionary "deduco", Latin). The ship senses are a nice coincidence for a marine-insurance story, but they are *not* why insurers say "deductible". If used, it must be clearly a coincidence ("rather fittingly…") |
 | 12 | Insurers use deductibles to cut the cost of handling many small claims, to discourage unnecessary claims, and to keep cover for losses people can't easily bear. Higher deductibles usually come with lower premiums. | verified (Wikipedia "Deductible" and "Marine insurance"; the premium point is marked "citation needed" on Wikipedia, so present it lightly, as "usually", and never as advice) |
 | 13 | Judges mocked the Lloyd's policy itself. Lord Mansfield called it "a very strange instrument". Lawrence, J.: "drawn with much laxity". Buller, J.: "a policy of assurance has at all times been considered in courts of law as an absurd and incoherent instrument". | verified (quoted in Chalmers 1907). A gift for the professor |
-| 14 | How and when US policies (car, home, health) moved from franchises to deductibles, and who coined the noun. | unknown; do not script it |
+| 14 | **The first insurance deductibles on record were on cars.** OED's earliest quotation for the noun ("the amount of a loss which must be borne by the policy-holder… Chiefly North American", dated 1927–) is about car insurance: "The popular deductibles are in the amounts of $50, $100 and $250. The cost of deductible collision insurance, especially on the larger deductibles, is small." (*Annals of the American Academy of Political and Social Science*, vol. 130, 1927). A 1956 quotation gives the same motive as the 1749 Memorandum: "They set up a $25 deductible to eliminate these 'nuisance' payments." (*U.S. News & World Report*, 30 March 1956). | verified (OED entry "deductible, adj. & n.", from screenshots the owner supplied on 2026-12-02). Merriam-Webster says 1922 and OED's first quotation is 1927, so the script says "by the nineteen-twenties". Still unknown: who coined it, and when the franchise-to-deductible switch happened. Don't script that |
+| 14b | OED's earliest "deductible" of any kind (the adjective) is from Elizabeth Barrett Browning, *Aurora Leigh* (1856): "Not one found honestly deductible / From any use that pleased him!" | verified (OED, owner's screenshots). A poet got there before the insurers: possible gag |
 | 15 | Any modern numbers, pricing or "should you choose a high deductible" content. | dropped (the series is history, not advice) |
 
 ## Story shape (draft, for the script)
@@ -44,7 +45,7 @@ Not found: who first used "deductible" for insurance, or how and when US policie
 6. **The word "average":** not "ordinary"; it meant *damage*, from Arabic *ʽawārīya*, damaged merchandise. "Your policy is free from average. Not mediocre. Damaged." (This is the episode's words-about-words joke, lessons-learned #15c.)
 7. **The franchise, all or nothing:** 3% threshold; damage 5% and you get all 5%. Damage 2.9% and you get nothing. Franchise, from French *franchir*, to free: the professor jokes that the insurer was set free.
 8. **The judges:** "an absurd and incoherent instrument".
-9. **The gentler version:** the deductible. You always pay the first slice, and the insurer pays the rest. By 1922, Americans had a word for it. The British said "excess".
+9. **The gentler version:** the deductible. You always pay the first slice, and the insurer pays the rest. By the 1920s, Americans had a word for it, and the first deductibles on record are on car insurance: $50, $100 or $250 (1927). By 1956 the reason sounds very 1749: "to eliminate these nuisance payments". The British said "excess".
 10. **Sign-off:** "So next time you pay your deductible, blame a fish from seventeen forty-nine." Card: HISTORY, NOT ADVICE.
 
 ## Gags the puppet can show (paper collage)
@@ -68,3 +69,4 @@ Not found: who first used "deductible" for insurance, or how and when US policie
 - Merriam-Webster, "average": https://www.merriam-webster.com/dictionary/average
 - Merriam-Webster, "franchise": https://www.merriam-webster.com/dictionary/franchise
 - Wiktionary, "deduco" (Latin): https://en.wiktionary.org/wiki/deduco
+- Oxford English Dictionary, "deductible, adj. & n." (subscription; read from the owner's screenshots): https://www.oed.com/
