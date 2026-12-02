@@ -36,6 +36,7 @@ after every episode. New mistakes are welcome; repeats are not.
    - Some peaked at 0 dBFS (the record scratch and crowd gasp).
    - Now: gentle prompts ("soft", "subtle", "warm"), every effect peak-normalized to −6 dBFS (`scripts/sfx-library.ts`), and playback at `SFX_VOLUME = 0.32`.
    - When adding an effect, write a gentle prompt and run `scripts/sfx-library.ts`, which generates and normalizes it.
+   - **Normalize once, when an effect is created; never re-normalize a committed mp3.** A "re-normalize anything off by 0.5 dB" pass re-encoded the same files on every run (the mp3 encoder moves the peak by up to ~1.6 dB), so it never settled and slowly degraded them. `ensureLibrarySfx` (`src/pipeline/sfx.ts`) now does it once, and both the script and the episode pipeline use it.
 10. **Bells:** the owner liked the bell idea but not an electric school bell. The library has a brass teacher's hand bell.
 11. **Sound effects cut off at scene ends.** They now play in their own layer (`SceneSfx`) so their tails ring on.
 12. **Music in the Short must fade at the Short's own end**, not the episode's end.

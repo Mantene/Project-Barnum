@@ -10,3 +10,7 @@ node_modules/
 out/
 .superpowers/
 public/media/
+
+# Paid sound-effect downloads waiting to be normalized (scripts/sfx-library.ts).
+assets/sfx/*.raw.mp3
+assets/sfx/*.tmp.mp3

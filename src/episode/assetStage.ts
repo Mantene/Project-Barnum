@@ -5,7 +5,7 @@ import {copyFileSync, existsSync, mkdirSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import houseStyle from '../../prompts/house-style.json';
 import {generateImage} from '../pipeline/images';
-import {generateSfx} from '../pipeline/sfx';
+import {ensureLibrarySfx} from '../pipeline/sfx';
 import {episodePaths} from './paths';
 import type {EpisodeScript} from './schema';
 
@@ -31,11 +31,8 @@ export async function assetStage(script: EpisodeScript, dir: string, deps: Deps 
   const sfx: Record<string, string> = {};
   mkdirSync(join(base, 'public/media/sfx'), {recursive: true});
   for (const id of used) {
-    const src = join(libDir, `${id}.mp3`);
-    if (!existsSync(src)) {
-      await generateSfx({text: library[id].prompt, durationSeconds: library[id].durationSeconds, outPath: src, purpose: 'sfx-library'}, api);
-    }
-    copyFileSync(src, join(base, 'public/media/sfx', `${id}.mp3`));
+    await ensureLibrarySfx(id, library[id], libDir, api);
+    copyFileSync(join(libDir, `${id}.mp3`), join(base, 'public/media/sfx', `${id}.mp3`));
     sfx[id] = `media/sfx/${id}.mp3`;
   }
 

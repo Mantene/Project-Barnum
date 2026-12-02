@@ -4,6 +4,7 @@ import {join} from 'node:path';
 import {beforeEach, describe, expect, it, vi} from 'vitest';
 import fixture from '../fixtures/script-min.json';
 import {assetStage} from '../../src/episode/assetStage';
+import {measurePeakDb} from '../../src/pipeline/loudnorm';
 import {parseScript, type EpisodeScript} from '../../src/episode/schema';
 
 const PNG = Buffer.from('png');
@@ -56,8 +57,13 @@ describe('assetStage', () => {
     copyFileSync(join(base, 'assets/sfx/library.json'), join(base, 'x.json'));
     const {rmSync} = await import('node:fs');
     rmSync(join(base, 'assets/sfx/pop.mp3'));
-    const f = vi.fn(async (url: string) => (String(url).includes('sound-generation') ? new Response(Buffer.from('s')) : ok()));
+    const {execFileSync} = await import('node:child_process');
+    const raw = join(base, 'q.mp3');
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=f=440:d=0.5', '-af', 'volume=-30dB', raw]);
+    const mp3 = (await import('node:fs')).readFileSync(raw);
+    const f = vi.fn(async (url: string) => (String(url).includes('sound-generation') ? new Response(mp3) : ok()));
     await run(f as unknown as typeof fetch);
     expect(existsSync(join(base, 'assets/sfx/pop.mp3'))).toBe(true);
-  });
+    expect(Math.abs((await measurePeakDb(join(base, 'assets/sfx/pop.mp3'))) + 6)).toBeLessThan(1);
+  }, 30_000);
 });
