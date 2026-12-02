@@ -56,6 +56,7 @@ after every episode. New mistakes are welcome; repeats are not.
     - For old periodicals, archive.org's full text works through `https://archive.org/stream/<id>/<id>_djvu.txt`. Find the id with `archive.org/advancedsearch.php`. The `/download/` links redirect to hosts that aren't allowed.
     - This is how we quoted the 1879 *Notes and Queries* "week-end" query word for word.
     - **Never script a remembered quote or an invented "fact-shaped" joke.** The owner caught "Tuesday blue", a joke that sounded like a fact but wasn't. Jokes must be clearly jokes, or true.
+7b. **Empty openings also happen in host-small and closing scenes.** Episode 3's chalkboard and sign-off scenes sat for a few seconds with only a small professor before their first text or prop. Cue something on screen within the first two or three words of every scene, not only host-less ones.
 15c. **Mine the channel's own subject for jokes.** We missed "etymology vs. entomology" in the bug episode, and the owner spotted it after rendering. When scripting, look for wordplay between the topic and words about words: etymology, lexicon, dictionary, spelling, definitions.
 16. **Length:** the first draft was 391 words (about 2.6 min). Aim for 450–600 words for 3–4 minutes.
 17. **The owner adds ideas at script review** (the bell). Script review is cheap, so give them a readable scene-by-scene version (`out/episodes/NNN-script-review.md`).
