@@ -15,7 +15,7 @@ On 2026-12-02, Wikipedia "Bug (engineering)" was read in full through the sessio
 | 2 | "Bug" for a defect has been engineering jargon since at least the 1870s. In an 1878 letter Thomas Edison wrote that "Bugs", "as such little faults and difficulties are called", show themselves, followed by "months of intense watching, study and labor". | verified (quoted) |
 | 3 | A 1924 telephone-industry comic: a character hears a man works as a "bug hunter" and gives him a backscratcher. The man explains that a bug hunter is just a nickname for a repairman. | verified |
 | 4 | Baffle Ball, the first mechanical pinball game, was advertised in 1931 with "No bugs in this game!" | verified |
-| 5 | Isaac Asimov used "bug" for a robot's problem in "Catch That Rabbit" (1944). | verified |
+| 5 | Isaac Asimov used "bug" for a robot's problem in "Catch That Rabbit" (1944). The story is now named in the script, at the owner's request. | verified |
 | 6 | Around 1947, operators of the Harvard Mark II traced an error to a moth trapped in a relay. They taped it into the log book with the note "First actual case of bug being found." | verified (quoted) |
 | 7 | The operators already knew the engineering term and were probably making a pun. Grace Hopper *popularized* the story; she is not recorded as the one who found the moth. | verified |
 | 8 | The log book, moth included, is in the Smithsonian National Museum of American History. | verified |
@@ -34,3 +34,5 @@ On 2026-12-02, Wikipedia "Bug (engineering)" was read in full through the sessio
 - The moth taped in a log book.
 - The pinball machine, with the professor in "triumph".
 - The final card "It's not a bug, it's a feature".
+
+- Hopper as a naval officer, later a rear admiral: verified ("U.S. Navy Rear Adm. Grace Hopper" in the article).

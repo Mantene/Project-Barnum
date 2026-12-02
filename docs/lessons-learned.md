@@ -51,6 +51,11 @@ after every episode. New mistakes are welcome; repeats are not.
     - Reference sites (Merriam-Webster, Etymonline, Smithsonian, Wikipedia web) are blocked here. Wikipedia works through the `api-anything` connector (`wikipedia.getArticleText`).
     - Drop anything you can't verify, and don't infer timing ("within weeks") the source doesn't state.
     - For contested theories (e.g. Choctaw "okeh"), say "most dictionaries now side with…", not "wrong".
+15b. **Primary sources (added December 2026):** the environment now allows archive.org, en.wikipedia.org, www.merriam-webster.com and www.etymonline.com.
+    - Etymonline still blocks scripts with a bot check.
+    - For old periodicals, archive.org's full text works through `https://archive.org/stream/<id>/<id>_djvu.txt`. Find the id with `archive.org/advancedsearch.php`. The `/download/` links redirect to hosts that aren't allowed.
+    - This is how we quoted the 1879 *Notes and Queries* "week-end" query word for word.
+    - **Never script a remembered quote or an invented "fact-shaped" joke.** The owner caught "Tuesday blue", a joke that sounded like a fact but wasn't. Jokes must be clearly jokes, or true.
 16. **Length:** the first draft was 391 words (about 2.6 min). Aim for 450–600 words for 3–4 minutes.
 17. **The owner adds ideas at script review** (the bell). Script review is cheap, so give them a readable scene-by-scene version (`out/episodes/NNN-script-review.md`).
 

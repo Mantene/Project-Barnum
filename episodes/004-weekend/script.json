@@ -12,6 +12,14 @@
     {
       "label": "Wikipedia, \"Henry Ford\"",
       "url": "https://en.wikipedia.org/wiki/Henry_Ford"
+    },
+    {
+      "label": "Notes and Queries, 5th series, vol. 12 (July–December 1879), p. 428: \"Week-end\" (scan at the Internet Archive)",
+      "url": "https://archive.org/details/notesqueries5122unse"
+    },
+    {
+      "label": "Wikipedia, \"Soviet calendar\"",
+      "url": "https://en.wikipedia.org/wiki/Soviet_calendar"
     }
   ],
   "scenes": [
@@ -211,10 +219,10 @@
       ]
     },
     {
-      "id": "experiments",
+      "id": "france",
       "layout": "kinetic-full",
       "background": "navy",
-      "narration": "Revolutionary France tried a ten-day week, with one day of leisure in every ten. The Soviet Union handed out rest days by colour. Neither lasted. People, it seems, are very attached to their seven days. Nobody, it turns out, wants to be a Tuesday blue.",
+      "narration": "Revolutionary France tried a ten-day week, with one day of leisure in every ten. It lasted about twelve years. People, it seems, are very attached to their seven days.",
       "beats": [],
       "props": [],
       "text": [
@@ -224,20 +232,100 @@
           "content": "10-day weeks"
         },
         {
-          "atWord": "Soviet",
-          "kind": "kinetic",
-          "content": "rest days by colour"
+          "atWord": "twelve",
+          "kind": "stamp",
+          "content": "1793–1805"
         },
         {
-          "atWord": "Neither",
-          "kind": "title",
-          "content": "NEITHER LASTED"
+          "atWord": "attached",
+          "kind": "label",
+          "content": "we like seven"
         }
       ],
       "sfx": [
         {
-          "atWord": "Neither",
+          "atWord": "twelve",
           "id": "thud"
+        }
+      ]
+    },
+    {
+      "id": "soviet",
+      "layout": "host-left",
+      "background": "chalkboard",
+      "narration": "Then, in nineteen twenty-nine, the Soviet Union went further. Workers need rest, it reasoned, but machines do not, so the factories should never stop. The week became five days. Each day got its own colour, and every worker was assigned a colour as their day off, so four fifths of the workforce was always at work. The catch? If you were a yellow and your husband was a purple, you never had a day off together. One version of the week was thirty-seven days long. By nineteen forty, the seven-day week was back.",
+      "beats": [
+        {
+          "atWord": "Soviet",
+          "pose": "explain",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "machines",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "catch?",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "together.",
+          "pose": "oops",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "thirty-seven",
+          "pose": "shrug",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "back.",
+          "pose": "triumph",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "id": "colour-calendar",
+          "prompt": "a cut-paper calendar wheel divided into five coloured segments: yellow, pink, red, purple and green",
+          "at": {
+            "atWord": "colour,"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "five",
+          "kind": "title",
+          "content": "THE 5-DAY WEEK"
+        },
+        {
+          "atWord": "yellow",
+          "kind": "label",
+          "content": "you: yellow · your husband: purple"
+        },
+        {
+          "atWord": "thirty-seven",
+          "kind": "stamp",
+          "content": "A 37-DAY WEEK?!"
+        },
+        {
+          "atWord": "back.",
+          "kind": "stamp",
+          "content": "1940: SEVEN DAYS AGAIN"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "together",
+          "id": "crowd-gasp"
+        },
+        {
+          "atWord": "back",
+          "id": "ding"
         }
       ]
     },
@@ -295,9 +383,9 @@
     },
     {
       "id": "the-word",
-      "layout": "host-small",
+      "layout": "host-left",
       "background": "chalkboard",
-      "narration": "And the word itself? The Oxford English Dictionary's earliest example of weekend comes from eighteen seventy-nine, in a British magazine with the wonderfully dull name Notes and Queries.",
+      "narration": "And the word itself? The earliest example in the Oxford English Dictionary comes from eighteen seventy-nine, in a magazine called Notes and Queries, where readers sent in questions. A Mr Gwynne of Staffordshire wrote in: when a person leaves home after his week's work on Saturday afternoon, to spend Saturday evening and Sunday with friends, he is said to be spending his week-end. And then he asked: I am told this word is only used around here. Is this so? Mr Gwynne. It is not so.",
       "beats": [
         {
           "atWord": "word",
@@ -305,7 +393,17 @@
           "emotion": "neutral"
         },
         {
-          "atWord": "dull",
+          "atWord": "Gwynne",
+          "pose": "point",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "asked:",
+          "pose": "explain",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "not",
           "pose": "shrug",
           "emotion": "smug"
         }
@@ -313,7 +411,7 @@
       "props": [
         {
           "id": "old-magazine",
-          "prompt": "a plain Victorian magazine cover in grey and cream, very serious looking, no readable words",
+          "prompt": "a plain Victorian magazine page in grey and cream with tiny columns of text and one short paragraph circled in pencil, no readable words",
           "at": {
             "atWord": "magazine"
           },
@@ -327,15 +425,29 @@
           "content": "1879"
         },
         {
-          "atWord": "Notes",
+          "atWord": "week-end.",
           "kind": "label",
-          "content": "Notes and Queries"
+          "content": "\"spending his week-end\""
+        },
+        {
+          "atWord": "Is",
+          "kind": "title",
+          "content": "IS THIS SO?"
+        },
+        {
+          "atWord": "not",
+          "kind": "stamp",
+          "content": "IT IS NOT SO"
         }
       ],
       "sfx": [
         {
           "atWord": "magazine",
           "id": "paper-rustle"
+        },
+        {
+          "atWord": "not",
+          "id": "record-scratch"
         }
       ]
     },
@@ -386,7 +498,7 @@
       "layout": "host-left",
       "background": "paper",
       "chapter": "Enter Henry Ford",
-      "narration": "Then, in nineteen twenty-six, Henry Ford shut his car factories on Saturdays and Sundays, without cutting anyone's pay. Pure kindness? Partly business. Ford reasoned that people with free time take holidays and go shopping. I imagine he did not object if they drove there.",
+      "narration": "Then, in nineteen twenty-six, Henry Ford shut his car factories on Saturdays and Sundays, without cutting anyone's pay. Pure kindness? Hardly. Ford reasoned that people with free time take holidays and go shopping. I imagine he did not object if they drove there.",
       "beats": [
         {
           "atWord": "Ford",

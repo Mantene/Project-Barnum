@@ -306,7 +306,7 @@
       "id": "asimov",
       "layout": "host-right",
       "background": "navy",
-      "narration": "By nineteen forty-four, even robots had bugs. Isaac Asimov gave one to a robot in a science fiction story. And debugging? By nineteen forty-five people were debugging aircraft engines. So when the computers arrived, the word was waiting for them.",
+      "narration": "By nineteen forty-four, even robots had bugs. Isaac Asimov gave one to a robot in his story Catch That Rabbit. And debugging? By nineteen forty-five people were debugging aircraft engines. So when the computers arrived, the word was waiting for them.",
       "beats": [
         {
           "atWord": "robots",
