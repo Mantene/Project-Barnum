@@ -3,6 +3,7 @@ import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {tokens} from '../brand/tokens';
 import {fonts} from '../puppet/fonts';
 import {kineticState} from './kinetic';
+import {TITLE_LINE_HEIGHT, titleFontSize} from './titleFit';
 
 type Box = {x: number; y: number; w: number; h: number};
 
@@ -13,6 +14,13 @@ function measureEm(text: string, size: number): number[] | undefined {
   if (!ctx) return undefined;
   ctx.font = `${size}px ${fonts.kinetic}`;
   return [...text].map((c) => ctx.measureText(c).width / size);
+}
+/** Width in px of a title's text in the display font, or undefined outside the browser (titleFit then estimates). */
+function measureDisplay(text: string, size: number): number {
+  const ctx = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
+  if (!ctx) return text.length * 0.6 * size;
+  ctx.font = `800 ${size}px ${fonts.display}`;
+  return ctx.measureText(text).width;
 }
 export type TextKind = 'kinetic' | 'title' | 'label' | 'stamp';
 
@@ -62,7 +70,7 @@ export const TextItem: React.FC<{
       <div style={wrap}>
         <div
           style={{
-            fontFamily: fonts.display, fontWeight: 800, fontSize: Math.min(box.h * 0.55, 130), color: tokens.colors.ink,
+            fontFamily: fonts.display, fontWeight: 800, fontSize: titleFontSize(content, box, measureDisplay), lineHeight: TITLE_LINE_HEIGHT, color: tokens.colors.ink,
             background: tokens.colors.yellow, padding: '0.08em 0.4em', borderRadius: 28, textAlign: 'center',
             boxShadow: `0 12px 0 ${tokens.colors.tealDark}`, transform: `scale(${pop}) rotate(-3deg)`, maxWidth: box.w,
           }}
