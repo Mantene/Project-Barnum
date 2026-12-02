@@ -1,0 +1,572 @@
+{
+  "number": 2,
+  "slug": "why-bug",
+  "title": "Why is a computer glitch called a bug?",
+  "series": "words",
+  "music": "thatched-villagers-v2",
+  "sources": [
+    {
+      "label": "Wikipedia, \"Bug (engineering)\"",
+      "url": "https://en.wikipedia.org/wiki/Bug_(engineering)"
+    },
+    {
+      "label": "Wikipedia, \"Software bug\"",
+      "url": "https://en.wikipedia.org/wiki/Software_bug"
+    },
+    {
+      "label": "Wikipedia, \"List of computer term etymologies\"",
+      "url": "https://en.wikipedia.org/wiki/List_of_computer_term_etymologies"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cold-open",
+      "layout": "host-left",
+      "background": "teal",
+      "chapter": "A word with legs",
+      "narration": "Your phone freezes. Your game glitches. Your printer does whatever printers do. And somebody sighs: ah, it is a bug. But why a bug? Why not a weasel? Or a gremlin? Why do our machines have insects?",
+      "beats": [
+        {
+          "atWord": "Your",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "printer",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "bug",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "insects",
+          "pose": "think",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "id": "frozen-phone",
+          "prompt": "a cartoon smartphone with a frozen spinning wheel on its screen and little stress lines",
+          "at": {
+            "atWord": "phone"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "bug",
+          "kind": "title",
+          "content": "A BUG?"
+        },
+        {
+          "atWord": "weasel",
+          "kind": "label",
+          "content": "(not a weasel)"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "bug",
+          "id": "boing"
+        }
+      ]
+    },
+    {
+      "id": "myth",
+      "layout": "host-right",
+      "background": "navy",
+      "chapter": "The famous moth",
+      "narration": "The story everybody tells goes like this. In nineteen forty-seven, a moth flew into one of the first computers, broke it, and the word bug was born. It is a wonderful story. It is even partly true. But the word was already old.",
+      "beats": [
+        {
+          "atWord": "story",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "wonderful",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "already",
+          "pose": "point",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "moth",
+          "prompt": "a small grey cartoon moth with big innocent eyes, wings spread",
+          "at": {
+            "atWord": "moth"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "nineteen",
+          "kind": "stamp",
+          "content": "1947"
+        },
+        {
+          "atWord": "partly",
+          "kind": "label",
+          "content": "partly true"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "moth",
+          "id": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "monster",
+      "layout": "kinetic-full",
+      "background": "navy",
+      "narration": "Bug is an old word. In Middle English, a bugge was a monster, the same root as bugbear and bugaboo. Something lurking. Something that goes wrong in the night. Which, honestly, still feels accurate.",
+      "beats": [],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Bug",
+          "kind": "title",
+          "content": "BUGGE = MONSTER"
+        },
+        {
+          "atWord": "bugbear",
+          "kind": "kinetic",
+          "content": "bugbear"
+        },
+        {
+          "atWord": "bugaboo",
+          "kind": "kinetic",
+          "content": "bugaboo"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "edison",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "Edison's bugs",
+      "narration": "And by eighteen seventy-eight, inventors were using it for faults. Thomas Edison wrote to a colleague that with every invention, bugs, as such little faults and difficulties are called, show themselves. Followed, he said, by months of intense watching, study and labor. Which is also how I would describe my printer.",
+      "beats": [
+        {
+          "atWord": "inventors",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Edison",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "months",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "printer",
+          "pose": "shrug",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "edison-letter",
+          "prompt": "an old handwritten letter on yellowed paper with a fountain pen beside it and a tiny light bulb doodle in the corner",
+          "at": {
+            "atWord": "wrote"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "eighteen",
+          "kind": "stamp",
+          "content": "1878"
+        },
+        {
+          "atWord": "bugs,",
+          "kind": "label",
+          "content": "\"such little faults and difficulties\""
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "wrote",
+          "id": "paper-rustle"
+        }
+      ]
+    },
+    {
+      "id": "bug-hunter",
+      "layout": "host-small",
+      "background": "chalkboard",
+      "narration": "By nineteen twenty-four it was so common that a telephone industry journal ran a comic about it. A man says his job is bug hunter. His friend, trying to be helpful, gives him a backscratcher. A very thoughtful gift. No, says the man. A bug hunter is just a repairman.",
+      "beats": [
+        {
+          "atWord": "comic",
+          "pose": "explain",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "backscratcher",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "repairman",
+          "pose": "shrug",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "id": "backscratcher",
+          "prompt": "a long wooden backscratcher with a little carved hand at the end, tied with a gift ribbon",
+          "at": {
+            "atWord": "backscratcher"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "nineteen",
+          "kind": "stamp",
+          "content": "1924"
+        },
+        {
+          "atWord": "hunter.",
+          "kind": "label",
+          "content": "job title: BUG HUNTER"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "backscratcher",
+          "id": "pop"
+        }
+      ]
+    },
+    {
+      "id": "pinball",
+      "layout": "prop-full",
+      "background": "teal",
+      "narration": "In nineteen thirty-one, the very first mechanical pinball game was sold with the proud slogan: no bugs in this game! A bold promise. From a pinball machine.",
+      "beats": [],
+      "props": [
+        {
+          "id": "pinball",
+          "prompt": "a cheerful 1930s wooden tabletop pinball game with brass pins and a small steel ball",
+          "at": {
+            "atWord": "In"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "In",
+          "kind": "stamp",
+          "content": "1931"
+        },
+        {
+          "atWord": "slogan:",
+          "kind": "title",
+          "content": "NO BUGS IN THIS GAME!"
+        },
+        {
+          "atWord": "bold",
+          "kind": "label",
+          "content": "(a bold promise)"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "slogan",
+          "id": "ding"
+        }
+      ]
+    },
+    {
+      "id": "asimov",
+      "layout": "host-right",
+      "background": "navy",
+      "narration": "By nineteen forty-four, even robots had bugs. Isaac Asimov gave one to a robot in a science fiction story. And debugging? By nineteen forty-five people were debugging aircraft engines. So when the computers arrived, the word was waiting for them.",
+      "beats": [
+        {
+          "atWord": "robots",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "waiting",
+          "pose": "explain",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "pulp-robot",
+          "prompt": "a retro 1940s tin toy robot with round eyes and a small antenna, slightly sparking",
+          "at": {
+            "atWord": "robots"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "nineteen",
+          "kind": "stamp",
+          "content": "1944"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "robots",
+          "id": "boing"
+        }
+      ]
+    },
+    {
+      "id": "the-moth",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "What really happened",
+      "narration": "Now, the moth. Around nineteen forty-seven, the team running the Harvard Mark Two computer traced a fault to a moth stuck in a relay. They removed it and taped it into their log book, with a note: first actual case of bug being found.",
+      "beats": [
+        {
+          "atWord": "moth.",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "traced",
+          "pose": "explain",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "taped",
+          "pose": "point",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "id": "log-book",
+          "prompt": "an open 1940s laboratory log book with a small grey moth taped to the page and neat handwritten notes, no readable words",
+          "at": {
+            "atWord": "log"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "first",
+          "kind": "title",
+          "content": "\"First actual case of bug being found\""
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "taped",
+          "id": "paper-rustle"
+        }
+      ]
+    },
+    {
+      "id": "pun",
+      "layout": "kinetic-full",
+      "background": "navy",
+      "narration": "First actual case. Actual. They were making a pun. The engineers already called faults bugs, so finding a real one was hilarious. Well. Hilarious for engineers.",
+      "beats": [],
+      "props": [],
+      "text": [
+        {
+          "atWord": "First",
+          "kind": "kinetic",
+          "content": "first ACTUAL case"
+        },
+        {
+          "atWord": "pun.",
+          "kind": "title",
+          "content": "IT WAS A PUN"
+        },
+        {
+          "atWord": "Hilarious",
+          "kind": "label",
+          "content": "(for engineers)"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "pun",
+          "id": "record-scratch"
+        }
+      ]
+    },
+    {
+      "id": "hopper",
+      "layout": "host-right",
+      "background": "teal",
+      "narration": "The computer pioneer and naval officer Grace Hopper, later a rear admiral, loved this story and told it for years, which is partly why people think she found it, or invented the word. She did neither. She just told it brilliantly. Admirals, it turns out, are excellent storytellers. And the moth? It is still taped in that log book, in the Smithsonian museum.",
+      "beats": [
+        {
+          "atWord": "pioneer",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "neither.",
+          "pose": "shrug",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "moth?",
+          "pose": "triumph",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "id": "museum-case",
+          "prompt": "a small museum glass display case on a plinth containing an open old log book with a tiny moth",
+          "at": {
+            "atWord": "Smithsonian"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "neither.",
+          "kind": "label",
+          "content": "found it? no. invented the word? no."
+        },
+        {
+          "atWord": "Smithsonian",
+          "kind": "stamp",
+          "content": "STILL ON DISPLAY"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "Smithsonian",
+          "id": "ding"
+        }
+      ]
+    },
+    {
+      "id": "sign-off",
+      "layout": "host-left",
+      "background": "chalkboard",
+      "chapter": "Class dismissed",
+      "narration": "So, bug: a medieval monster, then an inventor's headache, then a joke about a moth. And if anything in this lecture went wrong, I would simply like to say, it is not a bug. It is a feature.",
+      "beats": [
+        {
+          "atWord": "medieval",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "wrong,",
+          "pose": "oops",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "feature.",
+          "pose": "triumph",
+          "emotion": "smug"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "medieval",
+          "kind": "label",
+          "content": "monster → headache → moth joke"
+        },
+        {
+          "atWord": "feature.",
+          "kind": "title",
+          "content": "IT'S A FEATURE"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "feature",
+          "id": "ding"
+        }
+      ]
+    },
+    {
+      "id": "dismissed",
+      "layout": "host-left",
+      "background": "chalkboard",
+      "pauseBefore": 1.7,
+      "narration": "Class dismissed. Mind the moths.",
+      "beats": [
+        {
+          "atWord": "Class",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "moths.",
+          "pose": "shrug",
+          "emotion": "happy"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Class",
+          "kind": "title",
+          "content": "CLASS DISMISSED"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "school-bell",
+          "atSceneStart": true
+        }
+      ]
+    }
+  ],
+  "short": {
+    "sceneIds": [
+      "the-moth",
+      "pun",
+      "hopper"
+    ],
+    "hook": "The first computer bug was a joke."
+  },
+  "thumbnail": {
+    "texts": [
+      "THE MOTH LIED?!",
+      "IT WAS A PUN?!"
+    ],
+    "pose": "point",
+    "emotion": "surprised",
+    "prop": "log-book"
+  },
+  "outro": {
+    "mutter": "Now, where did I put my notes? Under the moth? No... Lecture hall B. Or was it bug? Oh dear, oh dear."
+  }
+}

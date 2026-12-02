@@ -692,5 +692,8 @@
     "pose": "point",
     "emotion": "surprised",
     "prop": "morning-post"
+  },
+  "outro": {
+    "mutter": "Right. Next lecture. Room four. Or was it floor four? Oh, bother. I'm late. Oll late. Wait, that's not a word..."
   }
 }

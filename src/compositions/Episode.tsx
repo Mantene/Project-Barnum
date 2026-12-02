@@ -1,6 +1,7 @@
 // The main 16:9 episode, and the 9:16 Short, both rendered from one EpisodeManifest.
 import {Fragment} from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig, type CalculateMetadataFunction} from 'remotion';
+import {Outro} from '../components/Outro';
 import {TextItem} from '../components/TextItem';
 import type {EpisodeManifest} from '../episode/manifest';
 import {musicVolumeAt} from '../episode/music';
@@ -15,7 +16,8 @@ export const EMPTY_MANIFEST: EpisodeManifest = {
     number: 1, slug: 'empty', title: 'Empty', series: 'words', music: 'none', sources: [], scenes: [],
     short: {sceneIds: [], hook: ''}, thumbnail: {texts: ['', ''], pose: 'neutral', emotion: 'neutral'},
   },
-  timeline: {fps: 30, totalFrames: 30, scenes: []},
+  timeline: {fps: 30, totalFrames: 30, scenes: [], outro: null},
+  outro: null,
   voiced: [],
   props: {},
   sfx: {},
@@ -51,6 +53,11 @@ export const Episode: React.FC<EpisodeProps> = ({manifest}) => {
           <SceneSfx manifest={manifest} sceneIndex={i} audioOffset={s.audioStartFrame - s.startFrame} />
         </Sequence>
       ))}
+      {manifest.timeline.outro && (
+        <Sequence from={manifest.timeline.outro.startFrame} durationInFrames={manifest.timeline.outro.durationFrames}>
+          <Outro manifest={manifest} />
+        </Sequence>
+      )}
       <Music m={manifest} totalFrames={manifest.timeline.totalFrames} />
     </AbsoluteFill>
   );

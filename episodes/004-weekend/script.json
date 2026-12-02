@@ -1,0 +1,563 @@
+{
+  "number": 4,
+  "slug": "weekend",
+  "title": "Who invented the weekend?",
+  "series": "adulting",
+  "music": "thatched-villagers-v2",
+  "sources": [
+    {
+      "label": "Wikipedia, \"Workweek and weekend\"",
+      "url": "https://en.wikipedia.org/wiki/Workweek_and_weekend"
+    },
+    {
+      "label": "Wikipedia, \"Henry Ford\"",
+      "url": "https://en.wikipedia.org/wiki/Henry_Ford"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cold-open",
+      "layout": "host-left",
+      "background": "teal",
+      "chapter": "Two glorious days",
+      "narration": "Saturday. Sunday. Two glorious days of not working. The weekend. It feels like a law of nature. It is not. Somebody had to invent it, and the story involves Roman markets, Chinese hair washing, and Henry Ford.",
+      "beats": [
+        {
+          "atWord": "Saturday.",
+          "pose": "explain",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "nature.",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "not.",
+          "pose": "point",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "Ford.",
+          "pose": "triumph",
+          "emotion": "surprised"
+        }
+      ],
+      "props": [
+        {
+          "id": "deckchair",
+          "prompt": "a striped deckchair with a newspaper and a cup of tea beside it",
+          "at": {
+            "atWord": "weekend."
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "weekend.",
+          "kind": "title",
+          "content": "THE WEEKEND"
+        },
+        {
+          "atWord": "invent",
+          "kind": "label",
+          "content": "invented by... who?"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "weekend",
+          "id": "ding"
+        }
+      ]
+    },
+    {
+      "id": "rome",
+      "layout": "host-small",
+      "background": "paper",
+      "chapter": "Ancient days off",
+      "narration": "Ancient Rome had no weekend. But every eight days came a market day. Children got the day off school, and farmers came into the city to sell their produce. Imagine the whole of Rome going to the shops at once. Less a day of rest. More a day of very enthusiastic shopping.",
+      "beats": [
+        {
+          "atWord": "Rome",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "shopping.",
+          "pose": "shrug",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "id": "market-stall",
+          "prompt": "a small ancient Roman market stall with amphorae, bread and bunches of grapes",
+          "at": {
+            "atWord": "market"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "eight",
+          "kind": "label",
+          "content": "every 8th day: market day"
+        },
+        {
+          "atWord": "Less",
+          "kind": "stamp",
+          "content": "NOT A WEEKEND"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "market",
+          "id": "pop"
+        }
+      ]
+    },
+    {
+      "id": "han",
+      "layout": "host-right",
+      "background": "navy",
+      "narration": "In Han dynasty China, government officials got one day off in every five. And its official purpose? A day for rest, and for washing one's hair. As a heron with a crest, I understand completely.",
+      "beats": [
+        {
+          "atWord": "officials",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "washing",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "heron",
+          "pose": "triumph",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "washbasin",
+          "prompt": "a simple ceramic washbasin with a wooden comb and a folded cloth beside it",
+          "at": {
+            "atWord": "washing"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "one",
+          "kind": "label",
+          "content": "1 day off in 5"
+        },
+        {
+          "atWord": "washing",
+          "kind": "title",
+          "content": "HAIR-WASHING DAY"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "washing",
+          "id": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "abbasid",
+      "layout": "prop-full",
+      "background": "paper",
+      "narration": "In the eight nineties, the Abbasid Caliphate gave government workers a second day off, Tuesday, alongside Friday. A two-day weekend! Out of kindness? No. The days off were unpaid. It was a cost-cutting measure. Somewhere, an accountant was very pleased with himself.",
+      "beats": [],
+      "props": [
+        {
+          "id": "ledger-book",
+          "prompt": "an ornate old account book lying open with a quill pen and a few coins",
+          "at": {
+            "atWord": "In"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "In",
+          "kind": "stamp",
+          "content": "THE 890s"
+        },
+        {
+          "atWord": "two-day",
+          "kind": "title",
+          "content": "A TWO-DAY WEEKEND!"
+        },
+        {
+          "atWord": "unpaid.",
+          "kind": "stamp",
+          "content": "UNPAID"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "unpaid",
+          "id": "record-scratch"
+        }
+      ]
+    },
+    {
+      "id": "experiments",
+      "layout": "kinetic-full",
+      "background": "navy",
+      "narration": "Revolutionary France tried a ten-day week, with one day of leisure in every ten. The Soviet Union handed out rest days by colour. Neither lasted. People, it seems, are very attached to their seven days. Nobody, it turns out, wants to be a Tuesday blue.",
+      "beats": [],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Revolutionary",
+          "kind": "kinetic",
+          "content": "10-day weeks"
+        },
+        {
+          "atWord": "Soviet",
+          "kind": "kinetic",
+          "content": "rest days by colour"
+        },
+        {
+          "atWord": "Neither",
+          "kind": "title",
+          "content": "NEITHER LASTED"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "Neither",
+          "id": "thud"
+        }
+      ]
+    },
+    {
+      "id": "britain",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "Saturday afternoon",
+      "narration": "The modern weekend began in the factory towns of northern Britain, in the early eighteen hundreds. Owners let workers have Saturday afternoon off, from two o'clock, on the understanding that they would turn up on Monday morning sober and refreshed. Sober being the key word.",
+      "beats": [
+        {
+          "atWord": "modern",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Saturday",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "sober",
+          "pose": "point",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "factory-clock",
+          "prompt": "an old factory wall clock showing two o'clock, with a little brick chimney behind it",
+          "at": {
+            "atWord": "two"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Saturday",
+          "kind": "stamp",
+          "content": "SATURDAY, 2 PM"
+        },
+        {
+          "atWord": "sober",
+          "kind": "label",
+          "content": "back on Monday: sober"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "two",
+          "id": "ding"
+        }
+      ]
+    },
+    {
+      "id": "the-word",
+      "layout": "host-small",
+      "background": "chalkboard",
+      "narration": "And the word itself? The Oxford English Dictionary's earliest example of weekend comes from eighteen seventy-nine, in a British magazine with the wonderfully dull name Notes and Queries.",
+      "beats": [
+        {
+          "atWord": "word",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "dull",
+          "pose": "shrug",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "old-magazine",
+          "prompt": "a plain Victorian magazine cover in grey and cream, very serious looking, no readable words",
+          "at": {
+            "atWord": "magazine"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "eighteen",
+          "kind": "stamp",
+          "content": "1879"
+        },
+        {
+          "atWord": "Notes",
+          "kind": "label",
+          "content": "Notes and Queries"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "magazine",
+          "id": "paper-rustle"
+        }
+      ]
+    },
+    {
+      "id": "america",
+      "layout": "host-right",
+      "background": "teal",
+      "chapter": "Five days",
+      "narration": "In America, the first five-day week arrived in nineteen-oh-eight, at a cotton mill in New England, so that Jewish workers would not have to work on their Sabbath. A whole weekend, for a very good reason. Which is more than can be said for my reasons for wanting one.",
+      "beats": [
+        {
+          "atWord": "America,",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "whole",
+          "pose": "triumph",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "id": "cotton-reel",
+          "prompt": "a big wooden spool of white cotton thread with a loose end curling",
+          "at": {
+            "atWord": "cotton"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "nineteen-oh-eight,",
+          "kind": "stamp",
+          "content": "1908"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "cotton",
+          "id": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ford",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "Enter Henry Ford",
+      "narration": "Then, in nineteen twenty-six, Henry Ford shut his car factories on Saturdays and Sundays, without cutting anyone's pay. Pure kindness? Partly business. Ford reasoned that people with free time take holidays and go shopping. I imagine he did not object if they drove there.",
+      "beats": [
+        {
+          "atWord": "Ford",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "kindness?",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "drove",
+          "pose": "shrug",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "model-t",
+          "prompt": "a shiny black 1920s Ford-style motor car, rounded and friendly, no logos",
+          "at": {
+            "atWord": "factories"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "nineteen",
+          "kind": "stamp",
+          "content": "1926"
+        },
+        {
+          "atWord": "without",
+          "kind": "label",
+          "content": "same pay, two days off"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "factories",
+          "id": "boing"
+        }
+      ]
+    },
+    {
+      "id": "law",
+      "layout": "prop-full",
+      "background": "teal",
+      "narration": "In nineteen twenty-nine, a clothing workers' union became the first to win a five-day week. And in nineteen forty, a law capping the working week at forty hours made the two-day weekend standard across the United States.",
+      "beats": [],
+      "props": [
+        {
+          "id": "calendar",
+          "prompt": "a paper wall calendar page with Saturday and Sunday circled in bright red",
+          "at": {
+            "atWord": "In"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "In",
+          "kind": "stamp",
+          "content": "1929"
+        },
+        {
+          "atWord": "forty,",
+          "kind": "title",
+          "content": "1940: IT'S THE LAW"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "law",
+          "id": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "sign-off",
+      "layout": "host-right",
+      "background": "paper",
+      "chapter": "Class dismissed",
+      "narration": "So the weekend was built by markets, religion, hair washing, factory owners who wanted sober workers, trade unions, and Henry Ford. Not one of them, as far as I can tell, was thinking about brunch.",
+      "beats": [
+        {
+          "atWord": "weekend",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "brunch.",
+          "pose": "shrug",
+          "emotion": "happy"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "markets,",
+          "kind": "label",
+          "content": "markets · religion · hair · sobriety · unions · Ford"
+        },
+        {
+          "atWord": "brunch.",
+          "kind": "stamp",
+          "content": "NO BRUNCH"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "dismissed",
+      "layout": "host-left",
+      "background": "chalkboard",
+      "pauseBefore": 1.7,
+      "narration": "Class dismissed. This was history, not advice. Although, frankly, do take the weekend off.",
+      "beats": [
+        {
+          "atWord": "Class",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "frankly,",
+          "pose": "triumph",
+          "emotion": "happy"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Class",
+          "kind": "title",
+          "content": "CLASS DISMISSED"
+        },
+        {
+          "atWord": "history,",
+          "kind": "title",
+          "content": "HISTORY, NOT ADVICE"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "school-bell",
+          "atSceneStart": true
+        }
+      ]
+    }
+  ],
+  "short": {
+    "sceneIds": [
+      "han",
+      "abbasid",
+      "britain"
+    ],
+    "hook": "One ancient day off was for washing your hair."
+  },
+  "thumbnail": {
+    "texts": [
+      "HAIR-WASHING DAY?!",
+      "WHO INVENTED IT?"
+    ],
+    "pose": "triumph",
+    "emotion": "surprised",
+    "prop": "deckchair"
+  },
+  "outro": {
+    "mutter": "Is it Saturday? It feels like Saturday. It's Tuesday. A blue Tuesday. Oh dear, I'm late."
+  }
+}

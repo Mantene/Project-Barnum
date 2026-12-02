@@ -4,7 +4,7 @@ import {join} from 'node:path';
 import {describe, expect, it, vi} from 'vitest';
 import fixture from '../fixtures/script-min.json';
 import {parseScript} from '../../src/episode/schema';
-import {voiceStage} from '../../src/episode/voiceStage';
+import {voiceOutro, voiceStage} from '../../src/episode/voiceStage';
 import {monthTotal} from '../../src/pipeline/ledger';
 
 const alignment = {characters: ['H', 'i'], character_start_times_seconds: [0, 0.1], character_end_times_seconds: [0.1, 0.2]};
@@ -45,5 +45,20 @@ describe('voiceStage', () => {
     const v = await voiceStage(script, 'episodes/900-test-ok', {fetchImpl, ledgerDir: join(base, 'l'), base, durationOf: async () => 1, baseDelayMs: 1});
     expect(v[0].mouthAlignment).toEqual(normalized);
     expect(v[0].alignment).toEqual(alignment);
+  });
+
+  it('voices the outro mutter once and caches it', async () => {
+    const base = mkdtempSync(join(tmpdir(), 'vs-'));
+    const {script} = parseScript(JSON.parse(JSON.stringify(fixture)));
+    const deps = (fetchImpl: typeof fetch) => ({fetchImpl, ledgerDir: join(base, 'l'), base, durationOf: async () => 3, baseDelayMs: 1});
+    expect(await voiceOutro(script, 'episodes/900-test-ok', deps(vi.fn()))).toBeNull();
+    script.outro = {mutter: 'Late again.'};
+    const f1 = vi.fn(async () => ok());
+    const v = await voiceOutro(script, 'episodes/900-test-ok', deps(f1));
+    expect(v).toMatchObject({id: 'outro', durationS: 3});
+    expect(v!.audio).toMatch(/^media\/episodes\/900\/voice\/outro-[0-9a-f]{10}\.mp3$/);
+    const f2 = vi.fn(async () => ok());
+    await voiceOutro(script, 'episodes/900-test-ok', deps(f2));
+    expect(f2).not.toHaveBeenCalled();
   });
 });

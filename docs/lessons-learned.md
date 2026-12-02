@@ -42,6 +42,8 @@ after every episode. New mistakes are welcome; repeats are not.
     - Looping music needs `loopVolumeCurveBehavior="extend"`, or the fade restarts every loop.
 13. **Pauses:** a scene can start with `pauseBefore` (up to 3 s) and an `atSceneStart` sound. This is how the bell rings before "Class dismissed" instead of over the voice.
 
+13b. **End-screen space:** the owner wanted the YouTube end-screen elements to stop covering the lesson. Every episode now ends with a 20 s closing card (`src/components/Outro.tsx`, `OUTRO_S`). The big avatar sits under the Subscribe element and a dashed box marks the video element. The professor mutters a different "I'm late" line each episode (`outro.mutter` in the script; validation warns if it's missing).
+
 ### Script and research
 
 14. **Spell numbers out** in narration ("eighteen thirty-nine"). Lip-sync uses ElevenLabs' normalized alignment, but captions and cues use the written words.

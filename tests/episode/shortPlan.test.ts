@@ -11,7 +11,7 @@ function manifest(durations: number[], sceneIds: string[]): EpisodeManifest {
   script.short.sceneIds = sceneIds;
   const ids = ['intro', 'joke', 'outro'];
   const voiced = durations.map((d, i) => ({id: ids[i], audio: 'x.mp3', durationS: d, alignment: al, mouthAlignment: al}));
-  return {script, timeline: buildTimeline(voiced), voiced, props: {}, sfx: {}, music: null};
+  return {script, timeline: buildTimeline(voiced), voiced, props: {}, sfx: {}, music: null, outro: null};
 }
 
 describe('shortPlan', () => {

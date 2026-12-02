@@ -38,6 +38,20 @@ describe('pauses before scenes', () => {
   });
 });
 
+describe('outro', () => {
+  it('appends a 20 s outro after the tail; the last scene ends where it starts', () => {
+    const t = buildTimeline([scene('a', 2), scene('b', 3)], 30, 0.35, [], 20);
+    const without = buildTimeline([scene('a', 2), scene('b', 3)]);
+    expect(t.outro).toEqual({startFrame: without.totalFrames, durationFrames: 600});
+    expect(t.totalFrames).toBe(without.totalFrames + 600);
+    const last = t.scenes[1];
+    expect(last.startFrame + last.durationFrames).toBe(t.outro!.startFrame);
+  });
+  it('no outro by default', () => {
+    expect(buildTimeline([scene('a', 2)]).outro).toBeNull();
+  });
+});
+
 describe('cueTime', () => {
   const s = scene('a', 3, 'Ah! OK, yes OK.');
   it('finds the nth occurrence', () => {

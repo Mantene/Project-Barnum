@@ -91,7 +91,7 @@ export function uploadSheet(script: EpisodeScript, timeline: Timeline, musicCred
     '- Category: Education',
     '- Captions: Subtitles → Upload file → With timing → `captions.srt`',
     '- Chapters: automatic from the timestamps in the description',
-    '- End screen: Subscribe element + "Best for viewer" video, last 10–20 s',
+    '- End screen (last 20 s, the "Class dismissed" card): Subscribe element over the round avatar on the left; Video element, "Best for viewer", over the dashed "next lecture" box on the right',
     '',
     '## Short (`short.mp4`)',
     '',

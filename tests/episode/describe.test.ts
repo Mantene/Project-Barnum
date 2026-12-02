@@ -8,6 +8,7 @@ const script = () => parseScript(JSON.parse(JSON.stringify(fixture))).script;
 const tl = (starts: number[], total: number): Timeline => ({
   fps: 30, totalFrames: total * 30,
   scenes: starts.map((s, i) => ({id: ['intro', 'joke', 'outro'][i], startFrame: s * 30, audioStartFrame: s * 30, durationFrames: ((starts[i + 1] ?? total) - s) * 30})),
+  outro: null,
 });
 const CREDIT = ['Music: Thingamajig by Audionautix http://audionautix.com', 'License: Creative Commons — Attribution 3.0 Unported — CC BY 3.0'];
 

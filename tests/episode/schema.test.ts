@@ -115,6 +115,13 @@ describe('parseScript', () => {
     expect(errorOf(k)).toMatch(/pauseBefore/);
   });
 
+  it('accepts an outro mutter and warns when it is missing', () => {
+    expect(parseScript(clone()).warnings.join('\n')).toContain('outro');
+    const j = clone();
+    j.outro = {mutter: 'Late again. Room four, room four...'};
+    expect(parseScript(j).warnings.join('\n')).not.toContain('outro');
+  });
+
   it('collects every problem in one message', () => {
     const j = clone();
     j.scenes[0].beats[0].atWord = 'bananas';

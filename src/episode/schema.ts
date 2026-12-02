@@ -45,6 +45,8 @@ const scriptSchema = z.object({
     .min(2, 'at least 2 sources are required'),
   scenes: z.array(sceneSchema).min(3),
   short: z.object({sceneIds: z.array(id).min(1), hook: z.string().min(3)}),
+  /** The closing card: a line the professor mutters to himself (different every episode). */
+  outro: z.object({mutter: z.string().min(3)}).optional(),
   thumbnail: z.object({
     texts: z.tuple([z.string().min(1), z.string().min(1)]),
     pose: z.enum(POSES),
@@ -126,6 +128,8 @@ export function parseScript(
       problems.push('adulting episodes must end with a title card that says it is history, "not advice"');
     }
   }
+
+  if (!script.outro) warnings.push('no outro: add outro.mutter, a line the professor mutters while hurrying to his next lecture (different every episode)');
 
   const n = wordCount(script);
   if (n < 450 || n > 750) warnings.push(`script has ${n} words; aim for 450–750 words (3–5 minutes)`);

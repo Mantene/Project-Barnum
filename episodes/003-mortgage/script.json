@@ -1,0 +1,573 @@
+{
+  "number": 3,
+  "slug": "mortgage",
+  "title": "Why does mortgage mean death pledge?",
+  "series": "adulting",
+  "music": "thingamajig",
+  "sources": [
+    {
+      "label": "Wikipedia, \"Mortgage law\"",
+      "url": "https://en.wikipedia.org/wiki/Mortgage_law"
+    },
+    {
+      "label": "Wikipedia, \"Welsh mortgage\"",
+      "url": "https://en.wikipedia.org/wiki/Welsh_mortgage"
+    },
+    {
+      "label": "Wikipedia, \"Mortgage\"",
+      "url": "https://en.wikipedia.org/wiki/Mortgage"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cold-open",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "A grim little word",
+      "narration": "Ah, the mortgage. The most grown-up word in the English language. Spoken in low voices, at kitchen tables, usually with a calculator nearby. And it has a dark secret. Mortgage literally means death pledge.",
+      "beats": [
+        {
+          "atWord": "mortgage.",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "kitchen",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "secret.",
+          "pose": "point",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "death",
+          "pose": "oops",
+          "emotion": "surprised"
+        }
+      ],
+      "props": [
+        {
+          "id": "calculator",
+          "prompt": "an old chunky desk calculator next to a cup of tea",
+          "at": {
+            "atWord": "calculator"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "mortgage.",
+          "kind": "title",
+          "content": "MORTGAGE"
+        },
+        {
+          "atWord": "death",
+          "kind": "stamp",
+          "content": "DEATH PLEDGE?!"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "death",
+          "id": "crowd-gasp"
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "layout": "kinetic-full",
+      "background": "navy",
+      "narration": "Mort, as in mortal, and mortuary: dead. Gage: a pledge, a promise backed by something valuable. Mort gage. A dead pledge. Which is not, I suspect, what the estate agent mentioned.",
+      "beats": [],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Mort,",
+          "kind": "kinetic",
+          "content": "mort = dead"
+        },
+        {
+          "atWord": "Gage:",
+          "kind": "kinetic",
+          "content": "gage = pledge"
+        },
+        {
+          "atWord": "dead",
+          "kind": "title",
+          "content": "DEAD PLEDGE"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "dead",
+          "id": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "myth",
+      "layout": "host-right",
+      "background": "paper",
+      "chapter": "The tidy explanation",
+      "narration": "Now, the explanation you usually hear is very tidy. The deal dies when you pay it off. Or, more gloomily, it dies when the lender takes the house. Neat. Logical. And, according to the legal historians, a later reinvention.",
+      "beats": [
+        {
+          "atWord": "tidy.",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "gloomily,",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "historians,",
+          "pose": "point",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "house-paper",
+          "prompt": "a small cut-paper house with a red roof and a tiny chimney",
+          "at": {
+            "atWord": "house."
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "dies",
+          "kind": "label",
+          "content": "\"the deal dies when it ends\""
+        },
+        {
+          "atWord": "reinvention.",
+          "kind": "stamp",
+          "content": "FOLK ETYMOLOGY"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "reinvention",
+          "id": "record-scratch"
+        }
+      ]
+    },
+    {
+      "id": "sneaky",
+      "layout": "host-small",
+      "background": "chalkboard",
+      "chapter": "A loan in disguise",
+      "narration": "Let us go back. In Anglo-Saxon England, charging interest on a loan was illegal. So people got creative. They disguised loans as sales. You sold your land to the lender, with a promise that he would sell it back once you repaid him. Very legal. Extremely suspicious.",
+      "beats": [
+        {
+          "atWord": "back.",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "creative.",
+          "pose": "point",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "suspicious.",
+          "pose": "shrug",
+          "emotion": "surprised"
+        }
+      ],
+      "props": [
+        {
+          "id": "charter",
+          "prompt": "a rolled medieval parchment charter with a red wax seal and ribbon",
+          "at": {
+            "atWord": "disguised"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "illegal.",
+          "kind": "label",
+          "content": "interest: illegal"
+        },
+        {
+          "atWord": "disguised",
+          "kind": "title",
+          "content": "A LOAN IN A FAKE MOUSTACHE"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "disguised",
+          "id": "boing"
+        }
+      ]
+    },
+    {
+      "id": "two-pledges",
+      "layout": "prop-full",
+      "background": "paper",
+      "chapter": "Living and dead pledges",
+      "narration": "Then the Normans brought over the gage of land, and it came in two flavours. The living pledge. And the dead pledge. Medieval lawyers did love a dramatic name.",
+      "beats": [],
+      "props": [
+        {
+          "id": "scales",
+          "prompt": "an antique brass balance scale with a sprouting green plant on one pan and a withered brown twig on the other",
+          "at": {
+            "atWord": "Then"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Then",
+          "kind": "stamp",
+          "content": "NORMAN IMPORT"
+        },
+        {
+          "atWord": "living",
+          "kind": "label",
+          "content": "living pledge"
+        },
+        {
+          "atWord": "dead",
+          "kind": "label",
+          "content": "dead pledge"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "Normans",
+          "id": "paper-rustle"
+        }
+      ]
+    },
+    {
+      "id": "living",
+      "layout": "host-left",
+      "background": "teal",
+      "narration": "With a living pledge, the lender held your land, and its rents and harvests paid off what you owed, bit by bit. The pledge was working for you. Alive. Busy. Practically whistling.",
+      "beats": [
+        {
+          "atWord": "living",
+          "pose": "explain",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Alive.",
+          "pose": "triumph",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "id": "wheat",
+          "prompt": "a cheerful bundle of golden wheat sheaves tied with string",
+          "at": {
+            "atWord": "harvests"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "bit",
+          "kind": "label",
+          "content": "harvests → pay off the loan"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "Alive",
+          "id": "ding"
+        }
+      ]
+    },
+    {
+      "id": "dead",
+      "layout": "host-right",
+      "background": "navy",
+      "narration": "With a dead pledge, the lender also kept the rents and harvests, but as his payment instead of interest. None of it touched the loan itself. However long it went on, you still owed every penny. From where you stood, that pledge was doing nothing at all. It was, in a word, dead.",
+      "beats": [
+        {
+          "atWord": "dead",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "None",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "word,",
+          "pose": "shrug",
+          "emotion": "flustered"
+        }
+      ],
+      "props": [
+        {
+          "id": "coin-sack",
+          "prompt": "a heavy cloth money sack with a single coin sitting stubbornly on top",
+          "at": {
+            "atWord": "penny."
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "instead",
+          "kind": "label",
+          "content": "harvests → the lender's pocket"
+        },
+        {
+          "atWord": "dead.",
+          "kind": "title",
+          "content": "DEAD."
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "dead.",
+          "id": "thud"
+        }
+      ]
+    },
+    {
+      "id": "one-day-late",
+      "layout": "host-small",
+      "background": "chalkboard",
+      "narration": "Later in the Middle Ages, it got worse. Deals came with a deadline, and if you were late by a single day, you lost your land. And still owed the money. Both. At once. Medieval lenders did not believe in grace periods.",
+      "beats": [
+        {
+          "atWord": "worse.",
+          "pose": "explain",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "Both.",
+          "pose": "oops",
+          "emotion": "surprised"
+        }
+      ],
+      "props": [
+        {
+          "id": "hourglass",
+          "prompt": "an old wooden hourglass with the last grains of sand falling",
+          "at": {
+            "atWord": "deadline,"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "single",
+          "kind": "stamp",
+          "content": "ONE DAY LATE"
+        },
+        {
+          "atWord": "Both.",
+          "kind": "title",
+          "content": "LAND: GONE. DEBT: STILL THERE."
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "Both",
+          "id": "crowd-gasp"
+        }
+      ]
+    },
+    {
+      "id": "bacon",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "Rescued by Bacon",
+      "narration": "Rescue came from an unlikely place. From sixteen seventeen, under Sir Francis Bacon, England's courts of equity said that borrowers could pay up and get their land back, even if they were late. Lawyers call this the equity of redemption. Which sounds like a heavy metal album, but is actually rather kind.",
+      "beats": [
+        {
+          "atWord": "Rescue",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "late.",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "heavy",
+          "pose": "shrug",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "gavel",
+          "prompt": "a polished wooden judge's gavel resting on a small sound block",
+          "at": {
+            "atWord": "courts"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "sixteen",
+          "kind": "stamp",
+          "content": "1617"
+        },
+        {
+          "atWord": "equity",
+          "kind": "title",
+          "content": "THE EQUITY OF REDEMPTION"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "courts",
+          "id": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "reinvented",
+      "layout": "kinetic-full",
+      "background": "navy",
+      "narration": "Over the centuries, the word mortgage stretched to cover every kind of land pledge, and people forgot what had ever been dead about it. So they invented a new reason. The deal dies when it ends.",
+      "beats": [],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Over",
+          "kind": "title",
+          "content": "CENTURIES LATER..."
+        },
+        {
+          "atWord": "forgot",
+          "kind": "label",
+          "content": "what was dead again?"
+        },
+        {
+          "atWord": "dies",
+          "kind": "kinetic",
+          "content": "new reason, same word"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "forgot",
+          "id": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "sign-off",
+      "layout": "host-right",
+      "background": "paper",
+      "chapter": "Class dismissed",
+      "narration": "So yes, mortgage really does mean dead pledge. Not because it lasts until you die, but because once upon a time, your land's harvests went to the lender and did nothing at all for your loan. The word kept its name long after it forgot its reason. Grim. Medieval. Thoroughly documented.",
+      "beats": [
+        {
+          "atWord": "yes,",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Grim.",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "Thoroughly",
+          "pose": "point",
+          "emotion": "smug"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Grim.",
+          "kind": "label",
+          "content": "grim · medieval · documented"
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "dismissed",
+      "layout": "host-left",
+      "background": "chalkboard",
+      "pauseBefore": 1.7,
+      "narration": "Class dismissed. And remember, this was history, not advice. For advice, please consult a qualified grown-up.",
+      "beats": [
+        {
+          "atWord": "Class",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "advice.",
+          "pose": "explain",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "grown-up.",
+          "pose": "shrug",
+          "emotion": "happy"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Class",
+          "kind": "title",
+          "content": "CLASS DISMISSED"
+        },
+        {
+          "atWord": "history,",
+          "kind": "title",
+          "content": "HISTORY, NOT ADVICE"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "school-bell",
+          "atSceneStart": true
+        }
+      ]
+    }
+  ],
+  "short": {
+    "sceneIds": [
+      "split",
+      "dead",
+      "one-day-late"
+    ],
+    "hook": "Mortgage really means dead pledge."
+  },
+  "thumbnail": {
+    "texts": [
+      "DEATH PLEDGE?!",
+      "MORT + GAGE"
+    ],
+    "pose": "oops",
+    "emotion": "surprised",
+    "prop": "charter"
+  },
+  "outro": {
+    "mutter": "Late again. One day late. Do I forfeit the lecture theatre? Somebody fetch Sir Francis Bacon..."
+  }
+}

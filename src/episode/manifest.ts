@@ -12,4 +12,6 @@ export type EpisodeManifest = {
   props: Assets['props'];
   sfx: Assets['sfx'];
   music: {src: string; plan: MusicPlan} | null;
+  /** The closing card's muttered line, voiced (null when the script has no outro mutter). */
+  outro: VoicedScene | null;
 };

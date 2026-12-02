@@ -47,7 +47,7 @@ Open `out/episodes/NNN/upload.md`. Claude generates it with each episode, and it
    - Altered or synthetic content: **No**. YouTube only requires this for realistic-looking people, places or events; a cartoon heron isn't.
    - Tags: from `upload.md`. Category: Education.
 7. **Subtitles:** **Add → Upload file → With timing →** `captions.srt`.
-8. **End screen:** a Subscribe element and one video ("Best for viewer") in the last 10–20 s.
+8. **End screen:** every episode ends with a 20 s "Class dismissed" card made for this. Use **Element → Subscribe** and drag it over the big round avatar on the left. Use **Element → Video → Best for viewer** and drag it over the dashed "next lecture" box on the right. Stretch both to cover the full last 20 s.
 9. **Visibility:** Public, or schedule it.
 10. **Short:** upload `short.mp4` the same way, with the title and description from `upload.md`. Then set **Related video** to the main video, so viewers can jump to the full lecture.
     This option only appears once the channel's verification has finished, which took about a day for us (December 2026). Until then, skip it and add it later from Studio → Content → Shorts.
