@@ -45,7 +45,7 @@
       "background": "teal",
       "chapter": "Excuse me",
       "pauseBefore": 1.2,
-      "narration": "Oh. Excuse me. Thank you. You said bless you. Everybody says bless you. Strangers on trains say bless you. But why? Nobody says bless you when you cough. Or hiccup. Or yawn. What is so special about a sneeze?",
+      "narration": "Oh. Excuse me. Thank you. You said bless you. Everybody says bless you. Strangers on trains say bless you. But why? Nobody says bless you when you cough. Or hiccup. Or yawn. What's so special about a sneeze?",
       "beats": [
         {
           "atWord": "Oh.",
@@ -111,7 +111,7 @@
       "layout": "host-right",
       "background": "navy",
       "chapter": "The plague story",
-      "narration": "The story everybody tells goes like this. Rome, the year five hundred and ninety. A terrible plague. And sneezing, people say, was the first sign that you had caught it. So Pope Gregory the Great ordered that anyone who sneezed must be blessed at once. And that is why we say it. It is a tidy story. It is dramatic. It is, most likely, snot. Not! Not true. Excuse me.",
+      "narration": "The story everybody tells goes like this. Rome, the year five hundred and ninety. A terrible plague. And sneezing, people say, was the first sign that you had caught it. So Pope Gregory the Great ordered that anyone who sneezed must be blessed at once. And that's why we say it. It's a tidy story. It's dramatic. And it is, most likely, snot. Not! Not true. Excuse me.",
       "beats": [
         {
           "atWord": "story",
@@ -529,7 +529,7 @@
       "layout": "host-right",
       "background": "paper",
       "chapter": "So where does it come from?",
-      "narration": "So the Pope Gregory story is far too young. Old books of folklore were already calling it a fable contrived against all the rules of probability. Lovely phrase. I shall have it embroidered on a cushion. So where does bless you really come from? Honestly, nobody knows for certain.",
+      "narration": "So the Pope Gregory story is far too young. Old books of folklore were already calling it a fable contrived against all the rules of probability. Lovely phrase. I'll have it embroidered on a cushion. So where does bless you really come from? Honestly, nobody knows for certain.",
       "beats": [
         {
           "atWord": "So",
@@ -590,7 +590,7 @@
       "id": "theories",
       "layout": "host-small",
       "background": "chalkboard",
-      "narration": "There are plenty of theories. That a sneeze could blow your soul out. That it let evil spirits in. That your heart stopped for a moment. It does not, by the way. Most likely, lots of old superstitions piled on top of each other, and the blessing simply stuck.",
+      "narration": "There are plenty of theories. That a sneeze could blow your soul out. That it let evil spirits in. That your heart stopped for a moment. It doesn't, by the way. Most likely, lots of old superstitions piled on top of each other, and the blessing simply stuck.",
       "beats": [
         {
           "atWord": "theories.",
@@ -608,7 +608,7 @@
           "emotion": "neutral"
         },
         {
-          "atWord": "does",
+          "atWord": "doesn't,",
           "pose": "point",
           "emotion": "smug"
         },
@@ -705,7 +705,7 @@
       "layout": "host-left",
       "background": "teal",
       "chapter": "Class dismissed",
-      "narration": "So, bless you is not a plague prayer from five hundred and ninety. It is something much older: more than two thousand years of people hearing a sudden achoo and wanting, just in case, to say something kind. Which I think is rather lovely.",
+      "narration": "So, bless you isn't a plague prayer from five hundred and ninety. It's something much older: more than two thousand years of people hearing a sudden achoo and wanting, just in case, to say something kind. Which I think is rather lovely.",
       "beats": [
         {
           "atWord": "So,",

@@ -59,6 +59,7 @@ after every episode. New mistakes are welcome; repeats are not.
 7b. **Empty openings also happen in host-small and closing scenes.** Episode 3's chalkboard and sign-off scenes sat for a few seconds with only a small professor before their first text or prop. Cue something on screen within the first two or three words of every scene, not only host-less ones.
 15c. **Mine the channel's own subject for jokes.** We missed "etymology vs. entomology" in the bug episode, and the owner spotted it after rendering. When scripting, look for wordplay between the topic and words about words: etymology, lexicon, dictionary, spelling, definitions.
 16. **Length:** the first draft was 391 words (about 2.6 min). Aim for 450–600 words for 3–4 minutes.
+16b. **Use contractions (episode 005).** The owner found "it is… it is… it is" stiff. Mix "it is" with "it's", and contract elsewhere too ("isn't", "what's", "I'll"). Keep the full form only for emphasis, or for the first of a repeated phrase ("does not", then "doesn't" the next time). A cue word that changes (e.g. `does` → `doesn't,`) must be updated, or validation fails.
 17. **The owner adds ideas at script review** (the bell). Script review is cheap, so give them a readable scene-by-scene version (`out/episodes/NNN-script-review.md`).
 
 ### Environment and tooling
