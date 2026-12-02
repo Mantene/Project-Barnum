@@ -103,3 +103,27 @@ export function uploadSheet(script: EpisodeScript, timeline: Timeline, musicCred
     '',
   ].join('\n');
 }
+
+/** A readable scene-by-scene version of a script, for the owner's approval. */
+export function scriptReview(script: EpisodeScript): string {
+  const words = script.scenes.reduce((n, s) => n + wordsOf(s.narration).length, 0);
+  const lines = [
+    `# Script for review: ${script.title}`,
+    '',
+    `${words} words, about ${(words / 150).toFixed(1)} min of narration (plus pauses), ${script.scenes.length} scenes. Series: ${script.series}. Music: ${script.music}.`,
+    '',
+  ];
+  script.scenes.forEach((s, i) => {
+    lines.push(`## ${i + 1}. ${s.id} · ${s.layout} on ${s.background ?? 'auto'}${s.chapter ? ` · chapter: "${s.chapter}"` : ''}${s.pauseBefore ? ` · ${s.pauseBefore}s pause first` : ''}`);
+    lines.push(`> ${s.narration}`, '');
+    for (const b of s.beats) lines.push(`- pose **${b.pose}**/${b.emotion ?? 'neutral'} at "${b.atWord}"`);
+    for (const t of s.text) lines.push(`- ${t.kind} **${t.content}** at "${t.atWord}"`);
+    for (const p of s.props) lines.push(`- prop *${p.prompt}* at "${p.at?.atWord ?? 'start'}"`);
+    for (const x of s.sfx) lines.push(`- sound ${x.id} at ${x.atSceneStart ? 'scene start' : `"${x.atWord}"`}`);
+    lines.push('');
+  });
+  if (script.outro) lines.push(`**Closing card (20 s):** the professor mutters: "${script.outro.mutter}"`, '');
+  lines.push(`**Short (9:16):** scenes ${script.short.sceneIds.join(', ')}, with the hook "${script.short.hook}"`);
+  lines.push(`**Thumbnails:** "${script.thumbnail.texts[0]}" and "${script.thumbnail.texts[1]}" (pose ${script.thumbnail.pose}, ${script.thumbnail.emotion}${script.thumbnail.prop ? `, prop ${script.thumbnail.prop}` : ''})`);
+  return lines.join('\n') + '\n';
+}

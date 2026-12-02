@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import fixture from '../fixtures/script-min.json';
-import {chapters, description, tags, uploadSheet} from '../../src/episode/describe';
+import {chapters, description, scriptReview, tags, uploadSheet} from '../../src/episode/describe';
 import {parseScript} from '../../src/episode/schema';
 import type {Timeline} from '../../src/episode/timing';
 
@@ -69,5 +69,16 @@ describe('description and tags', () => {
     expect(sheet).toMatch(/Short[\s\S]*#Shorts/);
     expect(sheet).toContain('https://www.patreon.com/cw/MuddledLectures');
     expect(sheet).toContain('Altered or synthetic content: No');
+  });
+
+  it('script review shows every scene, its narration, what is on screen, and the outro', () => {
+    const s = script();
+    s.outro = {mutter: 'Late again!'};
+    const r = scriptReview(s);
+    expect(r).toContain('## 1. intro');
+    expect(r).toContain(s.scenes[1].narration);
+    expect(r).toContain('kinetic **oll korrect**');
+    expect(r).toContain('Late again!');
+    expect(r).toMatch(/\d+ words/);
   });
 });

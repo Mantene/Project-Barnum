@@ -6,7 +6,7 @@ import {copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFil
 import {join} from 'node:path';
 import {assetStage} from '../src/episode/assetStage';
 import {buildManifest, loadScript} from '../src/episode/buildManifest';
-import {description, tags, uploadSheet} from '../src/episode/describe';
+import {description, scriptReview, tags, uploadSheet} from '../src/episode/describe';
 import type {EpisodeManifest} from '../src/episode/manifest';
 import {episodePaths} from '../src/episode/paths';
 import {toSrt} from '../src/episode/srt';
@@ -15,7 +15,7 @@ import {monthTotal, type LedgerEntry} from '../src/pipeline/ledger';
 import {loudnorm, measureLufs} from '../src/pipeline/loudnorm';
 
 const [dir, stage] = process.argv.slice(2);
-const STAGES = ['validate', 'voice', 'assets', 'render', 'short', 'thumbnail', 'package', 'all'];
+const STAGES = ['review', 'validate', 'voice', 'assets', 'render', 'short', 'thumbnail', 'package', 'all'];
 if (!dir || !STAGES.includes(stage)) {
   console.error(`usage: episode.ts <episodeDir> <${STAGES.join('|')}>`);
   process.exit(1);
@@ -89,4 +89,9 @@ if (stage === 'render' || stage === 'all') await renderVideo('Episode', 'main');
 if (stage === 'short' || stage === 'all') await renderVideo('Short', 'short');
 if (stage === 'thumbnail' || stage === 'all') await thumbnails();
 if (stage === 'package' || stage === 'all') await pack();
+if (stage === 'review') {
+  const out = join('out/episodes', `${p.nnn}-script-review.md`);
+  writeFileSync(out, scriptReview(script));
+  console.log(`wrote ${out}`);
+}
 if (stage === 'validate') console.log(`ok: ${script.scenes.length} scenes, ${warnings.length} warning(s)`);
