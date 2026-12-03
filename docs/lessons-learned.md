@@ -22,10 +22,18 @@ after every episode. New mistakes are welcome; repeats are not.
    - Never fade two patches into each other: alpha does not add up, and you get see-through lines.
 5. **Wings and props pass behind the beak.**
    - Don't clear the jaw area in poses that don't need it ("triumph" and "point" would lose wing and pointer pixels).
-5b. **Jacket seam under a raised arm (spotted by the owner in episode 005).**
-   - **What happened:** pose edits lock the master's torso only up to x≈655. In the master the right arm hangs over the jacket's side, so a raised-arm pose had to invent that side. It came out as a thin strip with a second outline beside the master's (all six raised-arm poses).
-   - **Fix (December 2026, from episode 006 on):** `scripts/puppet-jacket-fix.ts` repaints just that strip on the finished sprite (one edit per pose, about $0.055). Episodes 001–005 were rendered before the fix and were left as they are.
-   - **Next time:** a new raised-arm pose needs its own polygon in that script. Keep the polygon's left edge at x≈642 so the jacket's front edge and pocket survive. Lay the edit over the sprite; don't cut the sprite first (that left a faint see-through line).
+5b. **Jacket seam under a raised arm (owner, episodes 005 and 006).**
+   - **What happened:** pose edits locked the master's torso (`REGIONS.torso`) out to the inside edge of its hanging sleeves. With an arm raised, the edit had to invent the jacket's side panels, and met the master mid-cloth. That gave a doubled edge on one side and a vertical line through the flap pocket on the other, in all six raised-arm poses.
+   - **First fix (wrong):** in 006 we repainted only the right-hand strip. The owner still saw the left-hand seam. Host-right layouts mirror the puppet, so the seam we hadn't fixed sat on screen right, and we never looked there.
+   - **Real fix (December 2026, used from the 006 re-render on):** `scripts/puppet-regen-poses.ts` regenerates the six poses from the master with a narrow lock (`torsoCenterMask`).
+     - The lock is the scarf tails, waistcoat and belly only, grown through the black outline around them. The edit repaints the whole jacket, and the join lies on the waistcoat's outline.
+     - The current sprite goes in as a second image, so the approved gesture is kept. Editing the sprite itself lost the raised wing. Editing the master alone changed the gestures.
+     - `matchTweed` pulls the repainted tweed back to the master's colours. Whole-jacket edits drift darker or lighter and flatter, which would flash on every pose change.
+     - About $0.07 per pose. Episodes 001–005 keep the old sprites.
+   - **Next time:**
+     - A new raised-arm pose goes through `puppet-regen-poses.ts`. Its compare sheet (old, new, mirrored) and the zooms at the belly edges come first.
+     - The lock follows colours, so growing it into anything but outline pixels leaves cut-off slivers of feather. That happened twice before the growth was limited.
+     - Check both jacket sides **and the mirrored view** in every QA.
 
 ### On screen
 
@@ -34,6 +42,11 @@ after every episode. New mistakes are welcome; repeats are not.
 7. **Scenes without the host** (`kinetic-full`, `prop-full`) start on an empty screen unless their first text or prop is cued on word 1–2. Validation warns about this.
 8. **The Short's hook card** covers the first scene's text, so scene text is hidden for the first 2.5 s of a Short.
 8b. **Long title cards overflowed (episode 005).** Titles took their size from the box height only, so a long one wrapped onto extra lines and spilled out ("I CAME, I SNEEZED, I CONQUERED" ran off the bottom of the frame; a 9-word quote filled the screen). Titles now shrink to fit (`src/components/titleFit.ts`). Still, keep titles short: a long quote reads better as a label or a smaller title.
+8b2. **Kinetic text ran off the screen edge (owner, episode 006).**
+   - **What happened:** kinetic words were sized from the character count. Wide letters (M, W, D) overflowed, and "AVERAGE = DAMAGE" showed as "AVERAGE = DAMAC".
+   - **Why it got through:** the cut-off text was visible in my own contact sheet, and I missed it.
+   - **Fix:** `kineticFontSize` (`src/components/titleFit.ts`) uses measured glyph widths and fills at most 92% of the box.
+   - **Next time:** in the contact sheet, read every kinetic line letter by letter to its last character.
 8c. **The Short silently drops scenes past 58 s (episode 005).** `shortPlan` keeps whole scenes in order and stops at the first one that doesn't fit, so the Tiberius punchline vanished. When choosing `short.sceneIds`, add up the scene lengths (`media/episodes/NNN/manifest.json`, timeline) and check `short.mp4`'s duration after rendering.
 
 ### Sound
@@ -90,6 +103,8 @@ after every episode. New mistakes are welcome; repeats are not.
 
 - [ ] `validate`: 0 errors, and every warning read.
 - [ ] Contact sheet: one frame every 12–15 s of `main.mp4` (`ffmpeg -vf "fps=1/12,scale=480:-1,tile=4x4"`). Check for empty screens and overlapping text.
+- [ ] Every kinetic and title line is whole: read each one to its last letter, nothing touches the frame edge.
+- [ ] The jacket under every raised arm, on both sides, in a host-left **and** a host-right (mirrored) scene: one outline, one flap pocket.
 - [ ] Every pose change that has an open beak: one beak only.
 - [ ] Eyes are not closed for more than about 2 s anywhere.
 - [ ] Each kinetic collapse lands cleanly (frame just after `collapseAt`).

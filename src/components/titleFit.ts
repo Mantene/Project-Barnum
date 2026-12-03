@@ -44,3 +44,19 @@ export function titleFontSize(content: string, box: Box, measure: Measure = roug
   }
   return TITLE_MIN;
 }
+
+/** Kinetic text is one line of the heavy kinetic font, whose capitals are about 0.8 em wide. */
+const KINETIC_EM_PER_CHAR = 0.8;
+/** Share of the box width a kinetic line may use (letters pop and wobble a little past their slot). */
+const KINETIC_FILL = 0.92;
+
+/**
+ * Font size for a kinetic line so it fits the box on one line. `emWidths` are the measured
+ * advance widths of each character in em (from the loaded font); without them, estimate.
+ * Before this, the size assumed about 0.6 em per character, so long lines such as
+ * "AVERAGE = DAMAGE" ran off the right edge of the frame (episode 006).
+ */
+export function kineticFontSize(content: string, box: Box, emWidths?: number[]): number {
+  const em = emWidths && emWidths.length ? emWidths.reduce((a, b) => a + b, 0) : [...content].length * KINETIC_EM_PER_CHAR;
+  return Math.min(box.h * 0.6, (box.w * KINETIC_FILL) / Math.max(em, 2.5));
+}

@@ -3,7 +3,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import sharp from 'sharp';
 import {beforeAll, describe, expect, it} from 'vitest';
-import {composePatch, composePose, writeApiMask} from '../../src/puppet/sprites/build';
+import {composePatch, composePose, matchTweed, torsoCenterMask, writeApiMask} from '../../src/puppet/sprites/build';
 import {CANVAS} from '../../src/puppet/sprites/geometry';
 
 // Synthetic master: transparent except an opaque red block on the face (inside the head
@@ -152,5 +152,51 @@ describe('feathered patch borders', () => {
     expect((await px(out, 650, 380))[3]).toBe(255); // jaw
     expect((await px(out, 700, 300))[3]).toBe(255); // beak region
     expect((await px(out, 900, 200))[3]).toBe(0); // open background stays editable
+  });
+});
+
+// The real master: the narrow torso lock for raised-arm poses (jacket seam fix, December 2026).
+describe('torsoCenterMask', () => {
+  const MASTER = 'assets/puppet/master.png';
+  let alpha: Buffer;
+  const at = (x: number, y: number) => alpha[y * CANVAS.w + x];
+  beforeAll(async () => {
+    alpha = await sharp(await torsoCenterMask(MASTER)).extractChannel(3).raw().toBuffer();
+  });
+
+  it('locks the scarf tails, the waistcoat and the feather between the legs', () => {
+    expect(at(520, 620)).toBe(255); // scarf
+    expect(at(560, 760)).toBe(255); // waistcoat
+    expect(at(600, 850)).toBe(255); // waistcoat, right side
+    expect(at(510, 990)).toBe(255); // dark feather below the belly
+  });
+
+  it('leaves the whole jacket to the pose edit, flap pocket and side panels included', () => {
+    expect(at(420, 800)).toBe(0); // left front, by the flap pocket (the old lock ended at x 402)
+    expect(at(430, 700)).toBe(0);
+    expect(at(640, 700)).toBe(0); // right front, by the breast pocket
+  });
+});
+
+describe('matchTweed', () => {
+  it("pulls a darkened jacket back to the master's tweed colour", async () => {
+    const MASTER = 'assets/puppet/master.png';
+    const dark = join(dir, 'dark.png');
+    const out = join(dir, 'matched.png');
+    // About the drift seen in real whole-jacket edits: darker, redder, flatter.
+    await sharp(MASTER).linear([0.92, 0.85, 0.82], [0, 0, 0]).png().toFile(dark);
+    await matchTweed(dark, MASTER, out, await torsoCenterMask(MASTER));
+    // Mean colour of a patch of the left jacket front (tweed only, no outlines).
+    const mean = async (path: string) => {
+      const {data} = await sharp(path).extract({left: 405, top: 690, width: 30, height: 60}).ensureAlpha().raw().toBuffer({resolveWithObject: true});
+      const s = [0, 0, 0];
+      for (let i = 0; i < data.length; i += 4) for (let k = 0; k < 3; k++) s[k] += data[i + k];
+      return s.map((v) => v / (data.length / 4));
+    };
+    const [m0, d, m] = [await mean(MASTER), await mean(dark), await mean(out)];
+    for (let k = 0; k < 3; k++) {
+      expect(Math.abs(m[k] - m0[k])).toBeLessThan(Math.abs(d[k] - m0[k]) / 2);
+      expect(Math.abs(m[k] - m0[k])).toBeLessThan(8);
+    }
   });
 });

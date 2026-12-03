@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {linesNeeded, titleFontSize, TITLE_LINE_HEIGHT, TITLE_MAX} from '../../src/components/titleFit';
+import {kineticFontSize, linesNeeded, titleFontSize, TITLE_LINE_HEIGHT, TITLE_MAX} from '../../src/components/titleFit';
 
 // Landscape prop-full text box (1920x1080 frame) and a host-right text box.
 const propFull = {w: 1834, h: 238};
@@ -38,5 +38,25 @@ describe('linesNeeded', () => {
     expect(linesNeeded('aa bb cc', 1, 5, m)).toBe(2);
     expect(linesNeeded('aa bb cc', 1, 8, m)).toBe(1);
     expect(linesNeeded('toolongword', 1, 5, m)).toBe(Infinity);
+  });
+});
+
+describe('kineticFontSize', () => {
+  const wide = {w: 1834, h: 400};
+  it('fits long kinetic lines on one line (episode 006 regressions)', () => {
+    for (const line of ['AVERAGE = DAMAGE', 'not mediocre: DAMAGED']) {
+      const em = [...line].map(() => 0.8);
+      const size = kineticFontSize(line, wide, em);
+      expect(size * em.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(wide.w);
+      // Without measured widths, the estimate fits too.
+      expect(kineticFontSize(line, wide) * line.length * 0.8).toBeLessThanOrEqual(wide.w);
+    }
+  });
+  it('is limited by the box height for short words', () => {
+    expect(kineticFontSize('OK', wide, [0.7, 0.7])).toBe(wide.h * 0.6);
+  });
+  it('uses measured widths: narrow letters get a bigger size', () => {
+    const line = 'illicit little lilies';
+    expect(kineticFontSize(line, wide, [...line].map(() => 0.3))).toBeGreaterThan(kineticFontSize(line, wide));
   });
 });

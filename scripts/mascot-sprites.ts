@@ -63,7 +63,12 @@ async function raw(group: 'pose' | PatchKind, name: string, prompt: string): Pro
 
 await composePose(MASTER, MASTER, join(OUT, 'pose-neutral.png'));
 await composeGlasses(MASTER, join(OUT, 'glasses.png'));
+// The raised-arm poses were regenerated with a narrower torso lock (December 2026, jacket seam
+// fix) by scripts/puppet-regen-poses.ts. This script's wide lock would bring the seam back, so it
+// leaves them alone.
+const REGENERATED = new Set(['explain', 'point', 'triumph', 'oops', 'shrug', 'think']);
 for (const [name, prompt] of Object.entries(spec.poses)) {
+  if (REGENERATED.has(name)) continue;
   const p = await raw('pose', name, prompt);
   if (p) await composePose(p, MASTER, join(OUT, `pose-${name}.png`), {clearJaw: spec.clearJaw?.includes(name)});
 }

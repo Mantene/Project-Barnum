@@ -3,7 +3,7 @@ import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {tokens} from '../brand/tokens';
 import {fonts} from '../puppet/fonts';
 import {kineticState} from './kinetic';
-import {TITLE_LINE_HEIGHT, titleFontSize} from './titleFit';
+import {kineticFontSize, TITLE_LINE_HEIGHT, titleFontSize} from './titleFit';
 
 type Box = {x: number; y: number; w: number; h: number};
 
@@ -43,7 +43,8 @@ export const TextItem: React.FC<{
 
   if (kind === 'kinetic') {
     const tc = collapseFrame === null || frame < collapseFrame ? null : (frame - collapseFrame) / fps;
-    const size = Math.min(box.h * 0.6, (box.w / Math.max(4, content.length)) * 1.6);
+    // Measured at a reference size (widths in em don't depend on size), then fitted to the box.
+    const size = kineticFontSize(content, box, measureEm(content, 100));
     return (
       <div style={wrap}>
         <div style={{display: 'flex', fontFamily: fonts.kinetic, fontSize: size, lineHeight: 1}}>
