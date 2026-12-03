@@ -49,6 +49,8 @@ after every episode. New mistakes are welcome; repeats are not.
    - **Next time:** in the contact sheet, read every kinetic line letter by letter to its last character.
 8c. **The Short silently drops scenes past 58 s (episode 005).** `shortPlan` keeps whole scenes in order and stops at the first one that doesn't fit, so the Tiberius punchline vanished. When choosing `short.sceneIds`, add up the scene lengths (`media/episodes/NNN/manifest.json`, timeline) and check `short.mp4`'s duration after rendering.
 
+8d. **The Short ends on a 3 s card (owner, from episode 007):** "See the full episode at" with the channel URL (`config/channel.json`, `youtube`). `shortPlan` reserves its time, so the scenes must fit in 55 s, not 58. Episodes 001–006 were rendered without it.
+
 ### Sound
 
 9. **Sound effects were jarring.**
@@ -109,5 +111,6 @@ after every episode. New mistakes are welcome; repeats are not.
 - [ ] Eyes are not closed for more than about 2 s anywhere.
 - [ ] Each kinetic collapse lands cleanly (frame just after `collapseAt`).
 - [ ] Loudness: main and Short both at −14 ±1 LUFS; the last 0.4 s of the Short is quiet (fade).
+- [ ] The Short ends on the "See the full episode" card, with the URL whole.
 - [ ] The description has chapters (3+, first at 0:00), sources, the Patreon link and the music credit.
 - [ ] `cost.md` is within budget.

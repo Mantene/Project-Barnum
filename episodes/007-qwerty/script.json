@@ -1,0 +1,850 @@
+{
+  "number": 7,
+  "slug": "qwerty",
+  "title": "Why is the keyboard QWERTY?",
+  "series": "things",
+  "music": "thingamajig",
+  "sources": [
+    {
+      "label": "Yasuoka and Yasuoka, \"On the Prehistory of QWERTY\", ZINBUN 42 (2011), Kyoto University",
+      "url": "https://hdl.handle.net/2433/139379"
+    },
+    {
+      "label": "\"The Type Writer\", Scientific American, 10 August 1872",
+      "url": "https://archive.org/details/scientific-american-1872-08-10"
+    },
+    {
+      "label": "Charles E. Weller, The Early History of the Typewriter (1918)",
+      "url": "https://archive.org/details/earlyhistorytyp00wellgoog"
+    },
+    {
+      "label": "Mark Twain's Letters, vol. 2, ed. Albert Bigelow Paine",
+      "url": "https://archive.org/details/marktwainsletter03194gut"
+    },
+    {
+      "label": "Charles V. Oden, Evolution of the Typewriter (1917)",
+      "url": "https://archive.org/details/evolutionoftypew00oden"
+    },
+    {
+      "label": "Wikipedia, \"QWERTY\"",
+      "url": "https://en.wikipedia.org/wiki/QWERTY"
+    },
+    {
+      "label": "Wikipedia, \"Sholes and Glidden typewriter\"",
+      "url": "https://en.wikipedia.org/wiki/Sholes_and_Glidden_typewriter"
+    },
+    {
+      "label": "Wikipedia, \"Dvorak keyboard layout\"",
+      "url": "https://en.wikipedia.org/wiki/Dvorak_keyboard_layout"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cold-open",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "One feather at a time",
+      "narration": "I've been typing up my lecture notes. With one feather. It's taken three days. And who put the letters in this ridiculous order? Q, W, E, R, T, Y. It isn't alphabetical. It isn't anything. Frankly, the space bar is my favourite bar.",
+      "beats": [
+        {
+          "atWord": "I've",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "feather.",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "three",
+          "pose": "oops",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "who",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "isn't",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "space",
+          "pose": "triumph",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "id": "typewriter",
+          "prompt": "an old black typewriter with round keys, a sheet of paper in it, and one grey feather resting on the keys",
+          "at": {
+            "atWord": "I've"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "three",
+          "kind": "stamp",
+          "content": "DAY 3"
+        },
+        {
+          "atWord": "Y.",
+          "kind": "kinetic",
+          "content": "Q W E R T Y ?"
+        },
+        {
+          "atWord": "space",
+          "kind": "label",
+          "content": "my favourite bar: the space bar"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "three",
+          "id": "thud"
+        }
+      ]
+    },
+    {
+      "id": "myth",
+      "layout": "host-right",
+      "background": "teal",
+      "chapter": "The famous answer",
+      "narration": "You've probably heard the famous answer: it was designed to slow typists down, so the keys wouldn't jam. One problem. In eighteen seventy-two, Scientific American boasted that anyone, after short practice, could type sixty to eighty words per minute. It was sold on speed. Mind you, two historians reckon real operators managed about thirty.",
+      "beats": [
+        {
+          "atWord": "You've",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "slow",
+          "pose": "shrug",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "problem.",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "sixty",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Mind",
+          "pose": "oops",
+          "emotion": "flustered"
+        }
+      ],
+      "props": [
+        {
+          "id": "snail",
+          "prompt": "a small snail wearing a tiny paper racing number on its shell",
+          "at": {
+            "atWord": "slow"
+          },
+          "position": "left"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "You've",
+          "kind": "label",
+          "content": "the famous answer"
+        },
+        {
+          "atWord": "slow",
+          "kind": "stamp",
+          "content": "TO SLOW YOU DOWN?"
+        },
+        {
+          "atWord": "Scientific",
+          "kind": "label",
+          "content": "Scientific American, 1872"
+        },
+        {
+          "atWord": "sixty",
+          "kind": "title",
+          "content": "60–80 WORDS PER MINUTE"
+        },
+        {
+          "atWord": "thirty.",
+          "kind": "label",
+          "content": "in practice: about 30"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "problem.",
+          "id": "record-scratch"
+        }
+      ]
+    },
+    {
+      "id": "one-w",
+      "layout": "host-left",
+      "background": "navy",
+      "chapter": "A machine with one letter",
+      "narration": "It starts in Milwaukee in eighteen sixty-seven, with a printer called Christopher Latham Sholes. His first test model had one letter, a W, worked by a telegraph key. A telegraph operator who watched it said it made a regular and perfect line of W's. The next model had a keyboard like a little organ, in alphabetical order.",
+      "beats": [
+        {
+          "atWord": "It",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "one",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "perfect",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "organ,",
+          "pose": "think",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "id": "alphabet-organ",
+          "prompt": "a small wooden reed organ whose piano-style keys are labelled with letters in alphabetical order, A B C D E F G",
+          "at": {
+            "atWord": "next"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "It",
+          "kind": "label",
+          "content": "Milwaukee, 1867"
+        },
+        {
+          "atWord": "line",
+          "kind": "kinetic",
+          "content": "wwwwwwwwwwww"
+        },
+        {
+          "atWord": "alphabetical",
+          "kind": "stamp",
+          "content": "A B C D E F G…"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "one",
+          "id": "ding"
+        }
+      ]
+    },
+    {
+      "id": "edison",
+      "layout": "host-right",
+      "background": "chalkboard",
+      "chapter": "Edison is not impressed",
+      "narration": "In eighteen seventy, Sholes showed it to a telegraph company in New York. One of the partners was a young Thomas Edison. He later said the alignment of the letters was awful. All the letters wanted to wander out of line. Still, the company would buy some machines. If Sholes changed the keyboard.",
+      "beats": [
+        {
+          "atWord": "In",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Edison.",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "awful.",
+          "pose": "oops",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "Still,",
+          "pose": "shrug",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "changed",
+          "pose": "point",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "wobbly-letters",
+          "prompt": "a row of wooden printing-press letter blocks wobbling and tumbling out of a straight line",
+          "at": {
+            "atWord": "awful."
+          },
+          "position": "left"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "In",
+          "kind": "label",
+          "content": "New York, 1870"
+        },
+        {
+          "atWord": "Edison.",
+          "kind": "label",
+          "content": "a young Thomas Edison"
+        },
+        {
+          "atWord": "awful.",
+          "kind": "title",
+          "content": "\"AWFUL\""
+        },
+        {
+          "atWord": "changed",
+          "kind": "stamp",
+          "content": "CHANGE THE KEYBOARD"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "awful.",
+          "id": "boing"
+        },
+        {
+          "atWord": "changed",
+          "id": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "theories",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "Three theories",
+      "narration": "So why this order? Nobody wrote it down. There are three theories. One: the metal bars jammed if neighbours swung up too fast, so common pairs were split up. Except E and R, a very common pair, ended up nearly side by side. Two: telegraph operators buying the machines asked for changes. Three: Sholes was a printer, and some say he borrowed from his box of type. The telegraph theory has the best paperwork.",
+      "beats": [
+        {
+          "atWord": "So",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "One:",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Except",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "Two:",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Three:",
+          "pose": "shrug",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "best",
+          "pose": "triumph",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "telegraph-key",
+          "prompt": "an old brass telegraph key on a small wooden base, with a coil of wire",
+          "at": {
+            "atWord": "Two:"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "So",
+          "kind": "label",
+          "content": "nobody wrote it down"
+        },
+        {
+          "atWord": "One:",
+          "kind": "label",
+          "content": "1. jamming bars"
+        },
+        {
+          "atWord": "Except",
+          "kind": "stamp",
+          "content": "E + R: SIDE BY SIDE"
+        },
+        {
+          "atWord": "Two:",
+          "kind": "label",
+          "content": "2. telegraph operators"
+        },
+        {
+          "atWord": "Three:",
+          "kind": "label",
+          "content": "3. the printer's box of type"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "Except",
+          "id": "record-scratch"
+        }
+      ]
+    },
+    {
+      "id": "remington",
+      "layout": "prop-full",
+      "background": "teal",
+      "chapter": "Sold by a gun maker",
+      "narration": "In eighteen seventy-four, the gun maker Remington put it on sale. It sat on a sewing-machine stand, with a foot pedal to return the carriage, and painted flowers. It typed only capital letters, and you couldn't see what you'd typed. There was no shift key until eighteen seventy-eight. The first typewriter was, quite literally, shiftless.",
+      "beats": [],
+      "props": [
+        {
+          "id": "sewing-stand-typewriter",
+          "prompt": "an 1870s typewriter decorated with painted flowers, mounted on a black iron sewing-machine stand with a foot treadle",
+          "at": {
+            "atWord": "In"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "In",
+          "kind": "stamp",
+          "content": "1874"
+        },
+        {
+          "atWord": "capital",
+          "kind": "label",
+          "content": "CAPITALS ONLY"
+        },
+        {
+          "atWord": "shift",
+          "kind": "label",
+          "content": "Shift key: 1878"
+        },
+        {
+          "atWord": "shiftless.",
+          "kind": "title",
+          "content": "SHIFTLESS"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "shiftless.",
+          "id": "ding"
+        }
+      ]
+    },
+    {
+      "id": "type-writer",
+      "layout": "kinetic-full",
+      "background": "navy",
+      "narration": "Typewriter. Every letter of it is on the top row. Try it. The story goes that it was arranged so salesmen could show off. But the machine was sold as the Sholes and Glidden. So two historians ask: why isn't Sholes on one row? Or Glidden?",
+      "beats": [],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Typewriter.",
+          "kind": "title",
+          "content": "TYPEWRITER"
+        },
+        {
+          "atWord": "row.",
+          "kind": "label",
+          "content": "every letter on the top row"
+        },
+        {
+          "atWord": "Sholes",
+          "kind": "label",
+          "content": "the Sholes & Glidden Type-Writer"
+        },
+        {
+          "atWord": "why",
+          "kind": "kinetic",
+          "content": "SHOLES? GLIDDEN?"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "why",
+          "id": "boing"
+        }
+      ]
+    },
+    {
+      "id": "twain-typing",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "Mark Twain tries it",
+      "narration": "One early customer was Mark Twain. On the day it arrived, he typed: I don't know whether I am going to make this typewriting machine go or N, T, O. I am so thick-fingered that I miss the keys. And it only typed capitals, so this came out shouting: blame my cats, but this thing requires genius in order to work it just right. Was he yelling? He was yelling.",
+      "beats": [
+        {
+          "atWord": "One",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "N,",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "thick-fingered",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "blame",
+          "pose": "triumph",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "Was",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "He",
+          "occurrence": 3,
+          "pose": "point",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "cat-on-typewriter",
+          "prompt": "a grumpy tabby cat sitting on top of an old black typewriter, glaring",
+          "at": {
+            "atWord": "blame"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "One",
+          "kind": "label",
+          "content": "Mark Twain to W. D. Howells, 1874"
+        },
+        {
+          "atWord": "N,",
+          "kind": "kinetic",
+          "content": "GO OR NTO"
+        },
+        {
+          "atWord": "thick-fingered",
+          "kind": "label",
+          "content": "\"I AM SO THICK-FINGERED\""
+        },
+        {
+          "atWord": "blame",
+          "kind": "title",
+          "content": "BLAME MY CATS"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "N,",
+          "id": "boing"
+        }
+      ]
+    },
+    {
+      "id": "twain-saddle",
+      "layout": "host-right",
+      "background": "teal",
+      "chapter": "Twain gives up",
+      "narration": "Within months, he'd had enough. Everybody wrote back asking about the machine. So he told the makers: please do not use my name in any way. Please do not even divulge the fact that I own a machine. Then he swapped it with his publisher for a twelve-dollar saddle. Worth twenty-five. Cheating him outrageously, of course, he admitted.",
+      "beats": [
+        {
+          "atWord": "Within",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "please",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "swapped",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "Worth",
+          "pose": "explain",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "Cheating",
+          "pose": "triumph",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "id": "saddle",
+          "prompt": "a worn brown leather horse saddle with a small paper price tag reading $12",
+          "at": {
+            "atWord": "swapped"
+          },
+          "position": "left"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Within",
+          "kind": "label",
+          "content": "Twain to the makers, 1875"
+        },
+        {
+          "atWord": "please",
+          "kind": "stamp",
+          "content": "DO NOT USE MY NAME"
+        },
+        {
+          "atWord": "twelve-dollar",
+          "kind": "title",
+          "content": "SOLD FOR A SADDLE"
+        },
+        {
+          "atWord": "Cheating",
+          "kind": "label",
+          "content": "\"cheating him outrageously, of course\""
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "please",
+          "id": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "stuck",
+      "layout": "host-left",
+      "background": "navy",
+      "chapter": "Why we're stuck with it",
+      "narration": "The last shuffle came in eighteen eighty-two. A new seller moved M next to N and swapped C and X, to dodge the old patents. That's the keyboard under your fingers today. By eighteen ninety-eight, every big maker used it. In nineteen seventeen, one writer admitted that a better keyboard had always proved an expensive undertaking. Everyone had already learned this one. Even Dvorak's famous rival couldn't shift it.",
+      "beats": [
+        {
+          "atWord": "The",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "dodge",
+          "pose": "point",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "today.",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "expensive",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "Dvorak's",
+          "pose": "think",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "id": "patent-papers",
+          "prompt": "a stack of old patent documents tied with red ribbon and stamped with a wax seal",
+          "at": {
+            "atWord": "patents."
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "The",
+          "kind": "stamp",
+          "content": "1882"
+        },
+        {
+          "atWord": "moved",
+          "kind": "label",
+          "content": "M next to N · C and X swapped"
+        },
+        {
+          "atWord": "dodge",
+          "kind": "title",
+          "content": "TO DODGE THE PATENTS"
+        },
+        {
+          "atWord": "expensive",
+          "kind": "label",
+          "content": "1917: \"an expensive undertaking\""
+        },
+        {
+          "atWord": "Dvorak's",
+          "kind": "label",
+          "content": "Dvorak keyboard, 1936"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "dodge",
+          "id": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "sign-off",
+      "layout": "host-right",
+      "background": "paper",
+      "chapter": "Class dismissed",
+      "narration": "So, QWERTY wasn't designed to slow you down. It was hardly designed at all. Telegraph operators, gun-factory mechanics and a patent dodge each gave it a shove. But look at the middle row: D, F, G, H, J, K, L. A scrap of the old alphabet, hiding under your fingers.",
+      "beats": [
+        {
+          "atWord": "So,",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "hardly",
+          "pose": "shrug",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "look",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "scrap",
+          "pose": "triumph",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "id": "home-row-keys",
+          "prompt": "a row of seven round old typewriter keys reading D F G H J K L",
+          "at": {
+            "atWord": "So,"
+          },
+          "position": "left"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "So,",
+          "kind": "label",
+          "content": "not designed to slow you down"
+        },
+        {
+          "atWord": "D,",
+          "kind": "kinetic",
+          "content": "D F G H J K L"
+        },
+        {
+          "atWord": "scrap",
+          "kind": "title",
+          "content": "THE OLD ALPHABET"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "scrap",
+          "id": "ding"
+        }
+      ]
+    },
+    {
+      "id": "dismissed",
+      "layout": "host-left",
+      "background": "chalkboard",
+      "pauseBefore": 1.7,
+      "narration": "Class dismissed. And mind your P's and Q's. On this keyboard, they're at opposite ends of the row.",
+      "beats": [
+        {
+          "atWord": "Class",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "mind",
+          "pose": "explain",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "opposite",
+          "pose": "triumph",
+          "emotion": "happy"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Class",
+          "kind": "title",
+          "content": "CLASS DISMISSED"
+        },
+        {
+          "atWord": "mind",
+          "kind": "title",
+          "content": "MIND YOUR P'S AND Q'S"
+        },
+        {
+          "atWord": "opposite",
+          "kind": "kinetic",
+          "content": "Q · · · · · · · · P"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "school-bell",
+          "atSceneStart": true
+        }
+      ]
+    }
+  ],
+  "short": {
+    "sceneIds": [
+      "twain-typing",
+      "twain-saddle"
+    ],
+    "hook": "Mark Twain bought a typewriter. It went badly."
+  },
+  "outro": {
+    "mutter": "Page two. Three days, and I'm on page two. Oh dear, I'm late. Pressing my luck again. Pressing everything, one feather at a time."
+  },
+  "thumbnail": {
+    "texts": [
+      "SLOW YOU DOWN?!",
+      "BLAME MY CATS"
+    ],
+    "pose": "oops",
+    "emotion": "surprised",
+    "prop": "cat-on-typewriter"
+  }
+}

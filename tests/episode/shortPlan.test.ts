@@ -25,7 +25,7 @@ describe('shortPlan', () => {
   it('drops trailing scenes, not partial ones', () => {
     const p = shortPlan(manifest([30, 30, 10], ['intro', 'joke', 'outro']));
     expect(p.scenes.map((s) => s.id)).toEqual(['intro']);
-    expect(p.totalFrames).toBe(30 * 30 + 9);
+    expect(p.totalFrames).toBe(30 * 30 + 9 + 3 * 30);
   });
 
   it('throws when the first scene alone exceeds 58 s', () => {
@@ -35,5 +35,13 @@ describe('shortPlan', () => {
   it('sources each segment from the scene audio start in the main timeline', () => {
     const m = manifest([2, 3, 4], ['joke']);
     expect(shortPlan(m).scenes[0].fromFrame).toBe(m.timeline.scenes[1].audioStartFrame);
+  });
+
+  it('ends with a 3 s card after the last scene, and keeps the whole Short under 58 s', () => {
+    const p = shortPlan(manifest([20, 15, 10], ['outro', 'intro']));
+    expect(p.endCardFrom).toBe(p.scenes.reduce((n, s) => n + s.durationFrames, 0));
+    expect(p.totalFrames - p.endCardFrom).toBe(3 * 30);
+    // 56 s of scenes no longer fits with the card: the second scene is dropped.
+    expect(shortPlan(manifest([30, 26, 10], ['intro', 'joke'])).scenes.map((s) => s.id)).toEqual(['intro']);
   });
 });
