@@ -22,6 +22,10 @@ after every episode. New mistakes are welcome; repeats are not.
    - Never fade two patches into each other: alpha does not add up, and you get see-through lines.
 5. **Wings and props pass behind the beak.**
    - Don't clear the jaw area in poses that don't need it ("triumph" and "point" would lose wing and pointer pixels).
+5b. **Jacket seam under a raised arm (spotted by the owner in episode 005).**
+   - **What happened:** pose edits lock the master's torso only up to x≈655. In the master the right arm hangs over the jacket's side, so a raised-arm pose had to invent that side. It came out as a thin strip with a second outline beside the master's (all six raised-arm poses).
+   - **Fix (December 2026, from episode 006 on):** `scripts/puppet-jacket-fix.ts` repaints just that strip on the finished sprite (one edit per pose, about $0.055). Episodes 001–005 were rendered before the fix and were left as they are.
+   - **Next time:** a new raised-arm pose needs its own polygon in that script. Keep the polygon's left edge at x≈642 so the jacket's front edge and pocket survive. Lay the edit over the sprite; don't cut the sprite first (that left a faint see-through line).
 
 ### On screen
 
