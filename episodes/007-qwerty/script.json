@@ -233,6 +233,16 @@
           "content": "Milwaukee, 1867"
         },
         {
+          "atWord": "printer",
+          "kind": "label",
+          "content": "Christopher Latham Sholes, printer"
+        },
+        {
+          "atWord": "one",
+          "kind": "stamp",
+          "content": "ONE LETTER: W"
+        },
+        {
           "atWord": "line",
           "kind": "kinetic",
           "content": "wwwwwwwwwwww"
@@ -812,7 +822,7 @@
         {
           "atWord": "mind",
           "kind": "title",
-          "content": "MIND YOUR P'S AND Q'S"
+          "content": "P'S AND Q'S"
         },
         {
           "atWord": "opposite",
