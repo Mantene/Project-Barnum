@@ -676,11 +676,17 @@
     }
   ],
   "short": {
-    "sceneIds": ["memorandum", "average"],
+    "sceneIds": [
+      "fish",
+      "memorandum"
+    ],
     "hook": "In 1749, insurers stopped paying for smelly fish."
   },
   "thumbnail": {
-    "texts": ["BLAME THE FISH?!", "WHY YOU PAY FIRST"],
+    "texts": [
+      "BLAME THE FISH?!",
+      "WHY YOU PAY FIRST"
+    ],
     "pose": "oops",
     "emotion": "surprised",
     "prop": "smelly-fish"
