@@ -1,0 +1,691 @@
+{
+  "number": 6,
+  "slug": "deductible",
+  "title": "Why is it called a \"deductible\"?",
+  "series": "adulting",
+  "music": "thatched-villagers-v2",
+  "sources": [
+    {
+      "label": "Wikipedia, \"Deductible\"",
+      "url": "https://en.wikipedia.org/wiki/Deductible"
+    },
+    {
+      "label": "Wikipedia, \"Lloyd's of London\"",
+      "url": "https://en.wikipedia.org/wiki/Lloyd%27s_of_London"
+    },
+    {
+      "label": "Chalmers and Owen, The Marine Insurance Act, 1906 (1907), with the Lloyd's policy and its Memorandum",
+      "url": "https://archive.org/details/marineinsurancea00chaliala"
+    },
+    {
+      "label": "Arnould, A Treatise on the Law of Marine Insurance and Average (1850)",
+      "url": "https://archive.org/details/atreatiseonlawm00arnogoog"
+    },
+    {
+      "label": "Merriam-Webster, \"average\"",
+      "url": "https://www.merriam-webster.com/dictionary/average"
+    },
+    {
+      "label": "Merriam-Webster, \"franchise\"",
+      "url": "https://www.merriam-webster.com/dictionary/franchise"
+    },
+    {
+      "label": "Merriam-Webster, \"deductible\"",
+      "url": "https://www.merriam-webster.com/dictionary/deductible"
+    },
+    {
+      "label": "Oxford English Dictionary, \"deductible, adj. & n.\"",
+      "url": "https://www.oed.com/"
+    },
+    {
+      "label": "Wiktionary, \"deduco\" (Latin)",
+      "url": "https://en.wiktionary.org/wiki/deduco"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cold-open",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "The first bit",
+      "narration": "Last week, a pigeon flew into my bicycle. I rang my insurance company, and they said: certainly, sir, we'll pay. After the first fifty pounds. That's your excess. Or, as my American cousins call it, your deductible. Which raises two questions. Why do I pay the first bit? And why is it called that?",
+      "beats": [
+        {
+          "atWord": "Last",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "pigeon",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "certainly,",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "After",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "deductible.",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Why",
+          "pose": "think",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "id": "bicycle",
+          "prompt": "an old black bicycle with a wicker basket and a slightly bent front wheel, one grey feather stuck in the spokes",
+          "at": {
+            "atWord": "Last"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "first",
+          "kind": "stamp",
+          "content": "THE FIRST £50: YOURS"
+        },
+        {
+          "atWord": "excess.",
+          "kind": "label",
+          "content": "British: EXCESS"
+        },
+        {
+          "atWord": "deductible.",
+          "kind": "label",
+          "content": "American: DEDUCTIBLE"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "pigeon",
+          "id": "thud"
+        },
+        {
+          "atWord": "first",
+          "id": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "coffee",
+      "layout": "host-right",
+      "background": "teal",
+      "chapter": "A coffee house full of ships",
+      "narration": "To find out, we need a cup of coffee. Around sixteen eighty-nine, Edward Lloyd opened a coffee house in London. Sailors, merchants and ship owners gathered there for the shipping news, and it soon became the place to insure a ship. You sipped your coffee, and somebody promised to pay if your cargo sank.",
+      "beats": [
+        {
+          "atWord": "To",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Edward",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "insure",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "sank.",
+          "pose": "oops",
+          "emotion": "surprised"
+        }
+      ],
+      "props": [
+        {
+          "id": "coffee-cup",
+          "prompt": "a steaming old-fashioned coffee cup and saucer next to a tiny paper sailing ship",
+          "at": {
+            "atWord": "coffee."
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "To",
+          "kind": "label",
+          "content": "Lloyd's Coffee House, London"
+        },
+        {
+          "atWord": "sixteen",
+          "kind": "stamp",
+          "content": "c. 1689"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "coffee.",
+          "id": "pop"
+        }
+      ]
+    },
+    {
+      "id": "fish",
+      "layout": "host-left",
+      "background": "navy",
+      "chapter": "The fish problem",
+      "narration": "But there was a problem. Some cargo goes off. A ship arrives after a stormy voyage, and the fish smells dreadful. Was that the storm? Or is it just… fish? The lawyers called it inherent vice. The cargo was guilty all along. And the insurers were, in the words of one old law book, harassed with claims.",
+      "beats": [
+        {
+          "atWord": "But",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "smells",
+          "pose": "oops",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "storm?",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "guilty",
+          "pose": "point",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "harassed",
+          "pose": "shrug",
+          "emotion": "flustered"
+        }
+      ],
+      "props": [
+        {
+          "id": "smelly-fish",
+          "prompt": "a sad-looking silver fish lying in a wooden crate, with wavy green stink lines rising from it",
+          "at": {
+            "atWord": "fish"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "But",
+          "kind": "label",
+          "content": "the storm? or just fish?"
+        },
+        {
+          "atWord": "inherent",
+          "kind": "title",
+          "content": "INHERENT VICE"
+        },
+        {
+          "atWord": "harassed",
+          "kind": "label",
+          "content": "\"harassed with claims\" (Arnould, 1850)"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "smells",
+          "id": "boing"
+        }
+      ]
+    },
+    {
+      "id": "memorandum",
+      "layout": "prop-full",
+      "background": "paper",
+      "chapter": "The Memorandum, 1749",
+      "narration": "So in seventeen forty-nine, the insurers added a short note to the bottom of the Lloyd's policy. They called it the Memorandum. And it said: corn, fish, salt, fruit, flour, and seed are warranted free from average.",
+      "beats": [],
+      "props": [
+        {
+          "id": "memorandum-scroll",
+          "prompt": "a long yellowed handwritten parchment unrolling, with a quill and an inkpot beside it",
+          "at": {
+            "atWord": "So"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "So",
+          "kind": "stamp",
+          "content": "1749"
+        },
+        {
+          "atWord": "corn,",
+          "kind": "label",
+          "content": "corn · fish · salt · fruit · flour · seed"
+        },
+        {
+          "atWord": "warranted",
+          "kind": "title",
+          "content": "FREE FROM AVERAGE"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "Memorandum.",
+          "id": "paper-rustle"
+        }
+      ]
+    },
+    {
+      "id": "average",
+      "layout": "kinetic-full",
+      "background": "navy",
+      "narration": "Average. Here's the clever bit. In insurance, average didn't mean ordinary. It meant damage. The word came into English through French and Italian, from an Arabic word for damaged merchandise. So free from average meant: we won't pay for damage. Not mediocre. Damaged.",
+      "beats": [],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Average.",
+          "kind": "title",
+          "content": "AVERAGE"
+        },
+        {
+          "atWord": "damage.",
+          "kind": "kinetic",
+          "content": "AVERAGE = DAMAGE"
+        },
+        {
+          "atWord": "Arabic",
+          "kind": "label",
+          "content": "Arabic ʽawārīya: \"damaged merchandise\""
+        },
+        {
+          "atWord": "mediocre.",
+          "kind": "kinetic",
+          "content": "not mediocre: DAMAGED"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "damage.",
+          "id": "ding"
+        }
+      ]
+    },
+    {
+      "id": "franchise",
+      "layout": "host-right",
+      "background": "chalkboard",
+      "chapter": "All or nothing",
+      "narration": "Most other goods got a threshold. Under three per cent damage, you got nothing at all. But go over it, and the insurer paid the lot. Damage worth five per cent? They paid all five. Today, an all-or-nothing threshold like this is called a franchise, from an old French word meaning to free. And I suppose it did set the insurers free. From fish.",
+      "beats": [
+        {
+          "atWord": "Most",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "nothing",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "lot.",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "franchise,",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "fish.",
+          "pose": "neutral",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "gauge",
+          "prompt": "a cut-paper dial gauge with a red needle and a single bold line marked at three per cent",
+          "at": {
+            "atWord": "Most"
+          },
+          "position": "left"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Under",
+          "kind": "label",
+          "content": "under 3%: nothing"
+        },
+        {
+          "atWord": "five",
+          "kind": "label",
+          "content": "5% damage: all 5% paid"
+        },
+        {
+          "atWord": "franchise,",
+          "kind": "title",
+          "content": "FRANCHISE: ALL OR NOTHING"
+        },
+        {
+          "atWord": "free.",
+          "kind": "stamp",
+          "content": "franchir = to free"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "lot.",
+          "id": "ding"
+        },
+        {
+          "atWord": "Most",
+          "id": "chalk-squeak"
+        }
+      ]
+    },
+    {
+      "id": "judges",
+      "layout": "host-left",
+      "background": "paper",
+      "narration": "Not everyone admired the paperwork. The Chief Justice, Lord Mansfield, called the Lloyd's policy a very strange instrument. Another judge said the courts had always considered it absurd and incoherent. These were the people enforcing it.",
+      "beats": [
+        {
+          "atWord": "Not",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "strange",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "absurd",
+          "pose": "point",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "enforcing",
+          "pose": "shrug",
+          "emotion": "flustered"
+        }
+      ],
+      "props": [
+        {
+          "id": "judge-wig",
+          "prompt": "a curly white powdered judge's wig resting on a stack of thick old law books",
+          "at": {
+            "atWord": "Mansfield,"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Not",
+          "kind": "label",
+          "content": "the judges' reviews"
+        },
+        {
+          "atWord": "strange",
+          "kind": "title",
+          "content": "\"a very strange instrument\""
+        },
+        {
+          "atWord": "absurd",
+          "kind": "stamp",
+          "content": "ABSURD AND INCOHERENT"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "absurd",
+          "id": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "deductible",
+      "layout": "host-right",
+      "background": "teal",
+      "chapter": "Enter the deductible",
+      "narration": "Its modern cousin is gentler. Instead of all or nothing, you pay the first slice, every time, and the insurer pays the rest. By the nineteen twenties, Americans had a name for it: the deductible. The word comes from the Latin deducere, to lead away or subtract. Which, rather fittingly, could also mean to draw a ship into port. A coincidence. But a lovely one.",
+      "beats": [
+        {
+          "atWord": "modern",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "slice,",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "deductible.",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "fittingly,",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "lovely",
+          "pose": "neutral",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "id": "cake-slice",
+          "prompt": "a round cut-paper cake with one small slice pulled out and set aside on its own plate",
+          "at": {
+            "atWord": "modern"
+          },
+          "position": "left"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "modern",
+          "kind": "label",
+          "content": "you pay the first slice"
+        },
+        {
+          "atWord": "nineteen",
+          "kind": "stamp",
+          "content": "1920s"
+        },
+        {
+          "atWord": "deducere,",
+          "kind": "label",
+          "content": "deducere: to lead away, subtract"
+        },
+        {
+          "atWord": "port.",
+          "kind": "label",
+          "content": "also: to draw a ship into port"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "deductible.",
+          "id": "ding"
+        }
+      ]
+    },
+    {
+      "id": "cars",
+      "layout": "prop-full",
+      "background": "navy",
+      "narration": "And the earliest insurance deductible in the Oxford English Dictionary? Car insurance, nineteen twenty-seven: the popular deductibles are fifty, one hundred and two hundred and fifty dollars. In nineteen fifty-six, a magazine reported a twenty-five dollar deductible, set up, quote, to eliminate these nuisance payments. Two hundred years later, and it's still the fish problem.",
+      "beats": [],
+      "props": [
+        {
+          "id": "old-car",
+          "prompt": "a cheerful 1920s motor car with round headlamps, a small dent in its front bumper",
+          "at": {
+            "atWord": "And"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "And",
+          "kind": "label",
+          "content": "earliest in the OED: car insurance"
+        },
+        {
+          "atWord": "popular",
+          "kind": "stamp",
+          "content": "1927: $50 · $100 · $250"
+        },
+        {
+          "atWord": "nuisance",
+          "kind": "label",
+          "content": "1956: \"to eliminate these nuisance payments\""
+        },
+        {
+          "atWord": "fish",
+          "kind": "title",
+          "content": "STILL THE FISH PROBLEM"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "fish",
+          "id": "boing"
+        }
+      ]
+    },
+    {
+      "id": "sign-off",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "Class dismissed",
+      "narration": "So why do you pay the first bit? Because insurers have been dodging small claims for nearly three hundred years. Ever since nobody could tell a storm-damaged fish from a fish that was simply past it. Next time you pay your excess, or your deductible, blame the fish.",
+      "beats": [
+        {
+          "atWord": "So",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "dodging",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "past",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "blame",
+          "pose": "point",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "fish-portrait",
+          "prompt": "a small gilt-framed portrait of a grumpy silver fish, like an old oil painting",
+          "at": {
+            "atWord": "So"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "So",
+          "kind": "label",
+          "content": "why you pay the first bit"
+        },
+        {
+          "atWord": "blame",
+          "kind": "title",
+          "content": "BLAME THE FISH"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "fish.",
+          "id": "boing"
+        }
+      ]
+    },
+    {
+      "id": "dismissed",
+      "layout": "host-right",
+      "background": "chalkboard",
+      "pauseBefore": 1.7,
+      "narration": "Class dismissed. And remember, this was history, not advice. I'm a heron, not an underwriter.",
+      "beats": [
+        {
+          "atWord": "Class",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "advice.",
+          "pose": "explain",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "heron,",
+          "pose": "shrug",
+          "emotion": "happy"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Class",
+          "kind": "title",
+          "content": "CLASS DISMISSED"
+        },
+        {
+          "atWord": "history,",
+          "kind": "title",
+          "content": "HISTORY, NOT ADVICE"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "school-bell",
+          "atSceneStart": true
+        }
+      ]
+    }
+  ],
+  "short": {
+    "sceneIds": ["memorandum", "average"],
+    "hook": "In 1749, insurers stopped paying for smelly fish."
+  },
+  "thumbnail": {
+    "texts": ["BLAME THE FISH?!", "WHY YOU PAY FIRST"],
+    "pose": "oops",
+    "emotion": "surprised",
+    "prop": "smelly-fish"
+  },
+  "outro": {
+    "mutter": "Now, was that pigeon covered? Third-party pigeon. Oh dear, I'll have to read the Memorandum. Fish, salt, fruit... no pigeons."
+  }
+}
