@@ -44,11 +44,15 @@
       "layout": "host-left",
       "background": "teal",
       "chapter": "Excuse me",
-      "pauseBefore": 1.2,
-      "narration": "Oh. Excuse me. Thank you. You said bless you. Everybody says bless you. Strangers on trains say bless you. But why? Nobody says bless you when you cough. Or hiccup. Or yawn. What's so special about a sneeze?",
+      "narration": "Ah, ah... achoo! Oh. Excuse me. Thank you. You said bless you. Everybody says bless you. Strangers on trains say bless you. But why? Nobody says bless you when you cough. Or hiccup. Or yawn. What's so special about a sneeze?",
       "beats": [
         {
-          "atWord": "Oh.",
+          "atWord": "Ah,",
+          "pose": "explain",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "achoo!",
           "pose": "oops",
           "emotion": "flustered"
         },
@@ -73,14 +77,14 @@
           "id": "tissue-box",
           "prompt": "a cheerful cartoon box of tissues with one tissue popping out of the top like a little flag",
           "at": {
-            "atWord": "Oh."
+            "atWord": "Ah,"
           },
           "position": "right"
         }
       ],
       "text": [
         {
-          "atWord": "Oh.",
+          "atWord": "achoo!",
           "kind": "title",
           "content": "ACHOO!"
         },
@@ -96,10 +100,6 @@
         }
       ],
       "sfx": [
-        {
-          "id": "sneeze",
-          "atSceneStart": true
-        },
         {
           "atWord": "special",
           "id": "boing"
@@ -788,11 +788,18 @@
     }
   ],
   "short": {
-    "sceneIds": ["pliny", "tiberius", "long-nose"],
+    "sceneIds": [
+      "pliny",
+      "tiberius",
+      "long-nose"
+    ],
     "hook": "A Roman emperor demanded \"bless you\"."
   },
   "thumbnail": {
-    "texts": ["BLESS YOU?!", "NOT THE PLAGUE?!"],
+    "texts": [
+      "BLESS YOU?!",
+      "NOT THE PLAGUE?!"
+    ],
     "pose": "oops",
     "emotion": "surprised",
     "prop": "tissue-box"

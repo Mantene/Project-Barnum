@@ -190,3 +190,15 @@
 {"ts":"2026-12-02T20:49:43.721Z","service":"openai","amount":0.044118,"unit":"usd","purpose":"ep005-props","episode":"005"}
 {"ts":"2026-12-02T20:50:04.217Z","service":"openai","amount":0.044198,"unit":"usd","purpose":"ep005-props","episode":"005"}
 {"ts":"2026-12-02T20:50:23.467Z","service":"openai","amount":0.044142,"unit":"usd","purpose":"ep005-props","episode":"005"}
+{"ts":"2026-12-03T00:33:30.361Z","service":"elevenlabs","amount":224,"unit":"credits","purpose":"ep005-voice","episode":"005"}
+{"ts":"2026-12-03T00:35:51.682Z","service":"openai","amount":0.054896,"unit":"usd","purpose":"puppet-jacket-fix"}
+{"ts":"2026-12-03T00:37:27.883Z","service":"openai","amount":0.054896,"unit":"usd","purpose":"puppet-jacket-fix"}
+{"ts":"2026-12-03T00:37:28.193Z","service":"openai","amount":0.054896,"unit":"usd","purpose":"puppet-jacket-fix"}
+{"ts":"2026-12-03T00:37:28.294Z","service":"openai","amount":0.054896,"unit":"usd","purpose":"puppet-jacket-fix"}
+{"ts":"2026-12-03T00:37:28.972Z","service":"openai","amount":0.054896,"unit":"usd","purpose":"puppet-jacket-fix"}
+{"ts":"2026-12-03T00:37:37.293Z","service":"openai","amount":0.054896,"unit":"usd","purpose":"puppet-jacket-fix"}
+{"ts":"2026-12-03T00:38:43.882Z","service":"openai","amount":0.055136,"unit":"usd","purpose":"puppet-jacket-fix"}
+{"ts":"2026-12-03T00:38:45.540Z","service":"openai","amount":0.055136,"unit":"usd","purpose":"puppet-jacket-fix"}
+{"ts":"2026-12-03T00:38:46.080Z","service":"openai","amount":0.055136,"unit":"usd","purpose":"puppet-jacket-fix"}
+{"ts":"2026-12-03T00:38:46.400Z","service":"openai","amount":0.055136,"unit":"usd","purpose":"puppet-jacket-fix"}
+{"ts":"2026-12-03T00:38:50.535Z","service":"openai","amount":0.055136,"unit":"usd","purpose":"puppet-jacket-fix"}
