@@ -1,4 +1,6 @@
-# Episode 008: Were Romans paid in salt? (Why is it called a "salary"?)
+# Episode 008: Were Romans paid in salt?
+
+**Title (owner, 2026-12-04):** "Were Romans paid in salt?" The Tiberius gag is dropped (owner: it needs explanation). The owner's joke opens the episode: "Do you know why jeans have that tiny pocket? It's for your salary."
 
 **Angle:** everybody "knows" that "salary" comes from Roman soldiers being paid in salt. Half of that is true: *salarium* does come from *sal*, "salt". The rest is a guess. No ancient writer says anyone was paid in salt, or given money to buy salt. One sentence of Pliny's said that salt "has a place in magistracies and military service, and that's where the word 'salaries' comes from". Dictionary makers of the 1700s and 1800s guessed "salt money" to fill the gap. By the 1860s the guess had become "soldiers were paid in salt", and it's been on mugs and in magazines ever since. The real Roman *salarium* was money, paid to officials (a governor's salary, which the emperor Domitian once withheld). The soldiers' pay had its own word, *stipendium*.
 **Twist:** if any worker is named after their pay, it's the **soldier**: *soldier* comes from the *solidus*, a gold coin. Also, the ancient Greek word for wages literally meant fish-shopping money.
@@ -19,8 +21,8 @@ On 2026-12-04:
   - Lewis & Short, *A Latin Dictionary* (1879), id `harperslatindict00lewi`;
   - the Westcott–Hort Greek New Testament, id `newtestamentinor00west_2`.
 - **Wiktionary** (raw entries): salary, wage, gage, soldier, salad, worth one's salt, *salarium*, *salarius*, *stipendium*, *ὀψώνιον*, *ὀψωνέω* and *ὄψον*.
+- **OED:** the owner sent screenshots of OED "salary, n." and "salary, v." (Meaning & use and Etymology tabs) on 2026-12-04; see claims 26–30.
 - **Not found or blocked:**
-  - the OED (no access);
   - the 1982 *Time* article and the 1771 Facciolati–Forcellini lexicon, which are quoted only by Gainsford;
   - Etymonline, which blocks scripts.
 
@@ -52,6 +54,11 @@ On 2026-12-04:
 | 22 | **"With a grain of salt":** Pliny, *Natural History* 23.149. When Pompey defeated King Mithridates, he found in the king's private notebook, in his own handwriting, an antidote: "two dried walnuts, two figs and twenty leaves of rue were to be pounded together with the addition of a pinch of salt; he who took this fasting would be immune to all poison for that day." The Latin is *addito salis grano*, "a grain of salt added". Wikipedia: the phrase "is thought to come from" this, but *cum grano salis* "is not what Pliny wrote"; Wiktionary flags the etymology as unverified. | the recipe: verified (Latin and Loeb). That the idiom comes from it: contested. The script must say so, which is the joke: "take that with a grain of salt" |
 | 23 | Salt as a means of exchange elsewhere (Ethiopian salt bars, the *amoléh*, into the 1900s). | summary-only (Gainsford). Not about Rome, so dropped |
 | 24 | Ezra 4:14, "salted with the salt of the palace" (Persian service). | dropped (it depends on the translation, and it's off the Roman story) |
+| 26 | **Even the OED repeats the guess.** OED "salary, n." (first published 1909; "not fully revised"), etymology: "< Anglo-Norman *salarie* = Old French *salaire*… < Latin *salārium*, originally money allowed to Roman soldiers for the purchase of salt, hence, their pay; substantive use of neuter singular of *salārius* pertaining to salt, < *sal* salt." | verified (owner's OED screenshot). Script: "an entry first written in nineteen-oh-nine, and not yet fully revised". Fair to the OED, and the point is that the 1800s guess reached even the biggest dictionary |
+| 27 | **Earliest English use:** 1377, Langland, *Piers Plowman* B. xiv. 142: "Riȝt as a seruaunt taketh his salarye bifore & sitth wolde clayme more" (like a servant who takes his salary in advance, and then wants more). | verified (OED screenshot) |
+| 28 | From about 1390 to 1520, "salary" commonly meant the stipend of a priest, especially a **chantry priest** (paid to sing Masses for a dead person's soul). OED, 1516: "I will that a descritt and an honest preste have sellary to syng for my soull." | verified (OED screenshot). Possible aside: the earliest salaried job was singing for the dead |
+| 29 | Shakespeare, *Hamlet* (a1616; 1623 Folio) III. iii. 79: "Oh this is hyre and Sallery, not Reuenge." | verified (OED screenshot). Optional |
+| 30 | OED sense 1: "now usually restricted to payments made for non-manual or non-mechanical work (as opposed to *wages*)". 1868, *Chambers's Encyclopaedia*: "A manager of a bank or railway—even an overseer or a clerk in a manufactory, is said to draw a salary." 1879: "The salary of the Prime Minister is £5,000 per annum." | verified (OED screenshot) |
 | 25 | Price comparison: a pound of salt cost a twentieth of a foot soldier's daily pay (Gainsford, from Livy's *sextans* and Polybius 6.39.12's two obols a day). | summary-only (I didn't read Polybius, and the arithmetic is Gainsford's). Dropped |
 
 ## Story shape (draft, for the script)
@@ -75,6 +82,7 @@ On 2026-12-04:
   - a Roman legionary helmet;
   - a stack of 18th/19th-century dictionaries;
   - a gold solidus coin;
+  - a pair of jeans with the tiny front pocket (the opening joke);
   - a fish with a price tag (the Greek fish money);
   - a milestone reading "VIA SALARIA";
   - a salt shaker;

@@ -1,0 +1,787 @@
+{
+  "number": 8,
+  "slug": "salary",
+  "title": "Were Romans paid in salt?",
+  "series": "adulting",
+  "music": "thatched-villagers-v2",
+  "sources": [
+    {
+      "label": "Pliny the Elder, Natural History 31.89 and 23.149 (Loeb Classical Library)",
+      "url": "https://archive.org/details/naturalhistory08plinuoft"
+    },
+    {
+      "label": "Peter Gainsford, \"Salt and salary: were Roman soldiers paid in salt?\", Kiwi Hellenist (2017)",
+      "url": "https://kiwihellenist.blogspot.com/2017/01/salt-and-salary.html"
+    },
+    {
+      "label": "Merriam-Webster, \"salary\"",
+      "url": "https://www.merriam-webster.com/dictionary/salary"
+    },
+    {
+      "label": "Oxford English Dictionary, \"salary, n.\"",
+      "url": "https://www.oed.com/dictionary/salary_n"
+    },
+    {
+      "label": "Lewis and Short, A Latin Dictionary (1879)",
+      "url": "https://archive.org/details/harperslatindict00lewi"
+    },
+    {
+      "label": "Tacitus, Agricola 42 (Latin)",
+      "url": "https://www.thelatinlibrary.com/tacitus/tac.agri.shtml"
+    },
+    {
+      "label": "Suetonius, Julius Caesar 26 (Latin)",
+      "url": "https://www.thelatinlibrary.com/suetonius/suet.caesar.html"
+    },
+    {
+      "label": "Livy, book 29.37 (Latin)",
+      "url": "https://www.thelatinlibrary.com/livy/liv.29.shtml"
+    },
+    {
+      "label": "Wiktionary, \"soldier\"",
+      "url": "https://en.wiktionary.org/wiki/soldier"
+    },
+    {
+      "label": "Wiktionary, \"wage\"",
+      "url": "https://en.wiktionary.org/wiki/wage"
+    },
+    {
+      "label": "Wiktionary, \"worth one's salt\"",
+      "url": "https://en.wiktionary.org/wiki/worth_one%27s_salt"
+    },
+    {
+      "label": "Wikipedia, \"Salary\"",
+      "url": "https://en.wikipedia.org/wiki/Salary"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cold-open",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "Paid in salt?",
+      "narration": "Do you know why jeans have that tiny little pocket? It's for your salary. Speaking of which: where does the word salary come from? You've probably heard. Roman soldiers were paid in salt! It's on mugs, in magazines, in tour guides' patter. So I asked to be paid in salt. Accounts said no. And, it turns out, so did the Romans.",
+      "beats": [
+        {
+          "atWord": "Do",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "salary.",
+          "pose": "triumph",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "where",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Roman",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "asked",
+          "pose": "explain",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "no.",
+          "pose": "oops",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "Romans.",
+          "pose": "shrug",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "tiny-pocket-jeans",
+          "prompt": "a pair of blue jeans, front view, with the tiny coin pocket circled in red",
+          "at": {
+            "atWord": "jeans"
+          },
+          "position": "left"
+        },
+        {
+          "id": "paid-in-salt-mug",
+          "prompt": "a white coffee mug printed with a cartoon Roman soldier carrying a sack of salt",
+          "at": {
+            "atWord": "mugs,"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Do",
+          "kind": "label",
+          "content": "the tiny jeans pocket"
+        },
+        {
+          "atWord": "salary.",
+          "kind": "stamp",
+          "content": "FOR YOUR SALARY"
+        },
+        {
+          "atWord": "Roman",
+          "kind": "title",
+          "content": "PAID IN SALT?"
+        },
+        {
+          "atWord": "no.",
+          "kind": "stamp",
+          "content": "REQUEST DENIED"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "salary.",
+          "id": "ding"
+        },
+        {
+          "atWord": "no.",
+          "id": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "pliny",
+      "layout": "host-right",
+      "background": "teal",
+      "chapter": "What Pliny actually said",
+      "narration": "Here's the true part. Salary comes from the Latin salarium, and that comes from sal: salt. But how? The Romans left us exactly one clue. Nearly two thousand years ago, Pliny the Elder wrote that salt has a place in public office and in military service, and that's where the word salaries comes from. That's it. One sentence. No salt payments. No salt allowance. And Pliny was trying his very hardest to show off about salt.",
+      "beats": [
+        {
+          "atWord": "Here's",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "salt.",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "how?",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Pliny",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "That's",
+          "pose": "oops",
+          "emotion": "surprised",
+          "occurrence": 2
+        },
+        {
+          "atWord": "trying",
+          "pose": "shrug",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "pliny-scroll",
+          "prompt": "an unrolled ancient papyrus scroll covered in tiny Latin handwriting, with a quill beside it",
+          "at": {
+            "atWord": "Pliny"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Here's",
+          "kind": "kinetic",
+          "content": "salarium",
+          "keep": [
+            0,
+            1,
+            2
+          ],
+          "collapseAt": {
+            "atWord": "salt."
+          }
+        },
+        {
+          "atWord": "Pliny",
+          "kind": "label",
+          "content": "Pliny, Natural History 31.89"
+        },
+        {
+          "atWord": "One",
+          "kind": "stamp",
+          "content": "ONE SENTENCE",
+          "occurrence": 2
+        },
+        {
+          "atWord": "No",
+          "kind": "title",
+          "content": "NO SALT PAYMENTS"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "One",
+          "id": "stamp",
+          "occurrence": 2
+        }
+      ]
+    },
+    {
+      "id": "dictionaries",
+      "layout": "host-left",
+      "background": "navy",
+      "chapter": "The dictionaries guessed",
+      "narration": "So who added the salt? Dictionary writers. They wanted to know how, so they guessed. Salarium must be short for salarium argentum: salt money. Like shoe money and clothing money, which the Romans really did have. The trouble is, no Roman ever wrote salt money. Not once. Then the dictionaries copied each other: seventeen eighty-three, eighteen forty, eighteen seventy-nine. Even the Oxford English Dictionary, in an entry first written in nineteen-oh-nine and not yet fully revised, says it was money for soldiers to buy salt.",
+      "beats": [
+        {
+          "atWord": "So",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "guessed.",
+          "pose": "explain",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "trouble",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "copied",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "Even",
+          "pose": "point",
+          "emotion": "surprised"
+        }
+      ],
+      "props": [
+        {
+          "id": "dictionary-stack",
+          "prompt": "a tall wobbly stack of old leather-bound dictionaries, one open on top",
+          "at": {
+            "atWord": "Dictionary"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "So",
+          "kind": "label",
+          "content": "who added the salt?"
+        },
+        {
+          "atWord": "guessed.",
+          "kind": "label",
+          "content": "\"salarium argentum\" = salt money?"
+        },
+        {
+          "atWord": "ever",
+          "kind": "stamp",
+          "content": "NO ROMAN EVER WROTE IT"
+        },
+        {
+          "atWord": "seventeen",
+          "kind": "label",
+          "content": "1783 → 1840 → 1879"
+        },
+        {
+          "atWord": "Oxford",
+          "kind": "label",
+          "content": "OED, first published 1909"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "ever",
+          "id": "record-scratch"
+        },
+        {
+          "atWord": "copied",
+          "id": "paper-rustle"
+        }
+      ]
+    },
+    {
+      "id": "real-salaries",
+      "layout": "host-right",
+      "background": "paper",
+      "chapter": "Real Roman salaries",
+      "narration": "Real Roman salaries were money. The historian Tacitus records that the emperor Domitian wouldn't give the general Agricola the salary a governor was normally offered. And the soldiers? Their pay had its own word: stipendium, from small coins being weighed out. Julius Caesar doubled it, for good. With grain on the side when there was plenty. Not a grain of salt in sight.",
+      "beats": [
+        {
+          "atWord": "Real",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "records",
+          "pose": "think",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "soldiers?",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "doubled",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Not",
+          "pose": "shrug",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "roman-soldier",
+          "prompt": "a cartoon Roman legionary soldier in a red tunic and helmet, holding out an open hand",
+          "at": {
+            "atWord": "soldiers?"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Real",
+          "kind": "title",
+          "content": "PAID IN MONEY"
+        },
+        {
+          "atWord": "Tacitus",
+          "kind": "label",
+          "content": "Tacitus, Agricola 42"
+        },
+        {
+          "atWord": "stipendium,",
+          "kind": "label",
+          "content": "stipendium: soldiers' pay"
+        },
+        {
+          "atWord": "doubled",
+          "kind": "stamp",
+          "content": "DOUBLED"
+        },
+        {
+          "atWord": "Not",
+          "kind": "speech",
+          "content": "COINS, PLEASE. NOT SALT."
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "doubled",
+          "id": "ding"
+        }
+      ]
+    },
+    {
+      "id": "soldier",
+      "layout": "kinetic-full",
+      "background": "teal",
+      "chapter": "The soldier twist",
+      "narration": "But here's the twist. If any worker really is named after their pay, it's the soldier. Soldier comes from solidus, a Roman gold coin. Soldiers were named after their money. It just wasn't salt.",
+      "beats": [],
+      "props": [
+        {
+          "id": "gold-solidus",
+          "prompt": "a shiny ancient Roman gold coin showing an emperor's profile",
+          "at": {
+            "atWord": "solidus,"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "But",
+          "kind": "title",
+          "content": "PLOT TWIST"
+        },
+        {
+          "atWord": "Soldier",
+          "kind": "kinetic",
+          "content": "SOLIDUS → SOLDIER",
+          "occurrence": 2
+        },
+        {
+          "atWord": "just",
+          "kind": "stamp",
+          "content": "NOT SALT"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "But",
+          "id": "whoosh"
+        },
+        {
+          "atWord": "just",
+          "id": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "fish-money",
+      "layout": "host-left",
+      "background": "teal",
+      "chapter": "Greek fish money",
+      "narration": "The Greeks did something similar. Their everyday word for wages, opsonion, comes from a verb for buying fish. In the Bible, soldiers ask John the Baptist what they should do, and he tells them: be content with your wages. Your fish money. Nobody thinks Greek soldiers were paid in fish. And one classicist suggests salarium worked the same way. Not salt, just money for the extras.",
+      "beats": [
+        {
+          "atWord": "Greeks",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "fish.",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "Bible,",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Nobody",
+          "pose": "shrug",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "classicist",
+          "pose": "think",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "id": "fish-price-tag",
+          "prompt": "a silver fish with a paper price tag tied to its tail",
+          "at": {
+            "atWord": "fish."
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Greeks",
+          "kind": "label",
+          "content": "Greek: opsōnion = wages"
+        },
+        {
+          "atWord": "fish.",
+          "kind": "stamp",
+          "content": "FISH MONEY"
+        },
+        {
+          "atWord": "Bible,",
+          "kind": "label",
+          "content": "Luke 3:14"
+        },
+        {
+          "atWord": "classicist",
+          "kind": "label",
+          "content": "\"everything-else money\""
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "fish.",
+          "id": "boing"
+        }
+      ]
+    },
+    {
+      "id": "salt-mattered",
+      "layout": "host-right",
+      "background": "paper",
+      "chapter": "What salt really did",
+      "narration": "Salt did matter to Rome. Just not as pay. There was a Salt Road, the Via Salaria. When a new salt tax arrived, people blamed one official, Marcus Livius, and nicknamed him Salinator. The Salter. And in Latin, salt also meant wit. A joke was salt. Which makes this the saltiest lecture you'll hear all week.",
+      "beats": [
+        {
+          "atWord": "Salt",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Road,",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "blamed",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "Salter.",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "wit.",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "saltiest",
+          "pose": "triumph",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "roman-milestone",
+          "prompt": "an old weathered Roman stone milestone beside a dusty road, no lettering",
+          "at": {
+            "atWord": "Road,"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Salt",
+          "kind": "label",
+          "content": "Via Salaria: the Salt Road"
+        },
+        {
+          "atWord": "Salinator.",
+          "kind": "stamp",
+          "content": "SALINATOR"
+        },
+        {
+          "atWord": "wit.",
+          "kind": "label",
+          "content": "sal = salt, and wit"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "Salinator.",
+          "id": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "wage",
+      "layout": "host-left",
+      "background": "chalkboard",
+      "chapter": "Wages and pledges",
+      "narration": "While we're here: wage. It comes from an old French word for a pledge. The same word as gage. As in mortgage, the dead pledge, from episode three. And worth his salt? Not Roman either. The earliest example found is from seventeen eighty-six, about shipbuilders.",
+      "beats": [
+        {
+          "atWord": "While",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "gage.",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "mortgage,",
+          "pose": "triumph",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "worth",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Not",
+          "pose": "shrug",
+          "emotion": "neutral"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "While",
+          "kind": "kinetic",
+          "content": "WAGE = GAGE"
+        },
+        {
+          "atWord": "mortgage,",
+          "kind": "label",
+          "content": "mortgage: the dead pledge (episode 3)"
+        },
+        {
+          "atWord": "worth",
+          "kind": "title",
+          "content": "WORTH HIS SALT?"
+        },
+        {
+          "atWord": "earliest",
+          "kind": "stamp",
+          "content": "1786. NOT ROMAN"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "gage.",
+          "id": "chalk-squeak"
+        }
+      ]
+    },
+    {
+      "id": "sign-off",
+      "layout": "host-right",
+      "background": "paper",
+      "chapter": "A grain of salt",
+      "narration": "So, were Romans paid in salt? No. Salary comes from salt, and nobody knows quite how. But Pliny did record one more salty secret: a king's antidote to poison. Two dried walnuts, two figs, twenty leaves of rue, and a grain of salt. Some say that's where take it with a grain of salt comes from. Scholars aren't sure. So take that with a grain of salt.",
+      "beats": [
+        {
+          "atWord": "So,",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "No.",
+          "pose": "point",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "Pliny",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Two",
+          "pose": "explain",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Scholars",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "take",
+          "pose": "triumph",
+          "emotion": "smug",
+          "occurrence": 2
+        }
+      ],
+      "props": [
+        {
+          "id": "antidote",
+          "prompt": "two walnuts, two figs, a sprig of green rue leaves and a tiny pinch of salt on a small wooden board",
+          "at": {
+            "atWord": "Two"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "So,",
+          "kind": "title",
+          "content": "PAID IN SALT? NO."
+        },
+        {
+          "atWord": "Two",
+          "kind": "label",
+          "content": "Pliny, Natural History 23.149"
+        },
+        {
+          "atWord": "Scholars",
+          "kind": "title",
+          "content": "WITH A GRAIN OF SALT"
+        }
+      ],
+      "sfx": [
+        {
+          "atWord": "No.",
+          "id": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "dismissed",
+      "layout": "host-left",
+      "background": "chalkboard",
+      "pauseBefore": 1.7,
+      "narration": "Class dismissed. And remember, this was history, not advice. Ask to be paid in money.",
+      "beats": [
+        {
+          "atWord": "Class",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "history,",
+          "pose": "explain",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "Ask",
+          "pose": "shrug",
+          "emotion": "happy"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Class",
+          "kind": "title",
+          "content": "CLASS DISMISSED"
+        },
+        {
+          "atWord": "history,",
+          "kind": "title",
+          "content": "HISTORY, NOT ADVICE"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "school-bell",
+          "atSceneStart": true
+        }
+      ]
+    }
+  ],
+  "short": {
+    "sceneIds": [
+      "pliny",
+      "soldier"
+    ],
+    "hook": "Were Romans paid in salt?"
+  },
+  "outro": {
+    "mutter": "Payday. Coins, good. No salt. Although a pinch for my chips would be nice. Oh dear, I'm late. Worth my salt, but late."
+  },
+  "thumbnail": {
+    "texts": [
+      "PAID IN SALT?!",
+      "IT WAS A GUESS"
+    ],
+    "pose": "oops",
+    "emotion": "surprised",
+    "prop": "paid-in-salt-mug"
+  }
+}
