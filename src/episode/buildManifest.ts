@@ -23,7 +23,7 @@ export async function buildManifest(dir: string): Promise<{manifest: EpisodeMani
   const voiced = await voiceStage(script, dir);
   const outro = await voiceOutro(script, dir);
   const assets = await assetStage(script, dir);
-  const timeline = buildTimeline(voiced, 30, 0.35, script.scenes.map((s) => s.pauseBefore ?? 0), OUTRO_S);
+  const timeline = buildTimeline(voiced, 30, 0.35, script.scenes.map((s) => s.pauseBefore ?? 0), OUTRO_S, script.scenes.map((s) => s.pauseAfter ?? 0));
 
   let music: EpisodeManifest['music'] = null;
   const track = `assets/music/${script.music}.mp3`;

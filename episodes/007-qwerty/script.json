@@ -366,7 +366,8 @@
         {
           "atWord": "Three:",
           "pose": "shrug",
-          "emotion": "neutral"
+          "emotion": "neutral",
+          "occurrence": 2
         },
         {
           "atWord": "best",
@@ -408,7 +409,8 @@
         {
           "atWord": "Three:",
           "kind": "label",
-          "content": "3. the printer's box of type"
+          "content": "3. the printer's box of type",
+          "occurrence": 2
         }
       ],
       "sfx": [
@@ -505,7 +507,7 @@
       "layout": "host-left",
       "background": "paper",
       "chapter": "Mark Twain tries it",
-      "narration": "One early customer was Mark Twain. On the day it arrived, he typed: I don't know whether I am going to make this typewriting machine go or N, T, O. I am so thick-fingered that I miss the keys. And it only typed capitals, so this came out shouting: blame my cats, but this thing requires genius in order to work it just right. Was he yelling? He was yelling.",
+      "narration": "One early customer was Mark Twain. On the day it arrived, he typed: I don't know whether I am going to make this typewriting machine go or N, T, O. I am so thick-fingered that I miss the keys. And it only typed capitals. It must have seemed like Mark Twain was yelling.",
       "beats": [
         {
           "atWord": "One",
@@ -523,28 +525,27 @@
           "emotion": "flustered"
         },
         {
-          "atWord": "blame",
-          "pose": "triumph",
-          "emotion": "surprised"
-        },
-        {
-          "atWord": "Was",
+          "atWord": "capitals.",
           "pose": "think",
           "emotion": "neutral"
         },
         {
-          "atWord": "He",
-          "occurrence": 3,
-          "pose": "point",
-          "emotion": "smug"
+          "atWord": "seemed",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "yelling.",
+          "pose": "oops",
+          "emotion": "surprised"
         }
       ],
       "props": [
         {
-          "id": "cat-on-typewriter",
-          "prompt": "a grumpy tabby cat sitting on top of an old black typewriter, glaring",
+          "id": "twain-yelling",
+          "prompt": "a cartoon caricature of the writer Mark Twain: wild white hair, bushy white moustache, white suit, leaning forward and yelling with his mouth wide open and both fists raised",
           "at": {
-            "atWord": "blame"
+            "atWord": "seemed"
           },
           "position": "right"
         }
@@ -566,9 +567,14 @@
           "content": "\"I AM SO THICK-FINGERED\""
         },
         {
-          "atWord": "blame",
-          "kind": "title",
-          "content": "BLAME MY CATS"
+          "atWord": "capitals.",
+          "kind": "stamp",
+          "content": "CAPITALS ONLY"
+        },
+        {
+          "atWord": "yelling.",
+          "kind": "speech",
+          "content": "I AM YELLING, PROFESSOR!"
         }
       ],
       "sfx": [
@@ -576,7 +582,8 @@
           "atWord": "N,",
           "id": "boing"
         }
-      ]
+      ],
+      "pauseAfter": 2
     },
     {
       "id": "twain-saddle",
@@ -851,10 +858,10 @@
   "thumbnail": {
     "texts": [
       "SLOW YOU DOWN?!",
-      "BLAME MY CATS"
+      "I AM YELLING!"
     ],
     "pose": "oops",
     "emotion": "surprised",
-    "prop": "cat-on-typewriter"
+    "prop": "twain-yelling"
   }
 }

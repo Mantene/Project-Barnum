@@ -38,6 +38,21 @@ describe('pauses before scenes', () => {
   });
 });
 
+describe('pauses after scenes', () => {
+  it('holds a scene on screen after its narration, before the next scene starts', () => {
+    const t = buildTimeline([scene('a', 2), scene('b', 3)], 30, 0.35, [], 0, [1.5, 0]);
+    const plain = buildTimeline([scene('a', 2), scene('b', 3)]);
+    expect(t.scenes[1].audioStartFrame).toBe(plain.scenes[1].audioStartFrame + 45);
+    expect(t.scenes[0].durationFrames).toBe(plain.scenes[0].durationFrames + 45);
+    expect(t.totalFrames).toBe(plain.totalFrames + 45);
+  });
+
+  it('holds the last scene too', () => {
+    const t = buildTimeline([scene('a', 2)], 30, 0.35, [], 0, [2]);
+    expect(t.totalFrames).toBe(buildTimeline([scene('a', 2)]).totalFrames + 60);
+  });
+});
+
 describe('outro', () => {
   it('appends a 20 s outro after the tail; the last scene ends where it starts', () => {
     const t = buildTimeline([scene('a', 2), scene('b', 3)], 30, 0.35, [], 20);

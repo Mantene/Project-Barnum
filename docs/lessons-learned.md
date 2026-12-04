@@ -49,6 +49,15 @@ after every episode. New mistakes are welcome; repeats are not.
    - **Next time:** in the contact sheet, read every kinetic line letter by letter to its last character.
 8c. **The Short silently drops scenes past 58 s (episode 005).** `shortPlan` keeps whole scenes in order and stops at the first one that doesn't fit, so the Tiberius punchline vanished. When choosing `short.sceneIds`, add up the scene lengths (`media/episodes/NNN/manifest.json`, timeline) and check `short.mp4`'s duration after rendering.
 
+8c2. **A cue fired on an earlier word (owner, episode 007).**
+   - **What happened:** in "There are three theories. One: … Two: … Three: …", the cue `Three:` matched the "three" in "three theories". Cues ignore case and punctuation, so the "3." label showed first and "2." stayed up through theory three. A beat cued on "Was" ("Was he yelling?") fired at "customer was Mark Twain".
+   - **Fix:** `validate` now warns when a cue is spelled exactly like a later word but matches an earlier one, and says which `occurrence` to set.
+   - **Next time:** treat that warning as a bug. Numbered lists ("One: … Two: … Three:") almost always need `occurrence` on the last item.
+8c3. **Punchlines need a beat of silence and a picture (owner, episode 007).**
+   - The owner replaced a spoken joke ("Was he yelling? He was yelling.") with a picture: Twain in a speech bubble shouting "I AM YELLING, PROFESSOR!" (a nod to a popular book series).
+   - Text kind `speech` draws a comic bubble whose tail points at the right-hand prop slot. `pauseAfter` (up to 3 s) holds a scene after its last word so the gag can be read.
+   - When a joke ends a scene, give it `pauseAfter` of about 2 s. Otherwise the next scene cuts in 0.35 s after the last word.
+
 8d. **The Short ends on a 3 s card (owner, from episode 007):** "See the full episode at" with the channel URL (`config/channel.json`, `youtube`). `shortPlan` reserves its time, so the scenes must fit in 55 s, not 58. Episodes 001–006 were rendered without it.
 
 ### Sound

@@ -1,4 +1,5 @@
-// On-screen text: kinetic (letters pop and collapse), title card, label pill or rubber stamp.
+// On-screen text: kinetic (letters pop and collapse), title card, label pill, rubber stamp, or a
+// speech bubble whose tail points down and right, at a prop in the layout's right-hand slot.
 import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {tokens} from '../brand/tokens';
 import {fonts} from '../puppet/fonts';
@@ -22,7 +23,7 @@ function measureDisplay(text: string, size: number): number {
   ctx.font = `800 ${size}px ${fonts.display}`;
   return ctx.measureText(text).width;
 }
-export type TextKind = 'kinetic' | 'title' | 'label' | 'stamp';
+export type TextKind = 'kinetic' | 'title' | 'label' | 'stamp' | 'speech';
 
 export const TextItem: React.FC<{
   kind: TextKind;
@@ -92,6 +93,29 @@ export const TextItem: React.FC<{
           }}
         >
           {content}
+        </div>
+      </div>
+    );
+  }
+  if (kind === 'speech') {
+    // Sized like a title, in a slightly narrower box so the bubble's padding and tail fit.
+    const inner = {...box, w: box.w * 0.78, h: box.h * 0.8};
+    const shake = t < 0.6 ? Math.sin(t * 60) * 2.5 * (1 - t / 0.6) : 0; // a short yell-shudder
+    return (
+      <div style={{...wrap, placeItems: 'start center'}}>
+        <div
+          style={{
+            position: 'relative', fontFamily: fonts.display, fontWeight: 800, fontSize: titleFontSize(content, inner, measureDisplay),
+            lineHeight: TITLE_LINE_HEIGHT, color: tokens.colors.ink, background: '#ffffff', border: `6px solid ${tokens.colors.ink}`,
+            borderRadius: 48, padding: '0.2em 0.6em', textAlign: 'center', maxWidth: box.w * 0.9,
+            transform: `scale(${pop}) rotate(${-2 + shake}deg)`, transformOrigin: '70% 100%',
+          }}
+        >
+          {content}
+          <svg width={90} height={80} viewBox="0 0 90 80" style={{position: 'absolute', left: '68%', top: '100%', marginTop: -6, overflow: 'visible'}}>
+            <path d="M0 0 L60 0 L86 76 Z" fill="#ffffff" stroke={tokens.colors.ink} strokeWidth={6} strokeLinejoin="round" />
+            <rect x={3} y={-8} width={54} height={10} fill="#ffffff" />
+          </svg>
         </div>
       </div>
     );

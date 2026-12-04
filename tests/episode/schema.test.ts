@@ -43,6 +43,26 @@ describe('parseScript', () => {
     expect(errorOf(j)).toContain('occurrence 3');
   });
 
+  it('warns when a cue matches an earlier word than the one it is spelled like', () => {
+    const j = clone();
+    // "Three:" is spelled like the second "three", but occurrence 1 picks the first (007's theories bug).
+    j.scenes[1].narration = 'Three theories. One: joke. Three: oll korrect as a joke.';
+    j.scenes[1].text[0].atWord = 'Three:';
+    const {warnings} = parseScript(j);
+    expect(warnings.join('\n')).toContain('cue "Three:" matches "Three" (word 1)');
+    j.scenes[1].text[0].occurrence = 2;
+    expect(parseScript(j).warnings.join('\n')).not.toContain('cue "Three:"');
+  });
+
+  it('accepts speech bubbles and pauseAfter', () => {
+    const j = clone();
+    j.scenes[0].text.push({atWord: 'come', kind: 'speech', content: 'I AM YELLING!'});
+    j.scenes[0].pauseAfter = 1.5;
+    expect(() => parseScript(j)).not.toThrow();
+    j.scenes[0].pauseAfter = 4;
+    expect(errorOf(j)).toContain('pauseAfter');
+  });
+
   it('checks collapseAt and prop cues too', () => {
     const j = clone();
     j.scenes[1].text[0].collapseAt.atWord = 'nope';

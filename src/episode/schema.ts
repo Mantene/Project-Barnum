@@ -18,7 +18,7 @@ const sceneSchema = z.object({
   ),
   text: z.array(
     cue.extend({
-      kind: z.enum(['kinetic', 'title', 'label', 'stamp']),
+      kind: z.enum(['kinetic', 'title', 'label', 'stamp', 'speech']),
       content: z.string().min(1),
       keep: z.array(z.number().int().nonnegative()).optional(),
       collapseAt: cue.optional(),
@@ -31,6 +31,8 @@ const sceneSchema = z.object({
   ),
   /** Seconds of silence before the narration (a scene-start sound can play in it). */
   pauseBefore: z.number().min(0).max(3).optional(),
+  /** Seconds the scene stays on screen after its narration (lets a punchline land). */
+  pauseAfter: z.number().min(0).max(3).optional(),
   chapter: z.string().optional(),
 });
 
@@ -93,12 +95,22 @@ export function parseScript(
     seen.add(sc.id);
 
     const words = wordsOf(sc.narration);
+    const tokens = sc.narration.split(/\s+/).filter((w) => normWord(w));
     const check = (c: Cue | undefined, what: string) => {
       if (!c) return;
-      const n = words.filter((w) => w === normWord(c.atWord)).length;
       const want = c.occurrence ?? 1;
-      if (n === 0) problems.push(`scene "${sc.id}": ${what} cue word "${c.atWord}" is not in the narration`);
-      else if (want > n) problems.push(`scene "${sc.id}": ${what} cue "${c.atWord}" occurrence ${want}, but it appears ${n} time(s)`);
+      const at = tokens.map((w, i) => (normWord(w) === normWord(c.atWord) ? i : -1)).filter((i) => i >= 0);
+      if (at.length === 0) problems.push(`scene "${sc.id}": ${what} cue word "${c.atWord}" is not in the narration`);
+      else if (want > at.length) problems.push(`scene "${sc.id}": ${what} cue "${c.atWord}" occurrence ${want}, but it appears ${at.length} time(s)`);
+      else {
+        // Matching ignores case and punctuation, so "Three:" also matches the "three" in
+        // "three theories" before it. Warn when the cue is spelled exactly like a later word.
+        const hit = at[want - 1];
+        const later = at.slice(want).find((i) => tokens[i] === c.atWord);
+        if (tokens[hit] !== c.atWord && later !== undefined) {
+          warnings.push(`scene "${sc.id}": ${what} cue "${c.atWord}" matches "${tokens[hit]}" (word ${hit + 1}), not "${tokens[later]}" (word ${later + 1}); set occurrence ${at.indexOf(later) + 1} if you meant the later one`);
+        }
+      }
     };
     sc.beats.forEach((b) => check(b, 'beat'));
     sc.props.forEach((p) => check(p.at, `prop "${p.id}"`));

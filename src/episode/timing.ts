@@ -14,16 +14,18 @@ const TAIL_S = 1.5;
  * Narration for scene i starts at audioStartFrame (after any pauseBefore). Scenes tile the video: each scene's visuals
  * run from its audio start (the first from frame 0) until the next scene's audio starts.
  */
-export function buildTimeline(scenes: VoicedScene[], fps = 30, gapS = 0.35, pausesS: number[] = [], outroS = 0): Timeline {
+export function buildTimeline(scenes: VoicedScene[], fps = 30, gapS = 0.35, pausesS: number[] = [], outroS = 0, holdsS: number[] = []): Timeline {
   const audioStarts: number[] = [];
   const pauses = scenes.map((_, i) => Math.round((pausesS[i] ?? 0) * fps));
+  const holds = scenes.map((_, i) => Math.round((holdsS[i] ?? 0) * fps));
   let f = Math.round(LEAD_S * fps);
   for (const [i, s] of scenes.entries()) {
     f += pauses[i];
     audioStarts.push(f);
-    f += Math.ceil(s.durationS * fps) + Math.round(gapS * fps);
+    f += Math.ceil(s.durationS * fps) + holds[i] + Math.round(gapS * fps);
   }
-  const lastEnd = audioStarts.length ? audioStarts[audioStarts.length - 1] + Math.ceil(scenes[scenes.length - 1].durationS * fps) : 0;
+  const last = scenes.length - 1;
+  const lastEnd = audioStarts.length ? audioStarts[last] + Math.ceil(scenes[last].durationS * fps) + holds[last] : 0;
   const contentFrames = lastEnd + Math.round(TAIL_S * fps);
   const outro = outroS > 0 ? {startFrame: contentFrames, durationFrames: Math.round(outroS * fps)} : null;
   const totalFrames = contentFrames + (outro?.durationFrames ?? 0);
