@@ -435,7 +435,8 @@
         {
           "atWord": "Hilarious",
           "kind": "label",
-          "content": "(for engineers)"
+          "content": "(for engineers)",
+          "occurrence": 2
         }
       ],
       "sfx": [

@@ -97,13 +97,15 @@
         {
           "atWord": "dead",
           "kind": "title",
-          "content": "DEAD PLEDGE"
+          "content": "DEAD PLEDGE",
+          "occurrence": 2
         }
       ],
       "sfx": [
         {
           "atWord": "dead",
-          "id": "stamp"
+          "id": "stamp",
+          "occurrence": 2
         }
       ]
     },
@@ -334,13 +336,15 @@
         {
           "atWord": "dead.",
           "kind": "title",
-          "content": "DEAD."
+          "content": "DEAD.",
+          "occurrence": 2
         }
       ],
       "sfx": [
         {
           "atWord": "dead.",
-          "id": "thud"
+          "id": "thud",
+          "occurrence": 2
         }
       ]
     },

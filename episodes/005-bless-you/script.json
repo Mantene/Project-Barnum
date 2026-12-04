@@ -308,7 +308,8 @@
       "sfx": [
         {
           "atWord": "sneezes.",
-          "id": "sneeze"
+          "id": "sneeze",
+          "occurrence": 2
         },
         {
           "atWord": "rings.",

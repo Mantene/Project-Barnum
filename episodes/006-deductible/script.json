@@ -627,7 +627,8 @@
       "sfx": [
         {
           "atWord": "fish.",
-          "id": "boing"
+          "id": "boing",
+          "occurrence": 3
         }
       ]
     },

@@ -43,7 +43,8 @@
         {
           "atWord": "not.",
           "pose": "point",
-          "emotion": "smug"
+          "emotion": "smug",
+          "occurrence": 2
         },
         {
           "atWord": "Ford.",
@@ -432,7 +433,8 @@
         {
           "atWord": "Is",
           "kind": "title",
-          "content": "IS THIS SO?"
+          "content": "IS THIS SO?",
+          "occurrence": 3
         },
         {
           "atWord": "not",
