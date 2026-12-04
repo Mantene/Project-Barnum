@@ -1,10 +1,10 @@
 // On-screen text: kinetic (letters pop and collapse), title card, label pill, rubber stamp, or a
-// speech bubble whose tail points down and right, at a prop in the layout's right-hand slot.
+// speech bubble whose tail points at the speaker.
 import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {tokens} from '../brand/tokens';
 import {fonts} from '../puppet/fonts';
 import {kineticState} from './kinetic';
-import {kineticFontSize, TITLE_LINE_HEIGHT, titleFontSize} from './titleFit';
+import {kineticFontSize, linesNeeded, TITLE_LINE_HEIGHT, titleFontSize} from './titleFit';
 
 type Box = {x: number; y: number; w: number; h: number};
 
@@ -33,9 +33,11 @@ export const TextItem: React.FC<{
   collapseFrame?: number | null;
   keep?: number[];
   dark?: boolean;
-}> = ({kind, content, box, enterFrame, collapseFrame = null, keep = [], dark = true}) => {
+  /** Speech bubbles: the point (in frame pixels) the tail aims at. */
+  pointAt?: {x: number; y: number};
+}> = ({kind, content, box, enterFrame, collapseFrame = null, keep = [], dark = true, pointAt}) => {
   const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
+  const {fps, width, height} = useVideoConfig();
   if (frame < enterFrame) return null;
   const t = (frame - enterFrame) / fps;
   const pop = spring({frame: frame - enterFrame, fps, config: {damping: 10}});
@@ -98,24 +100,34 @@ export const TextItem: React.FC<{
     );
   }
   if (kind === 'speech') {
-    // Sized like a title, in a slightly narrower box so the bubble's padding and tail fit.
-    const inner = {...box, w: box.w * 0.78, h: box.h * 0.8};
+    // A fixed-width bubble at the top of the text box, so its size is known here and the tail
+    // can be drawn from its bottom edge to `pointAt` (the speaker, usually a prop).
+    const bw = Math.round(box.w * 0.8);
+    const bx = box.x + (box.w - bw) / 2;
+    const border = 6;
+    const size = titleFontSize(content, {w: bw - 2 * border, h: box.h * 0.8}, measureDisplay);
+    const lines = linesNeeded(content, size, bw - 2 * border - 0.8 * size, measureDisplay);
+    const bh = Math.round(lines * TITLE_LINE_HEIGHT * size + 0.4 * size + 2 * border);
+    const base = {x: bx + bw * 0.62, y: box.y + bh - 24}; // inside the bubble, hidden under it
+    const aim = pointAt ?? {x: base.x + 60, y: base.y + 120};
+    const tip = {x: base.x + (aim.x - base.x) * 0.85, y: base.y + (aim.y - base.y) * 0.85}; // stop short of the face
     const shake = t < 0.6 ? Math.sin(t * 60) * 2.5 * (1 - t / 0.6) : 0; // a short yell-shudder
     return (
-      <div style={{...wrap, placeItems: 'start center'}}>
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${pop}) rotate(${shake}deg)`, transformOrigin: `${base.x}px ${box.y + bh}px`}}>
+        <svg width={width} height={height} style={{position: 'absolute', left: 0, top: 0}}>
+          <path
+            d={`M${base.x - 34} ${base.y} L${base.x + 34} ${base.y} L${tip.x} ${tip.y} Z`}
+            fill="#ffffff" stroke={tokens.colors.ink} strokeWidth={border} strokeLinejoin="round"
+          />
+        </svg>
         <div
           style={{
-            position: 'relative', fontFamily: fonts.display, fontWeight: 800, fontSize: titleFontSize(content, inner, measureDisplay),
-            lineHeight: TITLE_LINE_HEIGHT, color: tokens.colors.ink, background: '#ffffff', border: `6px solid ${tokens.colors.ink}`,
-            borderRadius: 48, padding: '0.2em 0.6em', textAlign: 'center', maxWidth: box.w * 0.9,
-            transform: `scale(${pop}) rotate(${-2 + shake}deg)`, transformOrigin: '70% 100%',
+            position: 'absolute', left: bx, top: box.y, width: bw, height: bh, boxSizing: 'border-box', display: 'grid', placeItems: 'center',
+            fontFamily: fonts.display, fontWeight: 800, fontSize: size, lineHeight: TITLE_LINE_HEIGHT, color: tokens.colors.ink,
+            background: '#ffffff', border: `${border}px solid ${tokens.colors.ink}`, borderRadius: 48, padding: '0.2em 0.4em', textAlign: 'center',
           }}
         >
           {content}
-          <svg width={90} height={80} viewBox="0 0 90 80" style={{position: 'absolute', left: '68%', top: '100%', marginTop: -6, overflow: 'visible'}}>
-            <path d="M0 0 L60 0 L86 76 Z" fill="#ffffff" stroke={tokens.colors.ink} strokeWidth={6} strokeLinejoin="round" />
-            <rect x={3} y={-8} width={54} height={10} fill="#ffffff" />
-          </svg>
         </div>
       </div>
     );

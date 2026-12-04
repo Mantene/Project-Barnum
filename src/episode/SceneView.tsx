@@ -79,6 +79,8 @@ export const SceneView: React.FC<{
           collapseFrame={current.collapse}
           keep={current.keep}
           dark={dark}
+          // The speaker is the prop in the right-hand slot; aim at the top of it (a head, usually).
+          pointAt={{x: layout.propSlots.right.x + layout.propSlots.right.size * 0.5, y: layout.propSlots.right.y + layout.propSlots.right.size * 0.08}}
         />
       )}
       <Sequence from={audioOffset} layout="none">
