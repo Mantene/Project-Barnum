@@ -29,7 +29,7 @@ after every episode. New mistakes are welcome; repeats are not.
      - The lock is the scarf tails, waistcoat and belly only, grown through the black outline around them. The edit repaints the whole jacket, and the join lies on the waistcoat's outline.
      - The current sprite goes in as a second image, so the approved gesture is kept. Editing the sprite itself lost the raised wing. Editing the master alone changed the gestures.
      - `matchTweed` pulls the repainted tweed back to the master's colours. Whole-jacket edits drift darker or lighter and flatter, which would flash on every pose change.
-     - About $0.07 per pose. Episodes 001–005 keep the old sprites.
+     - About $0.07 per pose. The December 2026 re-renders of 002–005 use the new sprites; only 001 still has the old ones.
    - **Next time:**
      - A new raised-arm pose goes through `puppet-regen-poses.ts`. Its compare sheet (old, new, mirrored) and the zooms at the belly edges come first.
      - The lock follows colours, so growing it into anything but outline pixels leaves cut-off slivers of feather. That happened twice before the growth was limited.
@@ -58,7 +58,7 @@ after every episode. New mistakes are welcome; repeats are not.
    - Text kind `speech` draws a comic bubble whose tail points at the right-hand prop slot. `pauseAfter` (up to 3 s) holds a scene after its last word so the gag can be read.
    - When a joke ends a scene, give it `pauseAfter` of about 2 s. Otherwise the next scene cuts in 0.35 s after the last word.
 
-8d. **The Short ends on a 3 s card (owner, from episode 007):** "See the full episode at" with the channel URL (`config/channel.json`, `youtube`). `shortPlan` reserves its time, so the scenes must fit in 55 s, not 58. Episodes 001–006 were rendered without it.
+8d. **The Short ends on a 3 s card (owner, from episode 007):** "See the full episode at" with the channel URL (`config/channel.json`, `youtube`). `shortPlan` reserves its time, so the scenes must fit in 55 s, not 58. Only the 002, 003 and 007 Shorts have it; the other Shorts were rendered before it.
 
 ### Sound
 
