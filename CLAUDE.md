@@ -22,7 +22,7 @@ Claude produces each episode end to end; the owner approves the script and the f
 - Run scripts with `npm run script …`. It sets the proxy env, and Node's fetch ignores the proxy without it.
 - API keys are proxy-injected. Send the literal `proxy-injected`, and never write real keys anywhere.
 - Budgets: OpenAI $10 per month (ask before exceeding it), ElevenLabs 121k credits per month. `ledger/` tracks spend, so commit it.
-- Drive connector: at most ~3.1 MB per file. Videos go to the owner through SendUserFile (50 MB worked).
+- Drive connector: at most ~3.1 MB per file. Videos go to the owner through SendUserFile (77 MB worked).
 - Files imported by compositions must be browser-safe: no `node:` imports (see `src/episode/schema.ts`).
 - Remotion is pinned at 4.0.548 and needs zod 4.6.7. Renders use the pre-installed Chromium (`remotion.config.ts`).
 - The owner wants confidence tags ([Certain]/[Likely]/[Guessing]) on claims, and no "Great question", "Absolutely" or similar.
