@@ -263,3 +263,5 @@
 {"ts":"2026-12-03T20:22:16.040Z","service":"openai","amount":0.044158,"unit":"usd","purpose":"ep007-props","episode":"007"}
 {"ts":"2026-12-04T00:41:22.691Z","service":"elevenlabs","amount":269,"unit":"credits","purpose":"ep007-voice","episode":"007"}
 {"ts":"2026-12-04T00:41:47.579Z","service":"openai","amount":0.04431,"unit":"usd","purpose":"ep007-props","episode":"007"}
+{"ts":"2026-12-05T01:20:39.674Z","service":"elevenlabs","amount":326,"unit":"credits","purpose":"ep008-voice","episode":"008"}
+{"ts":"2026-12-05T01:20:44.994Z","service":"elevenlabs","amount":424,"unit":"credits","purpose":"ep008-voice","episode":"008"}
