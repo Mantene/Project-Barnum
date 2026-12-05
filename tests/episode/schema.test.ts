@@ -119,6 +119,13 @@ describe('parseScript', () => {
     expect(parseScript(j).warnings.join('\n')).not.toContain('scene "joke": kinetic-full');
   });
 
+  it('warns when a kinetic-full scene has a prop', () => {
+    const j = clone();
+    expect(parseScript(j).warnings.join('\n')).not.toContain('thin strip');
+    j.scenes[1].props.push({id: 'coin', prompt: 'a gold coin', at: {atWord: j.scenes[1].narration.split(' ')[0]}, position: 'center'});
+    expect(parseScript(j).warnings.join('\n')).toContain('scene "joke": kinetic-full puts props in a thin strip');
+  });
+
   it('allows a scene-start sound with a pause before the narration', () => {
     const j = clone();
     j.scenes[2].pauseBefore = 1.5;

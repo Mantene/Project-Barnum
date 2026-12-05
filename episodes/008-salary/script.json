@@ -401,7 +401,7 @@
     },
     {
       "id": "soldier",
-      "layout": "kinetic-full",
+      "layout": "prop-full",
       "background": "teal",
       "chapter": "The soldier twist",
       "narration": "But here's the twist. If any worker really is named after their pay, it's the soldier. Soldier comes from solidus, a Roman gold coin. And in French, a soldier's pay is still called his solde. Soldiers were named after their money. It just wasn't salt.",

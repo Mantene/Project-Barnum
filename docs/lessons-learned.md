@@ -57,6 +57,7 @@ after every episode. New mistakes are welcome; repeats are not.
    - The owner replaced a spoken joke ("Was he yelling? He was yelling.") with a picture: Twain in a speech bubble shouting "I AM YELLING, PROFESSOR!" (a nod to a popular book series).
    - Text kind `speech` draws a comic bubble whose tail points at the right-hand prop slot. `pauseAfter` (up to 3 s) holds a scene after its last word so the gag can be read.
    - When a joke ends a scene, give it `pauseAfter` of about 2 s. Otherwise the next scene cuts in 0.35 s after the last word.
+8c4. **Props in `kinetic-full` render tiny (episode 008, caught in QA).** That layout gives props only the strip above the text box (about 20% of the frame), so the gold solidus showed as a coin-sized dot in an empty teal screen. Validation now warns. Use `prop-full` for a host-less scene with a prop; keep `kinetic-full` for text only.
 
 8d. **The Short ends on a 3 s card (owner, from episode 007):** "See the full episode at" with the channel URL (`config/channel.json`, `youtube`). `shortPlan` reserves its time, so the scenes must fit in 55 s, not 58. Only the 002, 003 and 007 Shorts have it; the other Shorts were rendered before it.
 

@@ -125,6 +125,9 @@ export function parseScript(
       const starts = first.some((c) => (c.occurrence ?? 1) === 1 && words.indexOf(normWord(c.atWord)) <= 1);
       if (!starts) warnings.push(`scene "${sc.id}": ${sc.layout} has no host, so cue its first text or prop on the first or second word to avoid an empty screen`);
     }
+    if (sc.layout === 'kinetic-full' && sc.props.length > 0) {
+      warnings.push(`scene "${sc.id}": kinetic-full puts props in a thin strip above the text, so they render tiny; use prop-full for a scene with a prop`);
+    }
     const digits = sc.narration.match(/\d[\d,.]*/g);
     if (digits) warnings.push(`scene "${sc.id}": digits ${digits.join(', ')} — spell numbers out so the voice and lip-sync match`);
   }
