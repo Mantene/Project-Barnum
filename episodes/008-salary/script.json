@@ -42,6 +42,10 @@
       "url": "https://en.wiktionary.org/wiki/soldier"
     },
     {
+      "label": "Online Etymology Dictionary, \"wage\" and \"salary\"",
+      "url": "https://www.etymonline.com/word/wage"
+    },
+    {
       "label": "Wiktionary, \"wage\"",
       "url": "https://en.wiktionary.org/wiki/wage"
     },
@@ -400,7 +404,7 @@
       "layout": "kinetic-full",
       "background": "teal",
       "chapter": "The soldier twist",
-      "narration": "But here's the twist. If any worker really is named after their pay, it's the soldier. Soldier comes from solidus, a Roman gold coin. Soldiers were named after their money. It just wasn't salt.",
+      "narration": "But here's the twist. If any worker really is named after their pay, it's the soldier. Soldier comes from solidus, a Roman gold coin. And in French, a soldier's pay is still called his solde. Soldiers were named after their money. It just wasn't salt.",
       "beats": [],
       "props": [
         {
@@ -423,6 +427,11 @@
           "kind": "kinetic",
           "content": "SOLIDUS → SOLDIER",
           "occurrence": 2
+        },
+        {
+          "atWord": "French,",
+          "kind": "label",
+          "content": "French: solde = a soldier's pay"
         },
         {
           "atWord": "just",
