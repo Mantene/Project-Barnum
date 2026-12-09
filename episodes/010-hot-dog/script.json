@@ -1,0 +1,1076 @@
+{
+  "number": 10,
+  "slug": "hot-dog",
+  "title": "Why is it called a hot dog?",
+  "series": "words",
+  "music": "thatched-villagers-v2",
+  "sources": [
+    {
+      "label": "Snopes, \"Etymology of Hot Dog\" (David Mikkelson, 2001)",
+      "url": "https://www.snopes.com/fact-check/hot-dog/"
+    },
+    {
+      "label": "National Hot Dog and Sausage Council, \"Hot Dog History\"",
+      "url": "https://www.hot-dog.org/culture/hot-dog-history"
+    },
+    {
+      "label": "Oxford English Dictionary, \"hot dog, n., adj., & int.\"",
+      "url": "https://www.oed.com/dictionary/hot-dog_n"
+    },
+    {
+      "label": "Online Etymology Dictionary, \"hot dog\"",
+      "url": "https://www.etymonline.com/word/hot%20dog"
+    },
+    {
+      "label": "Online Etymology Dictionary, \"frankfurter\"",
+      "url": "https://www.etymonline.com/word/frankfurter"
+    },
+    {
+      "label": "Merriam-Webster, \"hot dog\"",
+      "url": "https://www.merriam-webster.com/dictionary/hot%20dog"
+    },
+    {
+      "label": "Sep. Winner, \"Der Deitcher's Dog\" (Philadelphia, 1864)",
+      "url": "https://en.wikipedia.org/wiki/Septimus_Winner"
+    },
+    {
+      "label": "Wikipedia, \"Hot dog\"",
+      "url": "https://en.wikipedia.org/wiki/Hot_dog"
+    },
+    {
+      "label": "Wikipedia, \"Dog Factory\"",
+      "url": "https://en.wikipedia.org/wiki/Dog_Factory"
+    },
+    {
+      "label": "Wikipedia, \"Nathan's Famous\"",
+      "url": "https://en.wikipedia.org/wiki/Nathan%27s_Famous"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cold-open",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "The famous story",
+      "narration": "The hot dog! Named, as everyone knows, by a cartoonist. Nineteen oh-one, a baseball game in New York. A vendor shouts: get your red-hot dachshund sausages! The cartoonist draws a little dachshund in a bun, can't spell dachshund, and writes hot dog instead. Lovely story. One small problem. Nobody has ever found the cartoon.",
+      "beats": [
+        {
+          "atWord": "The",
+          "pose": "hotdog",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Named,",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Nineteen",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "vendor",
+          "pose": "explain",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "draws",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "spell",
+          "pose": "oops",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "Lovely",
+          "pose": "hotdog",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "problem.",
+          "pose": "shrug",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Nobody",
+          "pose": "point",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "dachshund-bun",
+          "prompt": "a cheerful cartoon dachshund lying inside a long hot dog bun like a sausage, with a wavy stripe of yellow mustard across its back",
+          "at": {
+            "atWord": "draws"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "The",
+          "kind": "label",
+          "content": "the famous story"
+        },
+        {
+          "atWord": "vendor",
+          "kind": "title",
+          "content": "\"RED-HOT DACHSHUND SAUSAGES!\""
+        },
+        {
+          "atWord": "spell",
+          "kind": "kinetic",
+          "content": "DACHSUND? DASHHUND?"
+        },
+        {
+          "atWord": "instead.",
+          "kind": "kinetic",
+          "content": "HOT DOG"
+        },
+        {
+          "atWord": "Nobody",
+          "kind": "stamp",
+          "content": "NO CARTOON"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "record-scratch",
+          "atWord": "problem."
+        },
+        {
+          "id": "stamp",
+          "atWord": "Nobody"
+        }
+      ],
+      "pauseAfter": 1.5
+    },
+    {
+      "id": "no-cartoon",
+      "layout": "host-right",
+      "background": "teal",
+      "chapter": "The missing cartoon",
+      "narration": "Snopes rates the story false. The National Hot Dog and Sausage Council, which is a real thing, says historians have never found the cartoon. Maybe it never existed, they suggest. Or maybe it's buried deep in the maze of the Pentagon. Their own hot dog historian's verdict: forget about it.",
+      "beats": [
+        {
+          "atWord": "Snopes",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "National",
+          "pose": "explain",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "real",
+          "pose": "shrug",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "never",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Pentagon.",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "verdict:",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "forget",
+          "pose": "shrug",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "pentagon-file",
+          "prompt": "a cardboard archive box stamped with a big red question mark, overflowing with old yellowed newspaper cartoons",
+          "at": {
+            "atWord": "Pentagon."
+          },
+          "position": "left"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Snopes",
+          "kind": "stamp",
+          "content": "FALSE"
+        },
+        {
+          "atWord": "National",
+          "kind": "label",
+          "content": "the National Hot Dog and Sausage Council"
+        },
+        {
+          "atWord": "real",
+          "kind": "label",
+          "content": "(a real thing)"
+        },
+        {
+          "atWord": "Pentagon.",
+          "kind": "label",
+          "content": "\"the maze of the Pentagon\""
+        },
+        {
+          "atWord": "forget",
+          "kind": "title",
+          "content": "\"FORGET ABOUT IT\""
+        }
+      ],
+      "sfx": [
+        {
+          "id": "stamp",
+          "atWord": "Snopes"
+        },
+        {
+          "id": "thud",
+          "atWord": "Pentagon."
+        }
+      ],
+      "pauseAfter": 1.2
+    },
+    {
+      "id": "too-late",
+      "layout": "host-left",
+      "background": "navy",
+      "chapter": "Too late by years",
+      "narration": "And the dates don't work. The cartoonist, Tad Dorgan, is first known to have written hot dog in nineteen oh-six. The word was in an Indiana newspaper in eighteen eighty-four, where even the innocent wienerwurst man would be barred from dispensing hot dog on the street corner. Not a hot dog. Hot dog. Like ham.",
+      "beats": [
+        {
+          "atWord": "And",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Dorgan,",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Indiana",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "barred",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "Not",
+          "pose": "point",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "ham.",
+          "pose": "shrug",
+          "emotion": "smug"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Dorgan,",
+          "kind": "label",
+          "content": "Tad Dorgan's first \"hot dog\": 1906"
+        },
+        {
+          "atWord": "eighteen",
+          "kind": "kinetic",
+          "content": "1884"
+        },
+        {
+          "atWord": "barred",
+          "kind": "label",
+          "content": "Evansville Daily Courier, 1884"
+        },
+        {
+          "atWord": "dispensing",
+          "kind": "title",
+          "content": "\"DISPENSING HOT DOG\""
+        },
+        {
+          "atWord": "ham.",
+          "kind": "stamp",
+          "content": "LIKE HAM"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "ding",
+          "atWord": "eighteen"
+        },
+        {
+          "id": "boing",
+          "atWord": "ham."
+        }
+      ],
+      "pauseAfter": 1.2
+    },
+    {
+      "id": "the-song",
+      "layout": "host-right",
+      "background": "paper",
+      "chapter": "Made with dog",
+      "narration": "So why dog? Because people joked, rather darkly, about what went into sausages. In eighteen sixty-four, Septimus Winner published a comic song. You know its first verse, in a later form: oh where, oh where has my little dog gone? Verse four answers the question. The sausage, it says, is made with dog. And with horse. Ah.",
+      "beats": [
+        {
+          "atWord": "So",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "darkly,",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "Septimus",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "oh",
+          "pose": "hotdog",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Verse",
+          "pose": "point",
+          "emotion": "neutral",
+          "occurrence": 2
+        },
+        {
+          "atWord": "dog.",
+          "pose": "oops",
+          "emotion": "surprised",
+          "occurrence": 3
+        },
+        {
+          "atWord": "horse.",
+          "pose": "oops",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "Ah.",
+          "pose": "shrug",
+          "emotion": "flustered"
+        }
+      ],
+      "props": [
+        {
+          "id": "sheet-music",
+          "prompt": "an old Victorian sheet of piano music with notes on the staves and a small sketch of a puzzled little dog in the corner, no lettering",
+          "at": {
+            "atWord": "Septimus"
+          },
+          "position": "left"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "So",
+          "kind": "label",
+          "content": "so why \"dog\"?"
+        },
+        {
+          "atWord": "Septimus",
+          "kind": "label",
+          "content": "Sep. Winner, \"Der Deitcher's Dog\", 1864"
+        },
+        {
+          "atWord": "where,",
+          "kind": "title",
+          "content": "\"OH WHERE, OH WHERE...\""
+        },
+        {
+          "atWord": "Verse",
+          "kind": "label",
+          "content": "verse 4: \"Dey makes um mit dog und dey makes em mit horse\"",
+          "occurrence": 2
+        }
+      ],
+      "sfx": [
+        {
+          "id": "ding",
+          "atWord": "oh"
+        },
+        {
+          "id": "record-scratch",
+          "atWord": "Verse",
+          "occurrence": 2
+        }
+      ],
+      "pauseAfter": 1.8
+    },
+    {
+      "id": "hot-pup",
+      "layout": "host-left",
+      "background": "teal",
+      "chapter": "Hot pup!",
+      "narration": "Twenty years later, the joke was a street cry. Eighteen eighty-six, Nashville: hot stuff, hot pup, hot dog, sings out the wiener wurst fiend. And in eighteen ninety-two, in New Jersey, the hot dog was quickly inserted in a gash in a roll. A bun. Nine years before that baseball game.",
+      "beats": [
+        {
+          "atWord": "Twenty",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Nashville:",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "pup,",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "fiend.",
+          "pose": "shrug",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "New",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "gash",
+          "pose": "hotdog",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Nine",
+          "pose": "point",
+          "emotion": "smug"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Nashville:",
+          "kind": "label",
+          "content": "Nashville Tennessean, 1886"
+        },
+        {
+          "atWord": "pup,",
+          "kind": "kinetic",
+          "content": "HOT PUP!"
+        },
+        {
+          "atWord": "fiend.",
+          "kind": "label",
+          "content": "\"the wiener wurst fiend\""
+        },
+        {
+          "atWord": "New",
+          "kind": "label",
+          "content": "Paterson Daily Press, 1892"
+        },
+        {
+          "atWord": "gash",
+          "kind": "title",
+          "content": "\"A GASH IN A ROLL\""
+        },
+        {
+          "atWord": "Nine",
+          "kind": "stamp",
+          "content": "9 YEARS EARLY"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "pop",
+          "atWord": "pup,"
+        },
+        {
+          "id": "stamp",
+          "atWord": "Nine"
+        }
+      ]
+    },
+    {
+      "id": "kennel-club",
+      "layout": "host-right",
+      "background": "paper",
+      "chapter": "The Kennel Club",
+      "narration": "Students loved it. At Yale, the lunch carts were dog wagons, and one was nicknamed the Kennel Club. In eighteen ninety-five, the Yale Record printed a poem. 'Tis dogs' delight to bark and bite, thus does the adage run. But I delight to bite the dog, when placed inside a bun.",
+      "beats": [
+        {
+          "atWord": "Students",
+          "pose": "explain",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Yale,",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Kennel",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "poem.",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "But",
+          "pose": "hotdog",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "bun.",
+          "pose": "hotdog",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "dog-wagon",
+          "prompt": "a small 1890s horse-drawn lunch wagon with a striped awning and a lantern, with a little wooden sign reading KENNEL CLUB",
+          "at": {
+            "atWord": "Kennel"
+          },
+          "position": "left"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Yale,",
+          "kind": "label",
+          "content": "Yale, 1894: \"dog wagons\""
+        },
+        {
+          "atWord": "Kennel",
+          "kind": "kinetic",
+          "content": "THE KENNEL CLUB"
+        },
+        {
+          "atWord": "poem.",
+          "kind": "label",
+          "content": "The Yale Record, 5 October 1895"
+        },
+        {
+          "atWord": "But",
+          "kind": "title",
+          "content": "\"I DELIGHT TO BITE THE DOG\""
+        }
+      ],
+      "sfx": [
+        {
+          "id": "paper-rustle",
+          "atWord": "poem."
+        }
+      ],
+      "pauseAfter": 1.5
+    },
+    {
+      "id": "dog-factory",
+      "layout": "host-left",
+      "background": "navy",
+      "chapter": "Dogs made while you wait",
+      "narration": "By nineteen oh-four, the joke was in the movies. In Edison's Dog Factory, two inventors feed strings of sausages into a machine, and out come live dogs. One dachshund barks too much, so back into sausage he goes. The sign on the wall: dogs made while you wait.",
+      "beats": [
+        {
+          "atWord": "By",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Edison's",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "sausages",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "live",
+          "pose": "triumph",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "dachshund",
+          "pose": "oops",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "sign",
+          "pose": "point",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "dog-machine",
+          "prompt": "a big silly cartoon wooden machine with a hand crank and brass funnels, a string of sausages going in one side and a happy little terrier trotting out the other, no lettering",
+          "at": {
+            "atWord": "sausages"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Edison's",
+          "kind": "label",
+          "content": "Edison, Dog Factory, 1904"
+        },
+        {
+          "atWord": "live",
+          "kind": "kinetic",
+          "content": "SAUSAGE IN, DOG OUT"
+        },
+        {
+          "atWord": "sign",
+          "kind": "title",
+          "content": "\"DOGS MADE WHILE YOU WAIT\""
+        }
+      ],
+      "sfx": [
+        {
+          "id": "whoosh",
+          "atWord": "live"
+        },
+        {
+          "id": "boing",
+          "atWord": "back"
+        }
+      ],
+      "pauseAfter": 1.5
+    },
+    {
+      "id": "damage-control",
+      "layout": "host-right",
+      "background": "teal",
+      "chapter": "Damage control",
+      "narration": "Not everyone laughed. In nineteen twelve, Table Talk printed a boy asking, are we having hot dog for supper? His mother: please don't say hot dog at the table, it makes me sick. Four years later, Nathan's opened on Coney Island, and the story goes that it had men in surgeon's smocks eat there, to show the meat was safe.",
+      "beats": [
+        {
+          "atWord": "Not",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "boy",
+          "pose": "hotdog",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "mother:",
+          "pose": "oops",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "sick.",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "Nathan's",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "surgeon's",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "safe.",
+          "pose": "shrug",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "surgeons",
+          "prompt": "two cartoon men in white surgeon's smocks and caps eating hot dogs at a little striped seaside food stand",
+          "at": {
+            "atWord": "surgeon's"
+          },
+          "position": "left"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Not",
+          "kind": "label",
+          "content": "Table Talk, 1912"
+        },
+        {
+          "atWord": "please",
+          "kind": "label",
+          "content": "\"please don't say hot dog at the table\""
+        },
+        {
+          "atWord": "sick.",
+          "kind": "title",
+          "content": "\"IT MAKES ME SICK\""
+        },
+        {
+          "atWord": "Nathan's",
+          "kind": "label",
+          "content": "Nathan's, Coney Island, 1916"
+        },
+        {
+          "atWord": "safe.",
+          "kind": "stamp",
+          "content": "DOCTOR APPROVED"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "crowd-gasp",
+          "atWord": "sick."
+        }
+      ],
+      "pauseAfter": 1.5
+    },
+    {
+      "id": "show-off",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "Hot dog!",
+      "narration": "And the word kept going. In eighteen ninety-four, a hot dog was a flashy dresser. A nineteen hundred list of college slang gives four meanings: someone very good at things, a hot sausage, a hard student, and a conceited person. The sausage came second. By nineteen oh-six, hot dog was a cheer. Even P. G. Wodehouse used it: Hot dog! Tell me more.",
+      "beats": [
+        {
+          "atWord": "And",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "flashy",
+          "pose": "triumph",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "college",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "sausage,",
+          "pose": "hotdog",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "conceited",
+          "pose": "point",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "second.",
+          "pose": "shrug",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "cheer.",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Wodehouse",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Tell",
+          "pose": "hotdog",
+          "emotion": "happy"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "flashy",
+          "kind": "label",
+          "content": "1894: a flashy dresser"
+        },
+        {
+          "atWord": "college",
+          "kind": "label",
+          "content": "Dialect Notes, 1900"
+        },
+        {
+          "atWord": "very",
+          "kind": "kinetic",
+          "content": "1. VERY GOOD AT THINGS"
+        },
+        {
+          "atWord": "sausage,",
+          "kind": "kinetic",
+          "content": "2. A HOT SAUSAGE"
+        },
+        {
+          "atWord": "student,",
+          "kind": "kinetic",
+          "content": "3. A HARD STUDENT"
+        },
+        {
+          "atWord": "conceited",
+          "kind": "kinetic",
+          "content": "4. A CONCEITED PERSON"
+        },
+        {
+          "atWord": "Wodehouse",
+          "kind": "label",
+          "content": "P. G. Wodehouse, Right Ho, Jeeves, 1934"
+        },
+        {
+          "atWord": "Hot",
+          "kind": "title",
+          "content": "\"HOT DOG! TELL ME MORE.\"",
+          "occurrence": 4
+        }
+      ],
+      "sfx": [
+        {
+          "id": "ding",
+          "atWord": "cheer."
+        }
+      ]
+    },
+    {
+      "id": "hotdogging",
+      "layout": "host-right",
+      "background": "navy",
+      "chapter": "Hotdogging",
+      "narration": "In the nineteen sixties, a hot dog was a small surfboard, and the surfers doing tricks on them were hot doggers. Then the skiers took it up. To hotdog: to show off. Like so.",
+      "beats": [
+        {
+          "atWord": "In",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "surfboard,",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "tricks",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "skiers",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "show",
+          "pose": "hotdog",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "Like",
+          "pose": "oops",
+          "emotion": "flustered"
+        }
+      ],
+      "props": [
+        {
+          "id": "surfboard",
+          "prompt": "a short bright yellow 1960s surfboard with a red stripe, standing upright in the sand",
+          "at": {
+            "atWord": "surfboard,"
+          },
+          "position": "left"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "surfboard,",
+          "kind": "label",
+          "content": "1963: a \"hot dog\" board"
+        },
+        {
+          "atWord": "doggers.",
+          "kind": "kinetic",
+          "content": "HOT DOGGERS"
+        },
+        {
+          "atWord": "show",
+          "kind": "stamp",
+          "content": "SHOW-OFF"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "whoosh",
+          "atWord": "Like"
+        },
+        {
+          "id": "thud",
+          "atWord": "so."
+        }
+      ],
+      "pauseAfter": 1.8
+    },
+    {
+      "id": "sign-off",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "Not a dachshund",
+      "narration": "So: not a cartoon, not a dachshund, and, we're assured, not a dog. Just a grim old joke that turned into lunch. As for the frankfurter, it's named after Frankfurt, the ford of the Franks. Not a dog in sight. Hot dog!",
+      "beats": [
+        {
+          "atWord": "So:",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "dachshund,",
+          "pose": "shrug",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "assured,",
+          "pose": "oops",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "lunch.",
+          "pose": "hotdog",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "frankfurter,",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Franks.",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Not",
+          "pose": "shrug",
+          "emotion": "smug",
+          "occurrence": 4
+        },
+        {
+          "atWord": "Hot",
+          "pose": "hotdog",
+          "emotion": "happy"
+        }
+      ],
+      "props": [
+        {
+          "id": "hot-dog",
+          "prompt": "a single classic hot dog in a soft golden bun with a wavy stripe of yellow mustard, on a small paper tray",
+          "at": {
+            "atWord": "lunch."
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "So:",
+          "kind": "label",
+          "content": "the verdict"
+        },
+        {
+          "atWord": "cartoon,",
+          "kind": "stamp",
+          "content": "NOT A CARTOON"
+        },
+        {
+          "atWord": "Frankfurt,",
+          "kind": "label",
+          "content": "Frankfurt: \"the ford of the Franks\""
+        },
+        {
+          "atWord": "Hot",
+          "kind": "title",
+          "content": "HOT DOG!"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "ding",
+          "atWord": "Hot"
+        }
+      ],
+      "pauseAfter": 2.0
+    },
+    {
+      "id": "dismissed",
+      "layout": "host-left",
+      "background": "chalkboard",
+      "narration": "Class dismissed. And if anyone tells you the cartoon story, tell them, with respect: forget about it.",
+      "beats": [
+        {
+          "atWord": "Class",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "anyone",
+          "pose": "point",
+          "emotion": "smug"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Class",
+          "kind": "title",
+          "content": "CLASS DISMISSED"
+        },
+        {
+          "atWord": "forget",
+          "kind": "label",
+          "content": "...forget about it"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "school-bell",
+          "atSceneStart": true
+        }
+      ],
+      "pauseBefore": 1.7
+    }
+  ],
+  "short": {
+    "sceneIds": [
+      "cold-open",
+      "no-cartoon"
+    ],
+    "hook": "Named by a cartoonist who couldn't spell \"dachshund\"? Let's check."
+  },
+  "outro": {
+    "mutter": "Is a hot dog a sandwich? Merriam-Webster says yes. The Sausage Council says no. Oh dear, I'm late again. Now, where did I put my lunch?"
+  },
+  "thumbnail": {
+    "texts": [
+      "HOT... DOG?!",
+      "NOT A DACHSHUND"
+    ],
+    "pose": "hotdog",
+    "emotion": "surprised",
+    "prop": "dachshund-bun"
+  }
+}

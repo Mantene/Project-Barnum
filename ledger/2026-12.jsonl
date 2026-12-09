@@ -311,3 +311,4 @@
 {"ts":"2026-12-09T21:38:34.938Z","service":"openai","amount":0.044198,"unit":"usd","purpose":"ep009-props","episode":"009"}
 {"ts":"2026-12-09T21:38:53.429Z","service":"openai","amount":0.04415,"unit":"usd","purpose":"ep009-props","episode":"009"}
 {"ts":"2026-12-09T21:39:11.365Z","service":"openai","amount":0.044142,"unit":"usd","purpose":"ep009-props","episode":"009"}
+{"ts":"2026-12-09T22:01:15.905Z","service":"openai","amount":0.068688,"unit":"usd","purpose":"puppet-poses-v2"}
