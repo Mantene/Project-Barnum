@@ -15,8 +15,8 @@ const render = (p: Props) => renderToStaticMarkup(<Professor {...p} />);
 const srcs = (html: string) => [...html.matchAll(/src="([^"]+)"/g)].map((m) => m[1]);
 
 describe('Professor (painted cut-out puppet)', () => {
-  it('has the seven poses', () => {
-    expect(POSES).toEqual(['neutral', 'explain', 'point', 'triumph', 'oops', 'shrug', 'think']);
+  it('has the eight poses', () => {
+    expect(POSES).toEqual(['neutral', 'explain', 'point', 'triumph', 'oops', 'shrug', 'think', 'toast']);
     expect(Object.keys(poses).sort()).toEqual([...POSES].sort());
   });
 

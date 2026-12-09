@@ -46,5 +46,13 @@
   "sneeze": {
     "prompt": "A single soft, polite, comedic cartoon sneeze, a light 'achoo', dry and gentle, not wet or gross, not loud",
     "durationSeconds": 1.0
+  },
+  "glass-clink": {
+    "prompt": "Two crystal wine glasses clinked together once in a toast, a clear bright ring that fades gently, close and soft",
+    "durationSeconds": 1.2
+  },
+  "glass-break": {
+    "prompt": "A single wine glass clinked a little too hard and shattering, a short comedic tinkle of glass, soft, not harsh or loud",
+    "durationSeconds": 1.0
   }
 }

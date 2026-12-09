@@ -1,0 +1,1104 @@
+{
+  "number": 9,
+  "slug": "clink",
+  "title": "Why do we clink glasses?",
+  "series": "things",
+  "music": "thingamajig",
+  "sources": [
+    {
+      "label": "Snopes, \"Why Do We Clink Wine Glasses?\" (Barbara Mikkelson, 2007)",
+      "url": "https://www.snopes.com/fact-check/of-drinks-and-clinks/"
+    },
+    {
+      "label": "The Tatler, No. 24 (1709), ed. G. A. Aitken (1899)",
+      "url": "https://www.gutenberg.org/ebooks/13645"
+    },
+    {
+      "label": "Merriam-Webster, \"toast\"",
+      "url": "https://www.merriam-webster.com/dictionary/toast"
+    },
+    {
+      "label": "Online Etymology Dictionary, \"toast\"",
+      "url": "https://www.etymonline.com/word/toast"
+    },
+    {
+      "label": "Oxford English Dictionary, \"toast, v.2\"",
+      "url": "https://www.oed.com/dictionary/toast_v2"
+    },
+    {
+      "label": "B. E., A New Dictionary of the Canting Crew (1699)",
+      "url": "https://www.gutenberg.org/ebooks/75897"
+    },
+    {
+      "label": "Trésor de la langue française informatisé, \"trinquer\"",
+      "url": "https://www.cnrtl.fr/etymologie/trinquer"
+    },
+    {
+      "label": "Richard Kron, The Little Londoner (1907)",
+      "url": "https://archive.org/details/littlelondonerco00kron"
+    },
+    {
+      "label": "Homer, Iliad, tr. Samuel Butler",
+      "url": "https://www.gutenberg.org/ebooks/2199"
+    },
+    {
+      "label": "Shakespeare, The Merry Wives of Windsor",
+      "url": "https://www.gutenberg.org/ebooks/100"
+    },
+    {
+      "label": "Thomas Percy, Five Pieces of Runic Poetry (1763)",
+      "url": "https://archive.org/details/fivepiecesrunic00norwgoog"
+    },
+    {
+      "label": "Wikipedia, \"Clinking glasses\"",
+      "url": "https://en.wikipedia.org/wiki/Clinking_glasses"
+    },
+    {
+      "label": "Wikipedia, \"Vikings\"",
+      "url": "https://en.wikipedia.org/wiki/Vikings"
+    },
+    {
+      "label": "Wiktionary, \"chin-chin\"",
+      "url": "https://en.wiktionary.org/wiki/chin-chin"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cold-open",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "To clinking!",
+      "narration": "To clinking! Invented, as everyone knows, to stop people poisoning each other. You bang your glasses together, the wine sloshes from one glass into the other, and if mine's poisoned, so is yours. Rather clever. Let's try it. Cheers! Well. It certainly sloshes.",
+      "beats": [
+        {
+          "atWord": "To",
+          "pose": "toast",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Invented,",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "bang",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "poisoned,",
+          "pose": "think",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "Let's",
+          "pose": "toast",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Well.",
+          "pose": "oops",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "certainly",
+          "pose": "shrug",
+          "emotion": "flustered"
+        }
+      ],
+      "props": [
+        {
+          "id": "wine-splash",
+          "prompt": "a big cartoon splash of red wine flying out of a broken stemmed wine glass, drops everywhere",
+          "at": {
+            "atWord": "Well."
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "To",
+          "kind": "title",
+          "content": "TO CLINKING!"
+        },
+        {
+          "atWord": "Invented,",
+          "kind": "label",
+          "content": "the famous story"
+        },
+        {
+          "atWord": "sloshes",
+          "kind": "kinetic",
+          "content": "SLOSH!"
+        },
+        {
+          "atWord": "certainly",
+          "kind": "stamp",
+          "content": "IT SLOSHES"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "glass-break",
+          "atWord": "Cheers!"
+        }
+      ],
+      "pauseAfter": 0.6
+    },
+    {
+      "id": "myth-busted",
+      "layout": "host-right",
+      "background": "teal",
+      "chapter": "The poison story",
+      "narration": "One small problem. The fact-checkers at Snopes call that story false. To slosh anything, your glass has to be full to the brim, which wastes the wine and, they say, would likely douse the toasters too. I can confirm. And for most of history, everyone drank from one shared cup. Turning up with your own was the suspicious bit.",
+      "beats": [
+        {
+          "atWord": "One",
+          "pose": "shrug",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Snopes",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "brim,",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "douse",
+          "pose": "oops",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "confirm.",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "shared",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "suspicious",
+          "pose": "point",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "loving-cup",
+          "prompt": "a large two-handled silver loving cup full of wine standing on a wooden tavern table",
+          "at": {
+            "atWord": "shared"
+          },
+          "position": "left"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "One",
+          "kind": "label",
+          "content": "one small problem"
+        },
+        {
+          "atWord": "Snopes",
+          "kind": "label",
+          "content": "Snopes, 2007"
+        },
+        {
+          "atWord": "false.",
+          "kind": "stamp",
+          "content": "FALSE"
+        },
+        {
+          "atWord": "brim,",
+          "kind": "title",
+          "content": "FULL TO THE BRIM?"
+        },
+        {
+          "atWord": "shared",
+          "kind": "label",
+          "content": "one cup for everyone"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "record-scratch",
+          "atWord": "problem."
+        },
+        {
+          "id": "stamp",
+          "atWord": "false."
+        }
+      ]
+    },
+    {
+      "id": "homer",
+      "layout": "host-left",
+      "background": "navy",
+      "chapter": "Older than the clink",
+      "narration": "Another theory says the noise scared off evil spirits. Snopes again: the clink is fairly new, and came long after people stopped chasing demons away with a racket. Drinking to someone's health, though, is ancient. In Homer's Iliad, Odysseus fills his cup and drinks to Achilles. Hail, Achilles! No clink. No splash. A sensible man.",
+      "beats": [
+        {
+          "atWord": "Another",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Snopes",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "ancient.",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Odysseus",
+          "pose": "point",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "Hail,",
+          "pose": "toast",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "No",
+          "pose": "shrug",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "sensible",
+          "pose": "explain",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "greek-cup",
+          "prompt": "an ancient Greek two-handled shallow drinking cup painted in black and terracotta",
+          "at": {
+            "atWord": "Odysseus"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Another",
+          "kind": "label",
+          "content": "theory 2: scaring off evil spirits"
+        },
+        {
+          "atWord": "new,",
+          "kind": "stamp",
+          "content": "TOO NEW"
+        },
+        {
+          "atWord": "Iliad,",
+          "kind": "label",
+          "content": "Homer, Iliad, book 9"
+        },
+        {
+          "atWord": "Hail,",
+          "kind": "title",
+          "content": "\"HAIL, ACHILLES!\""
+        },
+        {
+          "atWord": "clink.",
+          "kind": "stamp",
+          "content": "NO CLINK",
+          "occurrence": 2
+        }
+      ],
+      "sfx": [
+        {
+          "id": "ding",
+          "atWord": "Hail,"
+        }
+      ]
+    },
+    {
+      "id": "real-toast",
+      "layout": "host-right",
+      "background": "paper",
+      "chapter": "Why is it a toast?",
+      "narration": "So why is it called a toast? Because there was toast in it. Falstaff, in Shakespeare: Go fetch me a quart of sack; put a toast in't. A slice of spiced toast, floating in the wine. Toast went in your drink before it went under your butter. And toast shares an old root with thirst, meaning dry. Which is why a good toast is never dry.",
+      "beats": [
+        {
+          "atWord": "So",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Because",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Falstaff,",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "slice",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "butter.",
+          "pose": "shrug",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "thirst,",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "good",
+          "pose": "toast",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "toast-tankard",
+          "prompt": "a pewter tankard of wine with a slice of golden toast floating on top, sprinkled with nutmeg",
+          "at": {
+            "atWord": "slice"
+          },
+          "position": "left"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "So",
+          "kind": "label",
+          "content": "why \"toast\"?"
+        },
+        {
+          "atWord": "Falstaff,",
+          "kind": "label",
+          "content": "Shakespeare, The Merry Wives of Windsor"
+        },
+        {
+          "atWord": "put",
+          "kind": "title",
+          "content": "\"PUT A TOAST IN 'T\""
+        },
+        {
+          "atWord": "butter.",
+          "kind": "stamp",
+          "content": "DRINK FIRST, BREAKFAST LATER"
+        },
+        {
+          "atWord": "thirst,",
+          "kind": "kinetic",
+          "content": "TOAST & THIRST"
+        },
+        {
+          "atWord": "meaning",
+          "kind": "label",
+          "content": "both from a root meaning \"dry\""
+        }
+      ],
+      "sfx": [
+        {
+          "id": "pop",
+          "atWord": "slice"
+        }
+      ]
+    },
+    {
+      "id": "bath",
+      "layout": "host-left",
+      "background": "teal",
+      "chapter": "The toast of Bath",
+      "narration": "Then, in seventeen oh-nine, The Tatler told how a lady became the toast. In the town of Bath, a celebrated beauty was standing in the public bath. An admirer took a glass of the water she stood in, and drank her health. Another fellow, half fuddled, offered to jump in. He didn't care for the liquor, he swore, but he would have the toast.",
+      "beats": [
+        {
+          "atWord": "Then,",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Bath,",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "admirer",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "health.",
+          "pose": "toast",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "fuddled,",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "jump",
+          "pose": "triumph",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "liquor,",
+          "pose": "shrug",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "would",
+          "pose": "point",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "cross-bath",
+          "prompt": "an old stone public bath with steaming water and Georgian columns; a cartoon lady in a white bonnet and bathing gown stands in the water up to her shoulders, and a tipsy cartoon gentleman in a wig wobbles on the edge holding a wine glass",
+          "at": {
+            "atWord": "Bath,"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Then,",
+          "kind": "label",
+          "content": "The Tatler, 1709"
+        },
+        {
+          "atWord": "Bath,",
+          "kind": "label",
+          "content": "the Cross Bath, Bath"
+        },
+        {
+          "atWord": "fuddled,",
+          "kind": "stamp",
+          "content": "HALF FUDDLED"
+        },
+        {
+          "atWord": "would",
+          "kind": "title",
+          "content": "HE'D HAVE THE TOAST"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "whoosh",
+          "atWord": "jump"
+        }
+      ]
+    },
+    {
+      "id": "suspect",
+      "layout": "host-right",
+      "background": "navy",
+      "chapter": "A story about a story",
+      "narration": "Lovely story. Probably made up. Merriam-Webster calls the usual explanation pure speculation, and warns that the Tatler's writers were capable of mixing fact with invention. And the oldest record of toasting in the Oxford English Dictionary, from sixteen ninety-nine, is in a dictionary of thieves' slang. It also defines an old toast as a brisk old fellow. I'll take that.",
+      "beats": [
+        {
+          "atWord": "Lovely",
+          "pose": "toast",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Probably",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "Merriam-Webster",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "invention.",
+          "pose": "think",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "oldest",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "thieves'",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "brisk",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "take",
+          "pose": "toast",
+          "emotion": "smug"
+        }
+      ],
+      "props": [
+        {
+          "id": "thieves-dictionary",
+          "prompt": "an old leather-bound dictionary wearing a black burglar's eye mask",
+          "at": {
+            "atWord": "thieves'"
+          },
+          "position": "left"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Lovely",
+          "kind": "label",
+          "content": "the Bath story"
+        },
+        {
+          "atWord": "Probably",
+          "kind": "stamp",
+          "content": "PROBABLY MADE UP"
+        },
+        {
+          "atWord": "pure",
+          "kind": "title",
+          "content": "\"PURE SPECULATION\""
+        },
+        {
+          "atWord": "oldest",
+          "kind": "label",
+          "content": "Oxford English Dictionary: 1699"
+        },
+        {
+          "atWord": "thieves'",
+          "kind": "label",
+          "content": "A New Dictionary of the Canting Crew"
+        },
+        {
+          "atWord": "brisk",
+          "kind": "kinetic",
+          "content": "OLD-TOAST: A BRISK OLD FELLOW"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "stamp",
+          "atWord": "Probably"
+        }
+      ]
+    },
+    {
+      "id": "trinquer",
+      "layout": "host-left",
+      "background": "chalkboard",
+      "chapter": "Enter the clink",
+      "narration": "So when does the clink turn up in writing? One early sighting is in French. The French for clinking glasses is trinquer, borrowed from the German trinken, to drink. For centuries it just meant drinking. By sixteen ninety, a French dictionary had it meaning: knock your glass against your friend's. Since the eighteen eighties, trinquer has also meant to take the hit. Very efficient language.",
+      "beats": [
+        {
+          "atWord": "So",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "French.",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "trinken,",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "centuries",
+          "pose": "shrug",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "knock",
+          "pose": "toast",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "hit.",
+          "pose": "oops",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "efficient",
+          "pose": "explain",
+          "emotion": "smug"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "So",
+          "kind": "label",
+          "content": "the clink in writing"
+        },
+        {
+          "atWord": "trinquer,",
+          "kind": "kinetic",
+          "content": "TRINQUER"
+        },
+        {
+          "atWord": "trinken,",
+          "kind": "label",
+          "content": "from German trinken, \"to drink\""
+        },
+        {
+          "atWord": "sixteen",
+          "kind": "label",
+          "content": "a French dictionary, 1690"
+        },
+        {
+          "atWord": "hit.",
+          "kind": "stamp",
+          "content": "TO TAKE THE HIT"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "chalk-squeak",
+          "atWord": "trinquer,"
+        },
+        {
+          "id": "glass-clink",
+          "atWord": "knock"
+        },
+        {
+          "id": "thud",
+          "atWord": "hit."
+        }
+      ]
+    },
+    {
+      "id": "foreign-habit",
+      "layout": "prop-full",
+      "background": "teal",
+      "chapter": "A foreign habit",
+      "narration": "The English weren't convinced. A nineteen oh-seven guide to English life, written for foreign learners, put it plainly: Clinking glasses strikes an Englishman as a foreign habit. On the same list: Using toothpicks is shocking. Quite right.",
+      "beats": [],
+      "props": [
+        {
+          "id": "little-londoner",
+          "prompt": "a small old cloth-bound textbook with a bowler hat and a china teacup resting on top of it",
+          "at": {
+            "atWord": "The"
+          },
+          "position": "center"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "The",
+          "kind": "label",
+          "content": "The Little Londoner, 1907"
+        },
+        {
+          "atWord": "foreign",
+          "kind": "title",
+          "content": "\"A FOREIGN HABIT\""
+        },
+        {
+          "atWord": "toothpicks",
+          "kind": "label",
+          "content": "also: \"Using toothpicks is shocking.\""
+        }
+      ],
+      "sfx": [
+        {
+          "id": "record-scratch",
+          "atWord": "foreign"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "layout": "host-right",
+      "background": "paper",
+      "chapter": "So why do we clink?",
+      "narration": "So why do we clink? Honestly, nobody knows. The nicest theory: wine already pleases your eyes, nose, tongue and fingers, so the clink gives your ears a turn. One food historian says it caught on once everyone had a glass of their own, and good glass rings. Old lead crystal rang in F and G sharp, apparently.",
+      "beats": [
+        {
+          "atWord": "So",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "nobody",
+          "pose": "shrug",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "nicest",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "ears",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "historian",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "rings.",
+          "pose": "toast",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "apparently.",
+          "pose": "explain",
+          "emotion": "smug"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "So",
+          "kind": "label",
+          "content": "so... why?"
+        },
+        {
+          "atWord": "nobody",
+          "kind": "stamp",
+          "content": "NOBODY KNOWS"
+        },
+        {
+          "atWord": "nicest",
+          "kind": "label",
+          "content": "the five-senses theory"
+        },
+        {
+          "atWord": "historian",
+          "kind": "label",
+          "content": "Margaret Visser, The Rituals of Dinner"
+        },
+        {
+          "atWord": "F",
+          "kind": "kinetic",
+          "content": "F & G SHARP"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "glass-clink",
+          "atWord": "rings."
+        }
+      ]
+    },
+    {
+      "id": "skal",
+      "layout": "host-left",
+      "background": "navy",
+      "chapter": "Skål is not a skull",
+      "narration": "And the words we shout? Skål, in Scandinavia, means bowl. Not skull. The tale of Vikings drinking from their enemies' skulls comes from a poem about drinking horns, misread in the sixteen hundreds. By seventeen sixty-three, an English version promised: we shall drink beer out of the skulls of our enemies. The horns had gone. The skulls stayed.",
+      "beats": [
+        {
+          "atWord": "And",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "bowl.",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "skull.",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "poem",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "misread",
+          "pose": "shrug",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "promised:",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "horns",
+          "pose": "shrug",
+          "emotion": "smug",
+          "occurrence": 2
+        }
+      ],
+      "props": [
+        {
+          "id": "drinking-horn",
+          "prompt": "a curved Viking drinking horn with a carved silver rim, filled with frothy ale",
+          "at": {
+            "atWord": "poem"
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "Skål,",
+          "kind": "kinetic",
+          "content": "SKÅL = BOWL"
+        },
+        {
+          "atWord": "skull.",
+          "kind": "stamp",
+          "content": "NOT A SKULL"
+        },
+        {
+          "atWord": "misread",
+          "kind": "stamp",
+          "content": "MISTRANSLATED"
+        },
+        {
+          "atWord": "seventeen",
+          "kind": "label",
+          "content": "Thomas Percy, 1763"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "boing",
+          "atWord": "skull."
+        }
+      ]
+    },
+    {
+      "id": "chin-chin",
+      "layout": "host-right",
+      "background": "teal",
+      "chapter": "Chin-chin",
+      "narration": "Chin-chin is even better. It comes from Chinese pidgin English, a polite please, please. Italians now write it cin cin, and hear it as the sound of the clink itself. A word for please, turned into a noise.",
+      "beats": [
+        {
+          "atWord": "Chin-chin",
+          "pose": "explain",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "please,",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Italians",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "clink",
+          "pose": "toast",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "noise.",
+          "pose": "triumph",
+          "emotion": "happy"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Chin-chin",
+          "kind": "kinetic",
+          "content": "CHIN-CHIN"
+        },
+        {
+          "atWord": "please,",
+          "kind": "label",
+          "content": "Chinese pidgin: \"please, please\""
+        },
+        {
+          "atWord": "Italians",
+          "kind": "kinetic",
+          "content": "CIN CIN"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "glass-clink",
+          "atWord": "clink"
+        }
+      ]
+    },
+    {
+      "id": "sign-off",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "Raise a glass",
+      "narration": "So, the poison story? No evidence, and terrible for your trousers. Drinking to each other is ancient, a toast was once real toast, and the clink is a newish habit that nobody can explain. So raise a glass. Gently. Cheers! Well. I'm toast.",
+      "beats": [
+        {
+          "atWord": "So,",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "evidence,",
+          "pose": "shrug",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "ancient,",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "real",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "nobody",
+          "pose": "shrug",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "raise",
+          "pose": "toast",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Gently.",
+          "pose": "toast",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Well.",
+          "pose": "oops",
+          "emotion": "flustered"
+        },
+        {
+          "atWord": "I'm",
+          "pose": "shrug",
+          "emotion": "flustered"
+        }
+      ],
+      "props": [
+        {
+          "id": "broken-glass",
+          "prompt": "a broken stemmed wine glass lying in a small puddle of red wine",
+          "at": {
+            "atWord": "Well."
+          },
+          "position": "right"
+        }
+      ],
+      "text": [
+        {
+          "atWord": "So,",
+          "kind": "label",
+          "content": "the poison story"
+        },
+        {
+          "atWord": "evidence,",
+          "kind": "stamp",
+          "content": "NO EVIDENCE"
+        },
+        {
+          "atWord": "Gently.",
+          "kind": "label",
+          "content": "gently..."
+        },
+        {
+          "atWord": "I'm",
+          "kind": "title",
+          "content": "I'M TOAST"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "glass-clink",
+          "atWord": "Cheers!"
+        },
+        {
+          "id": "glass-break",
+          "atWord": "Well."
+        }
+      ],
+      "pauseAfter": 0.8
+    },
+    {
+      "id": "dismissed",
+      "layout": "host-left",
+      "background": "chalkboard",
+      "narration": "Class dismissed. And if anyone tells you the poison story, take it with a slice of toast.",
+      "beats": [
+        {
+          "atWord": "Class",
+          "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "anyone",
+          "pose": "point",
+          "emotion": "smug"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Class",
+          "kind": "title",
+          "content": "CLASS DISMISSED"
+        },
+        {
+          "atWord": "slice",
+          "kind": "label",
+          "content": "...with a slice of toast"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "school-bell",
+          "atWord": "Class"
+        }
+      ]
+    }
+  ],
+  "short": {
+    "sceneIds": [
+      "cold-open",
+      "myth-busted"
+    ],
+    "hook": "Clinking glasses to prove there's no poison? Let's test it."
+  },
+  "outro": {
+    "mutter": "A brisk old fellow. Brisk! Oh dear, I'm late again. Now, where did I put my glass? Ah. Everywhere."
+  },
+  "thumbnail": {
+    "texts": [
+      "POISON?!",
+      "I'M TOAST"
+    ],
+    "pose": "toast",
+    "emotion": "surprised",
+    "prop": "wine-splash"
+  }
+}
