@@ -68,7 +68,7 @@
       "layout": "host-left",
       "background": "paper",
       "chapter": "To clinking!",
-      "narration": "To clinking! Invented, as everyone knows, to stop people poisoning each other. You bang your glasses together, the wine sloshes from one glass into the other, and if mine's poisoned, so is yours. Rather clever. Let's try it. Cheers! Well. It certainly sloshes.",
+      "narration": "To clinking! Invented, as everyone knows, to stop people poisoning each other. You bang your glasses together, the wine sloshes from one glass into the other, and if mine's poisoned, so is yours. Let's try it. Cheers! Well. It certainly sloshes.",
       "beats": [
         {
           "atWord": "To",
@@ -242,7 +242,7 @@
       "layout": "host-left",
       "background": "navy",
       "chapter": "Older than the clink",
-      "narration": "Another theory says the noise scared off evil spirits. Snopes again: the clink is fairly new, and came long after people stopped chasing demons away with a racket. Drinking to someone's health, though, is ancient. In Homer's Iliad, Odysseus fills his cup and drinks to Achilles. Hail, Achilles! No clink. No splash. A sensible man.",
+      "narration": "Another theory: the noise scared off evil spirits. Snopes again: the clink came long after people stopped chasing demons away with a racket. Drinking to someone's health, though, is ancient. In Homer's Iliad, Odysseus fills his cup and drinks to Achilles. Hail, Achilles! No clink. A sensible man.",
       "beats": [
         {
           "atWord": "Another",
@@ -297,7 +297,7 @@
           "content": "theory 2: scaring off evil spirits"
         },
         {
-          "atWord": "new,",
+          "atWord": "long",
           "kind": "stamp",
           "content": "TOO NEW"
         },
@@ -330,7 +330,7 @@
       "layout": "host-right",
       "background": "paper",
       "chapter": "Why is it a toast?",
-      "narration": "So why is it called a toast? Because there was toast in it. Falstaff, in Shakespeare: Go fetch me a quart of sack; put a toast in't. A slice of spiced toast, floating in the wine. Toast went in your drink before it went under your butter. And toast shares an old root with thirst, meaning dry. Which is why a good toast is never dry.",
+      "narration": "So why is it called a toast? Because there was toast in it. Falstaff, in Shakespeare, orders wine: put a toast in't. A slice of spiced toast, floating in the wine. Toast went in your drink before it went under your butter. And toast shares an old root with thirst, meaning dry. Which is why a good toast is never dry.",
       "beats": [
         {
           "atWord": "So",
@@ -606,7 +606,7 @@
       "layout": "host-left",
       "background": "chalkboard",
       "chapter": "Enter the clink",
-      "narration": "So when does the clink turn up in writing? One early sighting is in French. The French for clinking glasses is trinquer, borrowed from the German trinken, to drink. For centuries it just meant drinking. By sixteen ninety, a French dictionary had it meaning: knock your glass against your friend's. Since the eighteen eighties, trinquer has also meant to take the hit. Very efficient language.",
+      "narration": "So when does the clink turn up in writing? One early sighting is in French. The French for clinking glasses is trinquer, borrowed from the German trinken, to drink. By sixteen ninety, a French dictionary had it meaning: knock your glass against your friend's. Since the eighteen eighties, trinquer has also meant to take the hit. Very efficient language.",
       "beats": [
         {
           "atWord": "So",
@@ -621,11 +621,6 @@
         {
           "atWord": "trinken,",
           "pose": "explain",
-          "emotion": "neutral"
-        },
-        {
-          "atWord": "centuries",
-          "pose": "shrug",
           "emotion": "neutral"
         },
         {
@@ -692,7 +687,7 @@
       "layout": "prop-full",
       "background": "teal",
       "chapter": "A foreign habit",
-      "narration": "The English weren't convinced. A nineteen oh-seven guide to English life, written for foreign learners, put it plainly: Clinking glasses strikes an Englishman as a foreign habit. On the same list: Using toothpicks is shocking. Quite right.",
+      "narration": "The English weren't convinced. A nineteen oh-seven guide to English life put it plainly: Clinking glasses strikes an Englishman as a foreign habit. On the same list: Using toothpicks is shocking. Quite right.",
       "beats": [],
       "props": [
         {
@@ -733,7 +728,7 @@
       "layout": "host-right",
       "background": "paper",
       "chapter": "So why do we clink?",
-      "narration": "So why do we clink? Honestly, nobody knows. The nicest theory: wine already pleases your eyes, nose, tongue and fingers, so the clink gives your ears a turn. One food historian says it caught on once everyone had a glass of their own, and good glass rings. Old lead crystal rang in F and G sharp, apparently.",
+      "narration": "So why do we clink? Honestly, nobody knows. The nicest theory: wine already pleases your eyes, nose, tongue and fingers, so the clink gives your ears a turn. One food historian says it caught on once everyone had a glass of their own, and good glass rings.",
       "beats": [
         {
           "atWord": "So",
@@ -764,11 +759,6 @@
           "atWord": "rings.",
           "pose": "toast",
           "emotion": "happy"
-        },
-        {
-          "atWord": "apparently.",
-          "pose": "explain",
-          "emotion": "smug"
         }
       ],
       "props": [],
@@ -794,9 +784,9 @@
           "content": "Margaret Visser, The Rituals of Dinner"
         },
         {
-          "atWord": "F",
+          "atWord": "own,",
           "kind": "kinetic",
-          "content": "F & G SHARP"
+          "content": "A GLASS OF YOUR OWN"
         }
       ],
       "sfx": [
@@ -890,11 +880,195 @@
       ]
     },
     {
-      "id": "chin-chin",
+      "id": "na-zdorovie",
       "layout": "host-right",
       "background": "teal",
-      "chapter": "Chin-chin",
-      "narration": "Chin-chin is even better. It comes from Chinese pidgin English, a polite please, please. Italians now write it cin cin, and hear it as the sound of the clink itself. A word for please, turned into a noise.",
+      "chapter": "Na zdorovie?",
+      "narration": "Here's a favourite in America: raise a glass to a Russian and say na zdorovie. Russians don't toast with it. It means you're welcome, when someone thanks you for food. Or, sarcastically: go ahead, at your own risk. Its Polish cousin, na zdrowie, really is a toast. It's also what Poles say when you sneeze.",
+      "beats": [
+        {
+          "atWord": "Here's",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Russian",
+          "pose": "toast",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "don't",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "welcome,",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "sarcastically:",
+          "pose": "shrug",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "Polish",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "sneeze.",
+          "pose": "triumph",
+          "emotion": "surprised"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "Here's",
+          "kind": "label",
+          "content": "a favourite in America"
+        },
+        {
+          "atWord": "zdorovie.",
+          "kind": "kinetic",
+          "content": "NA ZDOROVIE!"
+        },
+        {
+          "atWord": "don't",
+          "kind": "stamp",
+          "content": "NOT A TOAST"
+        },
+        {
+          "atWord": "welcome,",
+          "kind": "label",
+          "content": "Russian: \"you're welcome\" (for food)"
+        },
+        {
+          "atWord": "sarcastically:",
+          "kind": "label",
+          "content": "or: \"go ahead, at your own risk\""
+        },
+        {
+          "atWord": "zdrowie,",
+          "kind": "kinetic",
+          "content": "NA ZDROWIE"
+        },
+        {
+          "atWord": "sneeze.",
+          "kind": "stamp",
+          "content": "ALSO: BLESS YOU"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "record-scratch",
+          "atWord": "don't"
+        },
+        {
+          "id": "sneeze",
+          "atWord": "sneeze."
+        }
+      ]
+    },
+    {
+      "id": "bless-you",
+      "layout": "host-left",
+      "background": "paper",
+      "chapter": "Cheers, and bless you",
+      "narration": "In Spanish, salud means both cheers and bless you. In Danish, prosit, Latin for may it be good, is what you say to a sneeze. In German, it's what you say to a beer. Apparently a sneeze and a drink deserve the same good wishes. Sneezes, we covered in episode five.",
+      "beats": [
+        {
+          "atWord": "In",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Spanish,",
+          "pose": "explain",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Danish,",
+          "pose": "point",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "sneeze.",
+          "pose": "oops",
+          "emotion": "surprised"
+        },
+        {
+          "atWord": "beer.",
+          "pose": "toast",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "Apparently",
+          "pose": "shrug",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "episode",
+          "pose": "point",
+          "emotion": "smug"
+        }
+      ],
+      "props": [],
+      "text": [
+        {
+          "atWord": "In",
+          "kind": "label",
+          "content": "cheers... or bless you?"
+        },
+        {
+          "atWord": "salud",
+          "kind": "kinetic",
+          "content": "SALUD!"
+        },
+        {
+          "atWord": "prosit,",
+          "kind": "kinetic",
+          "content": "PROSIT!"
+        },
+        {
+          "atWord": "Latin",
+          "kind": "label",
+          "content": "Latin prosit: \"may it be good\""
+        },
+        {
+          "atWord": "sneeze.",
+          "kind": "label",
+          "content": "Danish: bless you"
+        },
+        {
+          "atWord": "beer.",
+          "kind": "label",
+          "content": "German: cheers"
+        },
+        {
+          "atWord": "episode",
+          "kind": "label",
+          "content": "see episode 5: \"bless you\""
+        }
+      ],
+      "sfx": [
+        {
+          "id": "sneeze",
+          "atWord": "sneeze."
+        },
+        {
+          "id": "glass-clink",
+          "atWord": "beer."
+        }
+      ]
+    },
+    {
+      "id": "dry-cup",
+      "layout": "host-right",
+      "background": "teal",
+      "chapter": "Chin-chin and kanpai",
+      "narration": "Chin-chin comes from Chinese pidgin English: a polite please, please. Italians now write it cin cin, and hear it as the clink itself. The Chinese toast is gan bei, and in Japan it's kanpai: dry the cup. Dry again, just like toast and thirst. And in Georgia, they raise a glass and cry gaumarjos: victory! It can also mean hello.",
       "beats": [
         {
           "atWord": "Chin-chin",
@@ -917,8 +1091,33 @@
           "emotion": "happy"
         },
         {
-          "atWord": "noise.",
+          "atWord": "gan",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "dry",
+          "pose": "point",
+          "emotion": "smug"
+        },
+        {
+          "atWord": "again,",
+          "pose": "think",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "Georgia,",
+          "pose": "explain",
+          "emotion": "neutral"
+        },
+        {
+          "atWord": "victory!",
           "pose": "triumph",
+          "emotion": "happy"
+        },
+        {
+          "atWord": "hello.",
+          "pose": "shrug",
           "emotion": "happy"
         }
       ],
@@ -938,12 +1137,46 @@
           "atWord": "Italians",
           "kind": "kinetic",
           "content": "CIN CIN"
+        },
+        {
+          "atWord": "kanpai:",
+          "kind": "title",
+          "content": "GAN BEI · KANPAI"
+        },
+        {
+          "atWord": "cup.",
+          "kind": "label",
+          "content": "\"dry the cup\""
+        },
+        {
+          "atWord": "again,",
+          "kind": "label",
+          "content": "toast & thirst: \"dry\""
+        },
+        {
+          "atWord": "gaumarjos:",
+          "kind": "kinetic",
+          "content": "GAUMARJOS!"
+        },
+        {
+          "atWord": "victory!",
+          "kind": "label",
+          "content": "Georgian: \"victory!\", \"long live!\""
+        },
+        {
+          "atWord": "hello.",
+          "kind": "stamp",
+          "content": "ALSO: HELLO"
         }
       ],
       "sfx": [
         {
           "id": "glass-clink",
           "atWord": "clink"
+        },
+        {
+          "id": "ding",
+          "atWord": "victory!"
         }
       ]
     },
@@ -952,7 +1185,7 @@
       "layout": "host-left",
       "background": "paper",
       "chapter": "Raise a glass",
-      "narration": "So, the poison story? No evidence, and terrible for your trousers. Drinking to each other is ancient, a toast was once real toast, and the clink is a newish habit that nobody can explain. So raise a glass. Gently. Cheers! Well. I'm toast.",
+      "narration": "So, the poison story? No evidence, and terrible for your trousers. The clink is a newish habit that nobody can explain. So raise a glass. Gently. Cheers! Well. I'm toast.",
       "beats": [
         {
           "atWord": "So,",
@@ -963,16 +1196,6 @@
           "atWord": "evidence,",
           "pose": "shrug",
           "emotion": "smug"
-        },
-        {
-          "atWord": "ancient,",
-          "pose": "explain",
-          "emotion": "neutral"
-        },
-        {
-          "atWord": "real",
-          "pose": "triumph",
-          "emotion": "happy"
         },
         {
           "atWord": "nobody",
