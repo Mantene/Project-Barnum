@@ -241,6 +241,30 @@ alternate so that two Adulting episodes never run back to back.
 
 "Why is a week seven days?" (#16) is held back because it overlaps with 004.
 
+**Produced:** 005 "bless you", 006 "deductible", 007 QWERTY, 008 "salary".
+Salary, bless you and weekend got the most views so far (owner, 2026-12-09).
+What they share (Claude's reading, from three data points): something
+everyone does or has heard, plus a famous story tested against the evidence.
+
+**Next slate, episodes 009–012 (owner approved, 2026-12-09).**
+
+| Episode | Topic | Series and look |
+|---|---|---|
+| 009 | Why do we clink glasses? (#18) | Everyday things, flat |
+| 010 | "Hot dog" (#5) | Words, flat |
+| 011 | Why do we "tip"? The fake "To Insure Prompt Service" acronym (new) | Adulting, paper collage |
+| 012 | Why is a week seven days? (#16), the follow-up to 004 | Everyday things, flat |
+
+*Claude's call:* the order keeps Adulting episodes apart and puts 012 eight
+episodes after 004. Benched for now: tax day (no myth), "posh" (the myth is
+better known in Britain than the US), raining cats and dogs (the real answer is
+"nobody knows").
+
+**Difficult topics (owner, 2026-12-09):** the channel can take on dark
+histories by switching that episode to a serious, sombre tone (a sombre music
+bed, no slapstick, no jokes at the victims' expense). "Deadline" (#10) is
+tabled until then.
+
 Each needs fact-checking in stage 1; "Myth?" marks topics where a popular
 explanation is likely false, which is good material.
 
