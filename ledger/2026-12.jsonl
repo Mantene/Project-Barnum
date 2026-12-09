@@ -284,3 +284,8 @@
 {"ts":"2026-12-05T01:23:55.195Z","service":"openai","amount":0.04391,"unit":"usd","purpose":"ep008-props","episode":"008"}
 {"ts":"2026-12-05T01:24:12.840Z","service":"openai","amount":0.04399,"unit":"usd","purpose":"ep008-props","episode":"008"}
 {"ts":"2026-12-09T21:34:46.108Z","service":"openai","amount":0.068528,"unit":"usd","purpose":"puppet-poses-v2"}
+{"ts":"2026-12-09T21:35:18.967Z","service":"elevenlabs","amount":245,"unit":"credits","purpose":"ep009-voice","episode":"009"}
+{"ts":"2026-12-09T21:35:23.027Z","service":"elevenlabs","amount":326,"unit":"credits","purpose":"ep009-voice","episode":"009"}
+{"ts":"2026-12-09T21:35:26.941Z","service":"elevenlabs","amount":297,"unit":"credits","purpose":"ep009-voice","episode":"009"}
+{"ts":"2026-12-09T21:35:31.018Z","service":"elevenlabs","amount":317,"unit":"credits","purpose":"ep009-voice","episode":"009"}
+{"ts":"2026-12-09T21:35:35.474Z","service":"elevenlabs","amount":339,"unit":"credits","purpose":"ep009-voice","episode":"009"}
