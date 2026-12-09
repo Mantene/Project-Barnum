@@ -10,6 +10,8 @@
 // Usage:
 //   npm run script scripts/puppet-regen-poses.ts <pose> [...]       candidates only
 //   npm run script scripts/puppet-regen-poses.ts install <pose> [...]
+// A new pose has no sprite yet: name a similar one to borrow the gesture from, as <pose>@<base>
+// (e.g. toast@explain). The base sprite goes in as the second image instead.
 // Raw edits are cached in media/puppet-poses-v2 (ignored); delete one to pay for a new one.
 // Candidates go to media/puppet-poses-v2/pose-<pose>.png plus a before/after sheet.
 // Cost: one gpt-image-2.6 high-quality edit per pose (about $0.055).
@@ -35,14 +37,24 @@ const JACKET =
   'Match the reference\'s colours exactly: the same light, warm, golden-brown tweed. ' +
   'The waistcoat, scarf and belly in the middle stay exactly as they are. No seams, gaps, doubled outlines or stray lines on the jacket.';
 
+const FROM_POSE =
+  'The second image shows a similar pose: copy its arm position, sleeves and wing feathers, but the wing now does exactly what is described above. Use it only for the pose; the first image is the one being edited.';
+
 const KEEP_POSE =
   'The second image shows this exact pose: copy its wing positions, wing feathers, sleeves and any prop exactly. Use it only for the pose; the first image is the one being edited.';
 
 const args = process.argv.slice(2);
 // `install` is a plain word: npm run swallows a --install flag as one of its own.
 const install = args.includes('install');
-const poses = args.filter((a) => a !== 'install');
-for (const p of poses) if (!spec.poses[p]) throw new Error(`unknown pose "${p}" (poses: ${Object.keys(spec.poses).join(', ')})`);
+const jobs = args.filter((a) => a !== 'install').map((a) => {
+  const [pose, base] = a.split('@');
+  return {pose, base};
+});
+for (const {pose: p, base} of jobs) {
+  if (base && !existsSync(join(OUT, `pose-${base}.png`))) throw new Error(`no sprite for base pose "${base}"`);
+  if (!base && !existsSync(join(OUT, `pose-${p}.png`))) throw new Error(`pose "${p}" has no sprite yet; borrow a gesture with ${p}@<base>`);
+}
+for (const {pose: p} of jobs) if (!spec.poses[p]) throw new Error(`unknown pose "${p}" (poses: ${Object.keys(spec.poses).join(', ')})`);
 
 mkdirSync(WORK, {recursive: true});
 const lock = await torsoCenterMask(MASTER);
@@ -51,16 +63,17 @@ for (const kind of ['pose', 'pose-face-locked'] as const) await writeApiMask(kin
 const faces = ['crest-plain', 'eyes-neutral', 'beak-rest', 'glasses'].map((k) => ({input: join(OUT, `${k}.png`)}));
 const dressed = async (sprite: string) => sharp(sprite).composite(faces).png().toBuffer();
 
-for (const pose of poses) {
+for (const {pose, base} of jobs) {
+  const ref = join(OUT, `pose-${base ?? pose}.png`);
   const clearJaw = spec.clearJaw?.includes(pose) ?? false;
   const raw = join(WORK, `raw-${pose}.png`);
   if (!existsSync(raw)) {
     // The model edits the master, and sees the current sprite (with a neutral face) as a second
     // image so it keeps the approved gesture. Editing the sprite itself lost the raised wing.
     const current = join(WORK, `current-${pose}.png`);
-    await sharp(await dressed(join(OUT, `pose-${pose}.png`))).toFile(current);
+    await sharp(await dressed(ref)).toFile(current);
     const r = await editImage({
-      prompt: `${spec.style}\n\n${spec.poses[pose]}\n\n${KEEP_POSE}\n\n${JACKET}`, images: [MASTER, current],
+      prompt: `${spec.style}\n\n${spec.poses[pose]}\n\n${base ? FROM_POSE : KEEP_POSE}\n\n${JACKET}`, images: [MASTER, current],
       mask: join(WORK, `mask-${clearJaw ? 'pose-face-locked' : 'pose'}.png`),
       model: 'gpt-image-2.6', size: '1024x1536', quality: 'high', background: 'transparent',
       outPath: raw, purpose: 'puppet-poses-v2',
@@ -76,7 +89,7 @@ for (const pose of poses) {
   // Before/after sheet: current sprite, candidate, candidate mirrored (host-right layouts).
   const crop = {left: 180, top: 380, width: 660, height: 700};
   const tiles = await Promise.all([
-    sharp(await dressed(join(OUT, `pose-${pose}.png`))).extract(crop).flatten({background: '#f4ecd8'}).png().toBuffer(),
+    sharp(await dressed(ref)).extract(crop).flatten({background: '#f4ecd8'}).png().toBuffer(),
     sharp(await dressed(cand)).extract(crop).flatten({background: '#f4ecd8'}).png().toBuffer(),
     sharp(await sharp(await dressed(cand)).flop().png().toBuffer()).extract({...crop, left: 1024 - crop.left - crop.width}).flatten({background: '#f4ecd8'}).png().toBuffer(),
   ]);

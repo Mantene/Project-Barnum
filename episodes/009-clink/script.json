@@ -144,7 +144,7 @@
           "atWord": "Cheers!"
         }
       ],
-      "pauseAfter": 0.6
+      "pauseAfter": 1.8
     },
     {
       "id": "myth-busted",
@@ -599,7 +599,8 @@
           "id": "stamp",
           "atWord": "Probably"
         }
-      ]
+      ],
+      "pauseAfter": 1.2
     },
     {
       "id": "trinquer",
@@ -721,7 +722,8 @@
           "id": "record-scratch",
           "atWord": "foreign"
         }
-      ]
+      ],
+      "pauseAfter": 1.2
     },
     {
       "id": "why",
@@ -877,7 +879,8 @@
           "id": "boing",
           "atWord": "skull."
         }
-      ]
+      ],
+      "pauseAfter": 1.5
     },
     {
       "id": "na-zdorovie",
@@ -1265,7 +1268,7 @@
           "atWord": "Well."
         }
       ],
-      "pauseAfter": 0.8
+      "pauseAfter": 2.0
     },
     {
       "id": "dismissed",
@@ -1300,9 +1303,10 @@
       "sfx": [
         {
           "id": "school-bell",
-          "atWord": "Class"
+          "atSceneStart": true
         }
-      ]
+      ],
+      "pauseBefore": 1.7
     }
   ],
   "short": {
